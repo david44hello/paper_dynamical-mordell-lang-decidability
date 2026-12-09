@@ -1,9 +1,9 @@
-\documentclass[10pt,reqno]{amsart}
+\documentclass[11pt,reqno]{amsart}
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage[margin=0.9in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{enumitem}
 \usepackage{booktabs}
@@ -77,14 +77,14 @@
 
 \title[Decidability of the Dynamical Mordell--Lang Conjecture]{The Dynamical Mordell--Lang Conjecture Is Decidable\\ for Abelian Varieties and Curves Under Split Polynomials,\\ and Undecidable for 9~Commuting Unipotent Maps}
 \author{Dave Goel}
-\date{First version: December 8, 2026. This version: December 8, 2026.}
-\subjclass[2020]{Primary 37P55, 11G10; Secondary 14K12, 11G30, 11J87, 11B37, 11U05, 37P15, 37P30}
+\dedicatory{\upshape\footnotesize First version: December 8, 2026. This version: December 8, 2026.}
+\subjclass[2020]{Primary 37P55, 11G10; Secondary 14K12, 11J87, 11B37, 11U05}
 \keywords{Dynamical Mordell--Lang conjecture, effective Diophantine geometry, abelian varieties, semiabelian varieties, split polynomial maps, two-orbit intersections, Skolem problem, undecidability}
 
 \begin{document}
 
 \begin{abstract}
-We prove that the characteristic-zero Dynamical Mordell--Lang Conjecture is algorithmically decidable for arbitrary endomorphisms of abelian varieties, split and boundary-bounded compactified semiabelian varieties, commuting diagonalizable actions, and curves under arbitrary split polynomials in every dimension, and we give complete decision algorithms for nonlinear polynomial and structured abelian two-orbit intersections. Where prior characteristic-zero theorems guaranteed qualitatively that orbit return sets are finite unions of sporadic hits and arithmetic progressions, our algorithms decide emptiness and compute every sporadic hit and progression explicitly, building on Alp\"oge's (2026) effective Diophantine and Skolem theorems. Independently of Alp\"oge (2026), we prove a self-contained pullback-or-periodic dichotomy for equal-degree split polynomials on the affine plane, show that single-orbit abelian hitting is Skolem-hard, and establish uniform Hilbert-tenth undecidability for nine commuting unipotent automorphisms across additive, toric, and abelian groups.
+We prove that the characteristic-zero Dynamical Mordell--Lang Conjecture is algorithmically decidable for arbitrary endomorphisms of abelian varieties, split and boundary-bounded compactified semiabelian varieties, commuting diagonalizable actions, and curves under arbitrary split polynomials in all dimensions, and we give complete decision algorithms for nonlinear polynomial and structured abelian two-orbit intersections. Where prior characteristic-zero theorems guaranteed qualitatively that orbit return sets are finite unions of sporadic hits and arithmetic progressions, our algorithms decide emptiness and compute every sporadic hit and progression explicitly, building on Alp\"oge's (2026) effective Diophantine and Skolem theorems. Independently of Alp\"oge (2026), we prove a self-contained pullback-or-periodic dichotomy for equal-degree split polynomials on the affine plane, show single-orbit abelian hitting is Skolem-hard, and establish uniform Hilbert-tenth undecidability for nine commuting unipotent automorphisms on additive, toric, and abelian groups.
 \end{abstract}
 
 \maketitle
@@ -95,11 +95,9 @@ Let $K \subset \Qbar$ be a number field, let $X/K$ be a quasi-projective algebra
 \[
   \cN(f, P, V) \;:=\; \bigl\{ n \in \N : f^n(P) \in V(K) \bigr\}
 \]
-is a finite union of singletons and arithmetic progressions $\{a + k d : k \in \N\}$. In this paper, we resolve the \emph{effective decision problem}---computing $\cN(f,P,V)$ explicitly, including deciding emptiness and enumerating every sporadic hit and every arithmetic progression---across arbitrary endomorphisms of abelian varieties (neither \'etale, nor isogenies, nor semisimple; Theorem~\ref{thm:main1}), split and boundary-bounded compactified semiabelian varieties and commuting diagonalizable actions including singular maps (Theorem~\ref{thm:main2}), curves in affine space of every dimension under arbitrary split polynomial maps, and nonlinear polynomial and structured abelian two-orbit intersections (Theorem~\ref{thm:main3}). Alongside these complete decision algorithms, we establish explicit algorithmic walls on the opposite side: deciding emptiness of a single-orbit return set to a codimension-$1$ subgroup on a power of an elliptic curve is already as hard as the integer Skolem problem (Theorem~\ref{thm:main1}{\normalfont(b)}), and orbit hitting for $9$ commuting unipotent automorphisms against a single codimension-$1$ subgroup is uniformly undecidable across $\G_a^d$, $\G_m^d$, and $E^d$ (Theorem~\ref{thm:main2}{\normalfont(c)}). Figures~\ref{fig:before_after} and~\ref{fig:multiparam_k9} illustrate our results against prior literature, and Table~\ref{tab:overview} summarizes every dynamical regime and its exact Diophantine inputs.
+is a finite union of singletons and arithmetic progressions $\{a + k d : k \in \N\}$. In this paper, we resolve the \emph{effective decision problem}---computing $\cN(f,P,V)$ explicitly, including deciding emptiness and enumerating every sporadic hit and every arithmetic progression---across arbitrary endomorphisms of abelian varieties (neither \'etale, nor isogenies, nor semisimple; Theorem~\ref{thm:main1}), split and boundary-bounded compactified semiabelian varieties and commuting diagonalizable actions including singular maps (Theorem~\ref{thm:main2}), curves in affine space of every dimension under arbitrary split polynomial maps, and nonlinear polynomial and structured abelian two-orbit intersections (Theorem~\ref{thm:main3}).
 
-Our algorithms bridge static effective Diophantine bounds to complete dynamical decision procedures. Specifically, our positive decision theorems build on six explicit effective Diophantine and Skolem theorems posted by Levent Alp\"oge \cite{Alpoge2026} in December~2026 (an unrefereed collection of formal Lean~4 statements covering effective Faltings--Mordell--Lang, height gaps, uniform torsion, Subspace, Mordell--Siegel, and Skolem decidability---none treating dynamical orbits directly; stated self-containedly in Section~\ref{sec:hypotheses}). Passing from static bounds to full orbit algorithms is far from automatic: pointwise coset dichotomies do not output a finite covering coset list, general non-\'etale endomorphisms lack $\ell$-adic or N\'eron-model constants, and split-polynomial pullbacks require a stopping criterion without Ritt--Pakovich decomposition. To bridge these gaps, we develop self-contained machinery---effective coset enumeration via a Saturated Subgroup Grassmannian and Poincar\'e complements (Proposition~\ref{prop:effective_faltings_cosets}), $\ell$-adic-free N\'eron--Tate relation lattices (Theorems~\ref{thm:relation_lattice}--\ref{thm:cayley_hamilton_orbit}), a fixed-field pullback-or-periodic dichotomy on $\A^2$ (Theorem~\ref{thm:pullback_dichotomy}), converse Skolem-hardness (Proposition~\ref{prop:skolem_hardness}), and uniform $k = 9$ unipotent undecidability (Theorem~\ref{thm:undecidability})---all proved independently of \cite{Alpoge2026}.
-
-By contrast, prior work in characteristic zero has been almost entirely qualitative or partial. Surveyed as a central organizing open problem of arithmetic dynamics in Bell, Ghioca, and Tucker's AMS monograph \cite{BGT16}, the \emph{Bulletin of the AMS} open-problems survey of Benedetto et al.~\cite{BenedettoEtAl2019}, and Xie's survey \cite{Xie2023}, the qualitative conjecture was proved for arbitrary group endomorphisms of semiabelian varieties \cite[Theorem~1.8]{GT09} (see also \cite[\S4]{GT07}), \'etale endomorphisms of quasi-projective varieties \cite{BGT10} (with Banach-density-zero exceptional sets in general \cite{BGT15}), split polynomial maps on curves \cite{MS14}, and two-orbit intersections for polynomials \cite{GTZ08,GTZ12} and linear spaces or semiabelian varieties \cite{GN17} (see also recent qualitative advances \cite{XieYang2026,YangZheng2026,Mishra2026a}). Those proofs are ineffective at two levels simultaneously, combining ineffective Faltings--Vojta Mordell--Lang, Schmidt's Subspace Theorem, or Siegel's Theorem with ineffective $p$-adic Skolem--Mahler--Lech or specialization arguments. On the effective side, Babai--Beals--Cai--Ivanyos--Luks \cite{BBCIL96} handled invertible commuting matrices for point targets, Mukhamedov \cite{Mukhamedov2026} gave local $p$-adic Strassmann certificates once a local interpolant is constructed, and Yuanming Zhang \cite[Corollary~1.2]{Zhang2026} gave effective upper bounds on periods for split rational maps under the hypotheses that all critical points are $K$-rational and the return set is already known infinite, without deciding emptiness or enumerating sporadic hits; on the undecidability side, Scanlon--Yasufuku \cite{SY14} proved Hilbert-tenth undecidability for commuting unipotent actions with arbitrary generator counts, and Ganz \cite[\S\S3.1--3.2]{Ganz2026} constructed commuting rank-$\le 2$ square-zero unipotent displacements on $\G_a^d$ and $E^d$ with arbitrary generator counts and higher-codimension fibers.
+Alongside these complete decision algorithms, we establish explicit algorithmic walls on the opposite side: deciding emptiness of a single-orbit return set to a codimension-$1$ subgroup on a power of an elliptic curve is already as hard as the integer Skolem problem (Theorem~\ref{thm:main1}{\normalfont(b)}), and orbit hitting for $9$ commuting unipotent automorphisms against a single codimension-$1$ subgroup is uniformly undecidable across $\G_a^d$, $\G_m^d$, and $E^d$ (Theorem~\ref{thm:main2}{\normalfont(c)}). Figures~\ref{fig:before_after} and~\ref{fig:multiparam_k9} illustrate our results against prior literature, and Table~\ref{tab:overview} summarizes every dynamical regime and its exact Diophantine inputs.
 
 \begin{figure}[t]
 \centering
@@ -149,14 +147,14 @@ By contrast, prior work in characteristic zero has been almost entirely qualitat
   {Sporadic hits \& emptiness:\\[-0.5pt]\emph{no general algorithm}};
 
 \node[note, text=green!28!black!90, fill=white, fill opacity=0.94, text opacity=1, draw=green!40!black!45] at (10.27, 6.14)
-  {Zhang (2026): period bound only\\[-0.5pt]{\fontsize{6.9}{7.8}\selectfont (if infinite \& $K$-rat.\ crit.\ pts.)}};
+  {Zhang (2026): period bound only\\[-0.5pt]{\fontsize{6.8}{7.7}\selectfont (if infinite \& $K$-rational critical points)}};
 
 \node[font=\sffamily\fontsize{7.2}{8.2}\selectfont, text=black!64, align=center] at (7.40, 4.58)
   {Qualitative finiteness only: Ghioca--Tucker (2009), Bell--Ghioca--Tucker (2010), Medvedev--Scanlon (2014)};
 
 \draw[->, line width=2.0pt, green!38!black] (7.40, 4.26) -- (7.40, 3.70);
 \node[font=\sffamily\bfseries\fontsize{8.5}{9.5}\selectfont, text=green!30!black, anchor=west] at (7.68, 3.98)
-  {This Paper (Theorems 1--3)};
+  {This Paper (Theorems~\ref{thm:main1}--\ref{thm:main3})};
 
 \draw[green!38!black!85, rounded corners=4pt, fill=white, line width=1.05pt] (0.00, 0.56) rectangle (14.80, 3.64);
 \node[pillafter, anchor=west] at (0.24, 3.33) {AFTER};
@@ -195,8 +193,8 @@ By contrast, prior work in characteristic zero has been almost entirely qualitat
 \node[note, text=green!24!black, fill=white, fill opacity=0.95, text opacity=1, draw=green!38!black!65, line width=0.7pt] at (10.50, 2.68)
   {\textbf{Exact progression} $a + mq$ ($a\!=\!8,\, q\!=\!3$)};
 
-\node[font=\sffamily\fontsize{6.4}{7.4}\selectfont, text=black!78, align=center] at (7.40, 0.84)
-  {Abelian varieties (Thm.~1), boundary-bounded semiabelian groups (Thm.~2(b)(i)), curves in $\mathbb{A}^N$ under split polynomials (Thm.~3(b))};
+\node[font=\sffamily\fontsize{6.3}{7.3}\selectfont, text=black!78, align=center] at (7.40, 0.84)
+  {Abelian varieties (Thm.~\ref{thm:main1}), split \& boundary-bounded semiabelian groups (Thm.~\ref{thm:main2}(b)(i)), curves under split polynomials (Thm.~\ref{thm:main3}(b))};
 
 \fill[black!7] (0.45, 0.06) rectangle (0.89, 0.34);
 \fill[pattern=north west lines, pattern color=black!14] (0.45, 0.06) rectangle (0.89, 0.34);
@@ -216,9 +214,13 @@ By contrast, prior work in characteristic zero has been almost entirely qualitat
 
 \end{tikzpicture}
 }
-\caption{Before and after this paper for single-orbit characteristic-zero Dynamical Mordell--Lang $\cN(f,P,V) \subset \N$. Qualitative structure theorems (and Zhang's period bound when the return set of a split rational map is already known infinite with $K$-rational critical points) give way to explicit cutoffs $N_{\max}$ deciding emptiness and computing every sporadic hit and arithmetic progression across abelian varieties, boundary-bounded compactified semiabelian groups, and curves under arbitrary split polynomials in every dimension (Theorems~\ref{thm:main1}--\ref{thm:main3}).}
+\caption{Before and after this paper for single-orbit characteristic-zero Dynamical Mordell--Lang $\cN(f,P,V) \subset \N$. Qualitative structure theorems (and Zhang's period bound when the return set of a split rational map is already known infinite with $K$-rational critical points) give way to explicit cutoffs $N_{\max}$ deciding emptiness and computing every sporadic hit and arithmetic progression across abelian varieties, split and boundary-bounded compactified semiabelian groups, and curves under arbitrary split polynomials in every dimension (Theorems~\ref{thm:main1}--\ref{thm:main3}).}
 \label{fig:before_after}
 \end{figure}
+
+Our algorithms bridge static effective Diophantine bounds to complete dynamical decision procedures. Specifically, our positive decision theorems build on six explicit effective Diophantine and Skolem theorems posted by Levent Alp\"oge \cite{Alpoge2026} in December~2026 (an unrefereed collection of formal Lean~4 statements covering effective Faltings--Mordell--Lang, height gaps, uniform torsion, Subspace, Mordell--Siegel, and Skolem decidability---none treating dynamical orbits directly; stated self-containedly in Section~\ref{sec:hypotheses}). Passing from static bounds to full orbit algorithms is far from automatic: pointwise coset dichotomies do not output a finite covering coset list, general non-\'etale endomorphisms lack $\ell$-adic or N\'eron-model constants, and split-polynomial pullbacks require a stopping criterion without Ritt--Pakovich decomposition. To bridge these gaps, we build self-contained geometric and algorithmic machinery proved independently of \cite{Alpoge2026}---Segre symmetrization and Tate difference bounds (Theorem~\ref{thm:segre_sym}), the Saturated Subgroup Grassmannian (Proposition~\ref{prop:grassmannian}), effective Poincar\'e complements with direct chart restriction (Lemma~\ref{lem:poincare_complement}), and the multiplicative-relation lattice algorithm (Lemma~\ref{lem:mult_relation_lattice})---combining it with Theorem~\ref{thm:alpoge_inputs} to obtain effective coset enumeration (Proposition~\ref{prop:effective_faltings_cosets}) and $\ell$-adic-free N\'eron--Tate orbit lattices (Theorems~\ref{thm:relation_lattice}--\ref{thm:cayley_hamilton_orbit}). Three further main results hold completely independently of \cite{Alpoge2026}: our fixed-field pullback-or-periodic dichotomy on $\A^2$ (Theorem~\ref{thm:pullback_dichotomy}), converse Skolem-hardness (Proposition~\ref{prop:skolem_hardness}), and uniform $k = 9$ unipotent undecidability (Theorem~\ref{thm:undecidability}).
+
+By contrast, prior work in characteristic zero has been almost entirely qualitative or partial. Surveyed as a central organizing open problem of arithmetic dynamics in Bell, Ghioca, and Tucker's AMS monograph \cite{BGT16}, the \emph{Bulletin of the AMS} open-problems survey of Benedetto et al.~\cite{BenedettoEtAl2019}, and Xie's survey \cite{Xie2023}, the qualitative conjecture was proved for arbitrary group endomorphisms of semiabelian varieties \cite[Theorem~1.8]{GT09} (see also \cite[\S4]{GT07}), \'etale endomorphisms of quasi-projective varieties \cite{BGT10} (with Banach-density-zero exceptional sets in general \cite{BGT15}), split polynomial maps on curves \cite{MS14}, and two-orbit intersections for polynomials \cite{GTZ08,GTZ12} and linear spaces or semiabelian varieties \cite{GN17} (see also recent qualitative advances \cite{XieYang2026,YangZheng2026,Mishra2026a,Mishra2026b}). Those proofs are ineffective at two levels simultaneously, combining ineffective Faltings--Vojta Mordell--Lang, Schmidt's Subspace Theorem, or Siegel's Theorem with ineffective $p$-adic Skolem--Mahler--Lech or specialization arguments. On the effective side, Babai--Beals--Cai--Ivanyos--Luks \cite{BBCIL96} handled invertible commuting matrices for point targets, Mukhamedov \cite{Mukhamedov2026} gave local $p$-adic Strassmann certificates once a local interpolant is constructed, and Yuanming Zhang \cite[Corollary~1.2]{Zhang2026} gave effective upper bounds on periods for split rational maps under the hypotheses that all critical points are $K$-rational and the return set is already known infinite, without deciding emptiness or enumerating sporadic hits. On the undecidability side, Bell \cite{Bell2026} recently showed that single-map \emph{subvariety-to-subvariety} hitting $\{n : \varphi^n(Y) \cap Z \neq \emptyset\}$ is already undecidable even for a fixed variety and endomorphism; for \emph{point-to-subvariety} orbits, Scanlon--Yasufuku \cite{SY14} proved Hilbert-tenth undecidability for commuting unipotent actions with arbitrary generator counts, and Ganz \cite[\S\S3.1--3.2]{Ganz2026} constructed commuting rank-$\le 2$ square-zero unipotent displacements on $\G_a^d$ and $E^d$ with arbitrary generator counts and higher-codimension fibers.
 
 \subsection{Statement of main results}\label{subsec:statements}
 
@@ -284,12 +286,12 @@ Along the way to Theorem~\ref{thm:main1}(a), we prove Proposition~\ref{prop:effe
   {Babai et al.\ (1996): invertible, point target};
 \draw[->, green!40!black!80, line width=0.75pt] (2.80, 7.46) -- (2.34, 6.50);
 
-\node[font=\sffamily\fontsize{6.6}{7.5}\selectfont, text=black!66, align=center] at (3.85, 5.06)
+\node[font=\sffamily\fontsize{6.6}{7.5}\selectfont, text=black!66, align=center] at (3.85, 5.00)
   {Subvarieties \& singular maps: open (qualitative cosets only)};
 
 \draw[->, line width=1.8pt, green!38!black] (3.85, 4.78) -- (3.85, 4.22);
 \node[font=\sffamily\bfseries\fontsize{7.2}{8.0}\selectfont, text=green!30!black, anchor=west] at (4.08, 4.50)
-  {Theorem 2(a), 2(b)(ii)};
+  {Theorem~\ref{thm:main2}(a), \ref{thm:main2}(b)(ii)};
 
 \draw[green!38!black!85, rounded corners=3.8pt, fill=white, line width=1.0pt] (0.00, 0.62) rectangle (7.70, 4.14);
 \node[pillafter, anchor=west] at (0.20, 3.84) {AFTER};
@@ -323,9 +325,9 @@ Along the way to Theorem~\ref{thm:main1}(a), we prove Proposition~\ref{prop:effe
   (0.72 + 1*0.76, 1.44 + 1*0.155) -- (0.72 + 2*0.76, 1.44 + 5*0.155);
 
 \fill[teal!65!black] (0.72, 1.44 + 7*0.155) ++(0, 4.1pt) -- ++(4.1pt, -4.1pt) -- ++(-4.1pt, -4.1pt) -- ++(-4.1pt, 4.1pt) -- cycle;
-\node[note, fill=white, fill opacity=0.95, text opacity=1, draw=teal!65!black, text=teal!55!black, inner sep=1.7pt, font=\sffamily\fontsize{6.2}{7.0}\selectfont, anchor=west] at (0.98, 3.28)
+\node[note, fill=white, fill opacity=0.95, text opacity=1, draw=teal!65!black, text=teal!55!black, inner sep=1.7pt, font=\sffamily\fontsize{6.2}{7.0}\selectfont, anchor=west] at (1.24, 3.28)
   {Singular ($n_1\!=\!0$)};
-\draw[->, teal!65!black, line width=0.7pt] (1.22, 3.10) -- (0.84, 2.66);
+\draw[->, teal!65!black, line width=0.7pt] (1.38, 3.10) -- (0.86, 2.66);
 
 \node[font=\sffamily\fontsize{6.9}{7.8}\selectfont, text=green!24!black, align=center] at (3.85, 0.84)
   {\textbf{Computed} $(\mathbf{a}\!+\!\Lambda)\cap(\mathbf{s}\!+\!\mathbb{N}^2)$ for arbitrary subvarieties};
@@ -361,76 +363,81 @@ Along the way to Theorem~\ref{thm:main1}(a), we prove Proposition~\ref{prop:effe
 \node[note, fill=white, fill opacity=0.94, text opacity=1, draw=red!45!black!40, text=red!45!black!90] at (11.72, 7.26)
   {Scanlon--Yasufuku (2014); Ganz (2026):\\[-0.5pt]Hilbert's 10th for unbounded $k$};
 
-\node[font=\sffamily\fontsize{6.5}{7.4}\selectfont, text=black!66, align=center] at (11.72, 5.06)
-  {$k\!=\!1$ ineffective; uniform $k$ wall open on $\mathbb{G}_a^d, \mathbb{G}_m^d, E^d$};
+\node[font=\sffamily\fontsize{6.1}{7.0}\selectfont, text=black!66, align=center] at (11.72, 5.06)
+  {General subvarieties ineffective ($k\!=\!1$); uniform $k$ wall open};
 
 \draw[->, line width=1.8pt, red!62!black] (11.72, 4.78) -- (11.72, 4.22);
-\node[font=\sffamily\bfseries\fontsize{7.4}{8.2}\selectfont, text=red!55!black, anchor=west] at (11.96, 4.50)
-  {Thms.~1--2 \& 2(c)};
+\node[font=\sffamily\bfseries\fontsize{6.7}{7.5}\selectfont, text=red!55!black, anchor=west] at (11.92, 4.50)
+  {Thms.~\ref{thm:main1}, \ref{thm:main2}(b)--(c); Rem.~\ref{rem:k2_unipotent}};
 
 \draw[red!65!black!85, rounded corners=3.8pt, fill=white, line width=1.0pt] (8.05, 0.62) rectangle (15.40, 4.14);
 \node[pillafterred, anchor=west] at (8.25, 3.84) {AFTER};
-\node[hdr, text=red!52!black] at (9.58, 3.84) {Decidable ($k\!=\!1$) vs.\ undecidable ($k \ge 9$)};
+\node[hdr, text=red!52!black] at (9.58, 3.84) {Decidable ($k\!\le\!2$) vs.\ undecidable ($k \ge 9$)};
 
-\fill[green!35!black] (8.42, 2.34) rectangle (9.74, 3.02);
-\draw[green!28!black, line width=1.0pt] (8.42, 2.34) rectangle (9.74, 3.02);
-\node[font=\sffamily\bfseries\fontsize{6.8}{7.6}\selectfont, text=white, align=center] at (9.08, 2.68) {Decidable};
+\fill[green!35!black] (8.42, 2.34) rectangle (9.68, 3.02);
+\draw[green!26!black, line width=1.0pt] (8.42, 2.34) rectangle (9.68, 3.02);
+\node[font=\sffamily\bfseries\fontsize{6.3}{7.1}\selectfont, text=white, align=center] at (9.05, 2.68) {Decidable};
 
-\fill[black!6] (9.74, 2.34) rectangle (12.16, 3.02);
-\fill[pattern=north west lines, pattern color=black!10] (9.74, 2.34) rectangle (12.16, 3.02);
-\draw[black!38, densely dotted, line width=0.75pt] (9.74, 2.34) rectangle (12.16, 3.02);
-\node[font=\sffamily\bfseries\fontsize{7.0}{7.8}\selectfont, text=black!58, align=center] at (10.95, 2.68) {? Open\\[-1pt]\textnormal{\fontsize{6.2}{7.0}\selectfont ($2 \le k \le 8$)}};
+\fill[green!46!black!82] (9.68, 2.34) rectangle (11.12, 3.02);
+\draw[green!28!black, line width=1.0pt] (9.68, 2.34) rectangle (11.12, 3.02);
+\draw[white, line width=0.9pt] (9.68, 2.36) -- (9.68, 3.00);
+\node[font=\sffamily\bfseries\fontsize{6.0}{6.8}\selectfont, text=white, align=center] at (10.40, 2.68) {$k\!=\!2$\\[-1pt]{\normalfont\fontsize{5.4}{6.1}\selectfont Rem.~\ref*{rem:k2_unipotent}}};
 
-\fill[red!65!black!24] (12.16, 2.34) rectangle (15.02, 3.02);
-\fill[pattern=north east lines, pattern color=red!65!black!42] (12.16, 2.34) rectangle (15.02, 3.02);
-\draw[red!65!black, line width=1.2pt] (12.16, 2.34) rectangle (15.02, 3.02);
-\node[rounded corners=1.5pt, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.8pt,
-      font=\sffamily\bfseries\fontsize{6.9}{7.7}\selectfont, text=red!58!black, align=center] at (13.62, 2.68)
-  {Undecidable\\[-1pt]\textnormal{\fontsize{6.1}{6.8}\selectfont (uniform $k \ge 9$)}};
+\fill[black!6] (11.12, 2.34) rectangle (12.68, 3.02);
+\fill[pattern=north west lines, pattern color=black!10] (11.12, 2.34) rectangle (12.68, 3.02);
+\draw[black!38, densely dotted, line width=0.75pt] (11.12, 2.34) rectangle (12.68, 3.02);
+\node[font=\sffamily\bfseries\fontsize{6.4}{7.2}\selectfont, text=black!58, align=center] at (11.90, 2.68) {? Open\\[-1pt]\textnormal{\fontsize{5.8}{6.6}\selectfont ($3 \le k \le 8$)}};
 
-\draw[red!65!black, line width=1.6pt] (12.16, 2.08) -- (12.16, 3.22);
+\fill[red!65!black!24] (12.68, 2.34) rectangle (15.02, 3.02);
+\fill[pattern=north east lines, pattern color=red!65!black!42] (12.68, 2.34) rectangle (15.02, 3.02);
+\draw[red!65!black, line width=1.2pt] (12.68, 2.34) rectangle (15.02, 3.02);
+\node[rounded corners=1.5pt, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.6pt,
+      font=\sffamily\bfseries\fontsize{6.4}{7.2}\selectfont, text=red!58!black, align=center] at (13.85, 2.68)
+  {Undecidable\\[-1pt]\textnormal{\fontsize{5.8}{6.5}\selectfont (uniform $k \ge 9$)}};
+
+\draw[red!65!black, line width=1.6pt] (12.68, 2.08) -- (12.68, 3.22);
 \node[rounded corners=2pt, fill=red!65!black, text=white, font=\sffamily\bfseries\fontsize{7.3}{8.0}\selectfont, inner xsep=4.0pt, inner ysep=1.5pt]
-  at (12.16, 3.38) {$k = 9$};
+  at (12.68, 3.38) {$k = 9$};
 
 \draw[->, line width=0.85pt, black!85] (8.34, 2.18) -- (15.14, 2.18);
-\foreach \xx/\lbl in {9.08/1, 10.18/2, 12.16/9, 13.92/{arb.\ $k$}} {
+\foreach \xx/\lbl in {9.05/1, 10.40/2, 11.42/3, 12.68/9, 14.08/{arb.\ $k$}} {
   \draw[black!72, line width=0.6pt] (\xx, 2.10) -- (\xx, 2.26);
   \node[axlbl, text=black!80, below=1.5pt] at (\xx, 2.10) {\lbl};
 }
-\node[font=\sffamily\fontsize{6.5}{7.3}\selectfont, text=black!65] at (11.17, 1.90) {$\cdots$};
-\node[font=\sffamily\fontsize{6.5}{7.3}\selectfont, text=black!65] at (13.00, 1.90) {$\cdots$};
+\node[font=\sffamily\fontsize{6.5}{7.3}\selectfont, text=black!65] at (12.05, 1.90) {$\cdots$};
+\node[font=\sffamily\fontsize{6.5}{7.3}\selectfont, text=black!65] at (13.38, 1.90) {$\cdots$};
 
-\node[font=\sffamily\fontsize{6.5}{7.5}\selectfont, text=red!48!black, align=center] at (11.72, 1.06)
-  {\textbf{Single codim-$1$ subgroup on $\mathbb{G}_a^d, \mathbb{G}_m^d, E^d$}\\[-0.5pt]Uniform shift basis (Jones 1982; Thm.~2(c); \S6: $k_{\min}\!\in\!\{2,\dots,9\}$)};
+\node[font=\sffamily\fontsize{5.7}{6.7}\selectfont, text=red!48!black, align=center] at (11.72, 1.06)
+  {\textbf{$k\!=\!1$: any subvariety; $k\!\ge\!2$: single codimension-$1$ subgroup on $\mathbb{G}_a^d, \mathbb{G}_m^d, E^d$}\\[-0.5pt]Jones 1982; Thm.~\ref{thm:main2}(c); Rem.~\ref{rem:k2_unipotent} ($k\!=\!2$ decidable; $k_{\min}\!\in\!\{3,\dots,9\}$)};
 
 
-\fill[black!7] (0.35, 0.08) rectangle (0.75, 0.34);
-\fill[pattern=north west lines, pattern color=black!14] (0.35, 0.08) rectangle (0.75, 0.34);
-\draw[black!42, densely dotted, line width=0.65pt] (0.35, 0.08) rectangle (0.75, 0.34);
-\node[leg, anchor=west] at (0.83, 0.21) {Open (?)};
+\fill[black!7] (0.20, 0.08) rectangle (0.58, 0.34);
+\fill[pattern=north west lines, pattern color=black!14] (0.20, 0.08) rectangle (0.58, 0.34);
+\draw[black!42, densely dotted, line width=0.65pt] (0.20, 0.08) rectangle (0.58, 0.34);
+\node[leg, anchor=west] at (0.65, 0.21) {Open (?)};
 
-\fill[green!42!black!72] (2.60, 0.21) circle (2.6pt);
-\draw[green!42!black!72, line width=0.7pt] (2.60, 0.21) circle (4.3pt);
-\node[leg, anchor=west] at (2.82, 0.21) {Prior decidable};
+\fill[green!42!black!72] (2.32, 0.21) circle (2.6pt);
+\draw[green!42!black!72, line width=0.7pt] (2.32, 0.21) circle (4.3pt);
+\node[leg, anchor=west] at (2.54, 0.21) {Prior decidable};
 
-\fill[green!35!black] (5.38, 0.08) rectangle (5.78, 0.34);
-\node[leg, anchor=west, text=green!24!black] at (5.86, 0.21) {\textbf{New} decidable};
+\fill[green!35!black] (4.98, 0.08) rectangle (5.36, 0.34);
+\node[leg, anchor=west, text=green!24!black] at (5.43, 0.21) {\textbf{New} decidable};
 
-\fill[teal!65!black] (8.42, 0.21) ++(0, 3.6pt) -- ++(3.6pt, -3.6pt) -- ++(-3.6pt, -3.6pt) -- ++(-3.6pt, 3.6pt) -- cycle;
-\node[leg, anchor=west, text=teal!55!black] at (8.62, 0.21) {\textbf{New} singular};
+\fill[teal!65!black] (7.92, 0.21) ++(0, 3.6pt) -- ++(3.6pt, -3.6pt) -- ++(-3.6pt, -3.6pt) -- ++(-3.6pt, 3.6pt) -- cycle;
+\node[leg, anchor=west, text=teal!55!black] at (8.12, 0.21) {\textbf{New} singular};
 
-\fill[red!55!black!14] (10.95, 0.08) rectangle (11.35, 0.34);
-\draw[red!55!black!55, densely dashed, line width=0.75pt] (10.95, 0.08) rectangle (11.35, 0.34);
-\node[leg, anchor=west, text=red!45!black] at (11.43, 0.21) {Prior undec.};
+\fill[red!55!black!14] (10.35, 0.08) rectangle (10.73, 0.34);
+\draw[red!55!black!55, densely dashed, line width=0.75pt] (10.35, 0.08) rectangle (10.73, 0.34);
+\node[leg, anchor=west, text=red!45!black] at (10.80, 0.21) {Prior undecidable};
 
-\fill[red!65!black!24] (13.45, 0.08) rectangle (13.85, 0.34);
-\fill[pattern=north east lines, pattern color=red!65!black!42] (13.45, 0.08) rectangle (13.85, 0.34);
-\draw[red!65!black, line width=0.95pt] (13.45, 0.08) rectangle (13.85, 0.34);
-\node[leg, anchor=west, text=red!55!black] at (13.93, 0.21) {\textbf{New} $k\!\ge\!9$};
+\fill[red!65!black!24] (13.38, 0.08) rectangle (13.76, 0.34);
+\fill[pattern=north east lines, pattern color=red!65!black!42] (13.38, 0.08) rectangle (13.76, 0.34);
+\draw[red!65!black, line width=0.95pt] (13.38, 0.08) rectangle (13.76, 0.34);
+\node[leg, anchor=west, text=red!55!black] at (13.83, 0.21) {\textbf{New} $k\!\ge\!9$};
 
 \end{tikzpicture}
 }
-\caption{Before and after this paper for multi-parameter commuting actions (Theorem~\ref{thm:main2}). \textnormal{(a)} In the diagonalizable setting on $\N^k$, Babai et al.'s point-target coset algorithm for invertible matrices expands to explicit thresholded shifted-sublattice unions for arbitrary subvarieties and singular maps (Theorem~\ref{thm:main2}\textnormal{(a)}, \textnormal{(b)(ii)}). \textnormal{(b)} For $k$ commuting unipotent automorphisms on $\G_a^d$, $\G_m^d$, and $E^d$, single-map orbits ($k=1$) become decidable while Hilbert-tenth undecidability tightens from unbounded $k$ (Scanlon--Yasufuku 2014; Ganz 2026) to a uniform wall at $k \ge 9$ against a single codimension-$1$ subgroup (Theorem~\ref{thm:main2}\textnormal{(c)} via Jones 1982).}
+\caption{Before and after this paper for multi-parameter commuting actions (Theorem~\ref{thm:main2}). \textnormal{(a)} In the diagonalizable setting on $\N^k$, Babai et al.'s point-target coset algorithm for invertible matrices expands to explicit thresholded shifted-sublattice unions for arbitrary subvarieties and singular maps (Theorem~\ref{thm:main2}\textnormal{(a)}, \textnormal{(b)(ii)}). \textnormal{(b)} For $k$ commuting unipotent automorphisms on $\G_a^d$, $\G_m^d$, and $E^d$, single-map orbits against general subvarieties ($k=1$) and two-generator codimension-$1$ subgroup hitting ($k=2$, Remark~\ref{rem:k2_unipotent} via effective Siegel) become decidable, while Hilbert-tenth undecidability tightens from unbounded $k$ (Scanlon--Yasufuku 2014; Ganz 2026) to a uniform wall at $k \ge 9$ against a single codimension-$1$ subgroup (Theorem~\ref{thm:main2}\textnormal{(c)} via Jones 1982), narrowing the open transition to $k_{\min} \in \{3, \dots, 9\}$.}
 \label{fig:multiparam_k9}
 \end{figure}
 
@@ -456,7 +463,7 @@ Theorem~\ref{thm:main2}(a) extends Babai--Beals--Cai--Ivanyos--Luks \cite{BBCIL9
 Let $K$ be a number field.
 \begin{enumerate}[label=\normalfont(\alph*)]
   \item \emph{(Fixed-field pullback-or-periodic dichotomy; Theorem~\ref{thm:pullback_dichotomy}.)} Over a fixed number field $K'$, let $F = (f_1, f_2)$ with $f_1, f_2 \in K'[z]$ of equal degree $d \ge 2$ and at least one $f_i$ not linearly conjugate over $\Qbar$ to $z^d$, and let $E \subset \A^2_{K'}$ be a geometrically irreducible curve with both coordinate projections nonconstant. Then $E$ is $F$-periodic if and only if at every depth $m \ge 0$ the $m$-fold pullback $F^{-m}(E)$ contains a $K'$-defined geometrically irreducible curve of geometric genus $0$ with at most two points at infinity.
-  \item \emph{(Effective split-polynomial curve DML in all dimensions; Theorem~\ref{thm:split_poly_dml}.)} Given arbitrary polynomials $f_1, \dots, f_N \in K[z]$ ($\deg f_i \ge 0$), $x \in K^N$, and any closed algebraic curve (or $0$-dimensional subvariety) $C \subset \A^N_K$ ($N \ge 1$), an explicit algorithm outputs the complete return set $\{n \in \N : (f_1^n(x_1), \dots, f_N^n(x_N)) \in C(K)\}$ (building solely on Theorem~\ref{thm:alpoge_inputs}{\normalfont(6)} of \cite{Alpoge2026} whenever every wandering coordinate has $\deg f_i \ge 2$, and additionally on Theorem~\ref{thm:alpoge_inputs}{\normalfont(4)} only if all wandering coordinates are affine linear).
+  \item \emph{(Effective split-polynomial curve DML in all dimensions; Theorem~\ref{thm:split_poly_dml}.)} Given arbitrary polynomials $f_1, \dots, f_N \in K[z]$ ($\deg f_i \ge 0$), $x \in K^N$, and any closed algebraic curve (or $0$-dimensional subvariety) $C \subset \A^N_K$ ($N \ge 1$), an explicit algorithm outputs the complete return set $\{n \in \N : (f_1^n(x_1), \dots, f_N^n(x_N)) \in C(K)\}$ (building solely on Theorem~\ref{thm:alpoge_inputs}{\normalfont(6)} of \cite{Alpoge2026} whenever at least one wandering coordinate has $\deg f_i \ge 2$, and solely on Theorem~\ref{thm:alpoge_inputs}{\normalfont(4)} when all wandering coordinates have $\deg f_i = 1$).
   \item \emph{(Effective two-orbit intersections; Theorem~\ref{thm:two_orbit}.)} An explicit algorithm computes the exact two-orbit intersection set $\{(n,m) \in \N^2 : f_1^n(P_1) = f_2^m(P_2)\}$:
   \begin{enumerate}[label=\normalfont(\roman*)]
     \item for arbitrary nonlinear polynomials $f_1, f_2 \in K[z]$ ($\deg f_i \ge 2$) and $P_1, P_2 \in K$ (building on Theorem~\ref{thm:alpoge_inputs}{\normalfont(6)}, plus a single $2$-term $S$-unit equation over $\Q$ solvable either by Theorem~\ref{thm:alpoge_inputs}{\normalfont(5)} or directly via Baker's linear forms in logarithms);
@@ -471,17 +478,17 @@ The proof of Theorem~\ref{thm:main3}(a) is completely self-contained and indepen
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{4.0cm}@{}}
 \toprule
-\textbf{Dynamical Setting} & \textbf{Before (Prior Literature)} & \textbf{After (This Paper)} & \textbf{Inputs from Thm.~\ref{thm:alpoge_inputs} \cite{Alpoge2026}} \\
+\textbf{Dynamical Setting} & \textbf{Before (Prior Literature)} & \textbf{After (This Paper)} & \textbf{Thm.~\ref{thm:alpoge_inputs} \cite{Alpoge2026} Inputs} \\
 \midrule
 1. Abelian $A/K$, arbitrary $f = \Phi + c$ & Qualitative only (\cite[Thm.~1.8]{GT09}, \cite[\S4]{GT07}; \'etale maps in \cite{BGT10}); ineffective & Complete exact algorithm (\textbf{Thm.~\ref{thm:main1}}, \textbf{Prop.~\ref{prop:effective_faltings_cosets}}) + converse Skolem-hardness (\textbf{Prop.~\ref{prop:skolem_hardness}}) & (1a) Abelian Faltings cosets, (2) height gap, (3) torsion, (4) Skolem \\
-2. Semiabelian \& split commutative $G$, $k = 1$ & Qualitative only (\cite[Thm.~1.8]{GT09}, \cite[\S4]{GT07}); ineffective & Complete algorithm for split $A \times T_0$ (with Def.~\ref{def:logforms_compact} forms on $A$), boundary-bounded compactified $G$, $\G_a^M$, transl.\ $\G_m^N \times \G_a^M$ (\textbf{Thms.~\ref{thm:main2}(b)(i), \ref{thm:semiabelian_dml}(a)}) & (1a)--(1b) Faltings cosets, (2)--(4), (5) Subspace \\
-3. Commuting $k \ge 2$ diag.\ / aug.-diag.\ actions & Invertible matrices on point targets (\cite{BBCIL96}); qualitative toric cosets (\cite{Lau84}) & Complete shifted-sublattice algorithm for singular commuting diag.\ matrices \& aug.-diag.\ group maps (\textbf{Thms.~\ref{thm:main2}(a)--(b), \ref{thm:commuting_matrices}, \ref{thm:semiabelian_dml}(b)}) & (1a)--(1b), (2)--(3), (5) Subspace (no Skolem) \\
-4. Commuting unipotent automorphisms on $\G_a^d, \G_m^d, E^d$ & Undecidable for arb.\ $k$ (\cite{SY14} on $\G_a^d, \G_m^d, E^d$; \cite[\S\S3.1--3.2]{Ganz2026} rank-$\le 2$ shifts) & Uniform $k = 9$ single codim-$1$ subgroup undecidability across $\G_a^d, \G_m^d, E^d$ (tightening \cite{SY14} via \cite{Jon82}; \textbf{Thms.~\ref{thm:main2}(c), \ref{thm:undecidability}}) & \textbf{None (self-contained)} \\
-5. Curves $C \subset \A^N_K$ under split polynomials ($N \ge 1$) & Qualitative (\cite{MS14}); \cite[Cor.~1.2]{Zhang2026} (split rational maps, $K$-rat.\ crit.\ pts + $\infty$-hit, periods only) & Complete algorithm for all sporadic hits \& progressions, all $\deg f_i \ge 0$, all $N \ge 1$ (\textbf{Thms.~\ref{thm:main3}(a)--(b), \ref{thm:pullback_dichotomy}, \ref{thm:split_poly_dml}}) & (6) Effective Siegel / Mordell alone for $\deg \ge 2$ (plus (4) Skolem if pure linear) \\
-6. Two-orbit intersection $f_1^n(P_1) = f_2^m(P_2)$ & Qualitative for polynomials (\cite{GTZ08,GTZ12}) \& linear/semiabelian (\cite{GN17}) & Complete algorithm for nonlinear ($\deg \ge 2$) polynomials (\textbf{Thms.~\ref{thm:main3}(c)(i), \ref{thm:two_orbit}(i)}) and aug.-diag.\ or unipotent abelian maps (\textbf{Thms.~\ref{thm:main3}(c)(ii), \ref{thm:two_orbit}(ii)}) & (i) (6) Siegel (and (5) or Baker); (ii) (2)--(5) (no Faltings cosets) \\
+2. Semiabelian \& split commutative $G$, $k = 1$ & Qualitative only (\cite[Thm.~1.8]{GT09}, \cite[\S4]{GT07}); ineffective & Complete algorithm for split $A \times T_0$ (with Def.~\ref{def:logforms_compact} forms on $A$), boundary-bounded compactified $G$, $\G_a^M$, translational $\G_m^N \times \G_a^M$ (\textbf{Thms.~\ref{thm:main2}(b)(i), \ref{thm:semiabelian_dml}(a)}) & (1a)--(1b) Faltings cosets, (2)--(4), (5) Subspace \\
+3. Commuting $k \ge 2$ diagonalizable / augmented-diagonalizable actions & Invertible matrices on point targets (\cite{BBCIL96}); qualitative toric cosets (\cite{Lau84}) & Complete shifted-sublattice algorithm for singular commuting diagonalizable matrices \& augmented-diagonalizable group maps (\textbf{Thms.~\ref{thm:main2}(a), \ref{thm:main2}(b)(ii), \ref{thm:commuting_matrices}, \ref{thm:semiabelian_dml}(b)}) & (1a)--(1b), (2)--(3), (5) Subspace (no Skolem) \\
+4. Commuting unipotent automorphisms on $\G_a^d, \G_m^d, E^d$ & Undecidable for arbitrary $k$ (\cite{SY14}; \cite[\S\S3.1--3.2]{Ganz2026} rank-$\le 2$ shifts); single-map subvariety-to-subvariety undecidable (\cite{Bell2026}) & Uniform $k = 9$ single codimension-$1$ subgroup undecidability across $\G_a^d, \G_m^d, E^d$ (\textbf{Thms.~\ref{thm:main2}(c), \ref{thm:undecidability}}); $k = 2$ decidable via Siegel (\textbf{Rem.~\ref{rem:k2_unipotent}}) & \textbf{None for $k = 9$} (self-contained); (6) Siegel for $k = 2$ (plus (2)--(3) on $E^d$) \\
+5. Curves $C \subset \A^N_K$ under split polynomials ($N \ge 1$) & Qualitative (\cite{MS14}); \cite[Cor.~1.2]{Zhang2026} (split rational maps, $K$-rational critical points \& infinite return set, periods only) & Complete algorithm for all sporadic hits \& progressions, all $\deg f_i \ge 0$, all $N \ge 1$ (\textbf{Thms.~\ref{thm:main3}(a)--(b), \ref{thm:pullback_dichotomy}, \ref{thm:split_poly_dml}}) & (6) Siegel / Mordell alone if any wandering $\deg f_i \ge 2$; (4) Skolem alone if all $\deg f_i = 1$ \\
+6. Two-orbit intersection $f_1^n(P_1) = f_2^m(P_2)$ & Qualitative for polynomials (\cite{GTZ08,GTZ12}) \& linear/semiabelian (\cite{GN17}) & Complete algorithm for nonlinear ($\deg \ge 2$) polynomials (\textbf{Thms.~\ref{thm:main3}(c)(i), \ref{thm:two_orbit}(i)}) and augmented-diagonalizable or unipotent abelian maps (\textbf{Thms.~\ref{thm:main3}(c)(ii), \ref{thm:two_orbit}(ii)}) & (i) (6) Siegel (and (5) or Baker); (ii) (2)--(5) (no Faltings cosets) \\
 \bottomrule
 \end{tabular}
 \caption{Summary of prior literature (\textbf{Before}) versus our results (\textbf{After}) and exact effective Diophantine inputs from Theorem~\ref{thm:alpoge_inputs} \cite{Alpoge2026}.}
@@ -490,7 +497,7 @@ The proof of Theorem~\ref{thm:main3}(a) is completely self-contained and indepen
 
 \subsection{Organization and notation}\label{subsec:org_notation}
 
-Section~\ref{sec:hypotheses} gives self-contained mathematical definitions of projective presentations and logarithmic-$1$-form compactifications, states the six effective Diophantine theorems from \cite{Alpoge2026}, and lists four classical effective algebraic-geometry primitives. Section~\ref{sec:abelian} establishes our explicit N\'eron--Tate lattice algorithms, effective Faltings--Mordell--Lang coset enumeration (Proposition~\ref{prop:effective_faltings_cosets}), Theorem~\ref{thm:main1}, and converse Skolem-hardness (Proposition~\ref{prop:skolem_hardness}). Section~\ref{sec:multi_semiabelian} proves our weighted $T$-unit bound, toric coset and commuting-matrix theorems, unified semiabelian DML (Theorem~\ref{thm:semiabelian_dml}), and the uniform undecidability and non-semilinearity boundaries (Theorem~\ref{thm:undecidability}). Section~\ref{sec:polynomials} proves our self-contained fixed-field pullback-or-periodic dichotomy (Theorem~\ref{thm:pullback_dichotomy}), Laurent-series common-iterate test, split-polynomial curve DML in all dimensions $N \ge 1$ (Theorem~\ref{thm:split_poly_dml}), and effective two-orbit intersections for both polynomials and abelian varieties (Theorem~\ref{thm:two_orbit}). Section~\ref{sec:discussion} discusses open frontiers and natural follow-up questions. Appendix~\ref{app:logforms} constructs explicit Veronese-conic and Segre logarithmic $1$-forms for split semiabelian varieties, and Appendix~\ref{app:size_norm} carries out the integer-lift size normalization for Theorem~\ref{thm:alpoge_inputs}(1b) together with a brief concordance to the six formal files of \cite{Alpoge2026}.
+Section~\ref{sec:hypotheses} gives self-contained mathematical definitions of projective presentations and logarithmic-$1$-form compactifications, states the six effective Diophantine theorems from \cite{Alpoge2026}, and lists four classical effective algebraic-geometry primitives. Section~\ref{sec:abelian} establishes our explicit N\'eron--Tate lattice algorithms, effective Faltings--Mordell--Lang coset enumeration (Proposition~\ref{prop:effective_faltings_cosets}), Theorem~\ref{thm:main1}, and converse Skolem-hardness (Proposition~\ref{prop:skolem_hardness}). Section~\ref{sec:multi_semiabelian} proves our weighted $T$-unit bound, toric coset and commuting-matrix theorems, unified semiabelian DML (Theorem~\ref{thm:semiabelian_dml}), and the uniform undecidability and non-semilinearity boundaries (Theorem~\ref{thm:undecidability} and Remark~\ref{rem:k2_unipotent}). Section~\ref{sec:polynomials} proves our self-contained fixed-field pullback-or-periodic dichotomy (Theorem~\ref{thm:pullback_dichotomy}), Laurent-series common-iterate test, split-polynomial curve DML in all dimensions $N \ge 1$ (Theorem~\ref{thm:split_poly_dml}), and effective two-orbit intersections for both polynomials and abelian varieties (Theorem~\ref{thm:two_orbit}). Section~\ref{sec:discussion} formulates three natural conjectures and an open threshold problem suggested by our results. Appendix~\ref{app:logforms} constructs explicit Veronese-conic and Segre logarithmic $1$-forms for split semiabelian varieties, Appendix~\ref{app:size_norm} carries out the integer-lift size normalization for Theorem~\ref{thm:alpoge_inputs}(1b) together with a concordance to the six formal files of \cite{Alpoge2026}, and Appendix~\ref{app:precision} collects the explicit numerical-precision and lattice-splitting proofs of Theorems~\ref{thm:segre_sym}, \ref{thm:relation_lattice}, and Lemma~\ref{lem:mult_relation_lattice}.
 
 \emph{Notation.} Throughout, $\N = \{0, 1, 2, \dots\}$ includes $0$. We write $\ack : \N \times \N \to \N$ for the standard P\'eter--Ackermann function defined by $\ack(0, n) = n + 1$, $\ack(m + 1, 0) = \ack(m, 1)$, and $\ack(m + 1, n + 1) = \ack(m, \ack(m + 1, n))$ (matching \cite{Alpoge2026}). For a self-map $f : X \to X$ and $P \in X(K)$, we write $f^0(P) = P$, $\cO_f(P) := \{f^n(P) : n \in \N\}$, and $\cN(f,P,V) := \{n \in \N : f^n(P) \in V(K)\}$. For a number field $K$, we set $d = [K:\Q]$, denote its discriminant by $D_K$, and write $M_K = M_K^0 \sqcup M_K^\infty$ for its finite and archimedean places, normalized with weights $n_\nu = [K_\nu:\R] \in \{1,2\}$ for $\nu \in M_K^\infty$ (so $\sum_{\nu \in M_K^\infty} n_\nu = d$) and $n_v = 1$ with $|x|_v = N(\mathfrak{p}_v)^{-v_{\mathfrak{p}_v}(x)}$ for $v \in M_K^0$ (so the product formula $\prod_{v \in M_K} |x|_v^{n_v} = 1$ holds for all $x \in K^\times$). For $x = (x_0, \dots, x_r) \in K^{r+1} \setminus \{0\}$, we set $\|x\|_v := \max_i |x_i|_v$, write $h(x) := \frac{1}{d}\sum_{v \in M_K} n_v \log \|x\|_v$ for the absolute logarithmic projective Weil height ($h(\alpha) := h(1, \alpha)$), and write $H_{\mathrm{rel}}(x) := \exp(d h(x)) = \prod_{v \in M_K} \|x\|_v^{n_v}$ for the multiplicative relative Weil height. For any polynomial (or tuple of polynomials) $P$ over $K$, $h_{\mathrm{aff}}(P)$ denotes the absolute logarithmic height of the projective tuple formed by $1$ and all nonzero coefficients of $P$, and $h_{\mathrm{coef},F}(p) := [F:\Q]\sum_{\alpha \in \supp(p)} h(p_\alpha)$ denotes the relative coefficient-height sum over $F$. Abelian and semiabelian group laws are written additively throughout.
 
@@ -532,7 +539,7 @@ We now record the six effective Diophantine and Skolem theorems of Alp\"oge \cit
 
 \begin{theorem}[Effective Diophantine and Skolem inputs from \cite{Alpoge2026}]\label{thm:alpoge_inputs}
 Let $F$ be a number field of degree $d_F = [F:\Q]$ and discriminant $D_F$.
-\begin{enumerate}[label=\normalfont(\arabic*),leftmargin=2em]
+\begin{enumerate}[label=\normalfont(\arabic*),leftmargin=*]
   \item[\normalfont(\textbf{1a})] \emph{(Effective abelian Faltings--Mordell--Lang height-or-coset dichotomy.)} Let $(A, c, \rho, \mathrm{law}, 0_A)$ be an effectively presented projective abelian variety in $\PP^r_F$ (with $n$ subtraction-law tuples $F^{(j)} = (F^{(j)}_0, \dots, F^{(j)}_r)$), let $X \subseteq A$ be cut out set-theoretically in ambient $\PP^r$ by homogeneous equations $\sigma = (\sigma_1, \dots, \sigma_m)$ over $F$, and set
   \[
     g_0 := \max\!\left(m + n + r,\ \max_i \deg \sigma_i,\ \max_{j,l} \deg F^{(j)}_l\right), \qquad
@@ -575,10 +582,10 @@ Let $F$ be a number field of degree $d_F = [F:\Q]$ and discriminant $D_F$.
 \subsection{Classical effective algebraic-geometry primitives over number fields}\label{subsec:primitives}
 
 Throughout, a number field $L \subset \Qbar$ is presented explicitly by a primitive element $\theta \in \cO_L$, its minimal polynomial over $\Q$, and an integral basis of $\cO_L$. All auxiliary algebraic-geometry steps invoke only four classical algorithms:
-\begin{itemize}[leftmargin=2.2em]
+\begin{itemize}[leftmargin=*]
   \item[\textbf{(P1)}] \emph{Effective quantifier elimination in $\mathrm{ACF}_0$ and Zariski-closure ideal extraction:} Given any first-order formula $\Phi(x)$ in the language of rings over $L$, effective quantifier elimination \cite{Sei54,Hei83} outputs a quantifier-free formula $\bigvee_{\alpha=1}^N (\bigwedge_u P_{\alpha,u}(x)=0 \wedge Q_\alpha(x)\neq 0)$ over $L$. When $C = \{x : \Phi(x)\}$ is known to be Zariski-closed, computing saturations $J_\alpha := (I_\alpha : Q_\alpha^\infty) = (I_\alpha + (t Q_\alpha - 1)) \cap L[x]$ and their intersection $J := \bigcap_\alpha J_\alpha$ via Gr\"obner bases produces an explicit defining ideal $V(J) = C$; taking homogeneous (resp.\ bihomogeneous) components extracts homogeneous (resp.\ bihomogeneous) generators for projective (resp.\ biprojective) cones.
   \item[\textbf{(P2)}] \emph{Effective $0$-dimensional enumeration:} For any finite constructible set $W = \bigcup_\alpha (V(I_\alpha) \setminus V(Q_\alpha)) \subseteq \A^M_{\Qbar}$ over $L$, each Rabinowitsch lift $V(I_\alpha + (t Q_\alpha - 1)) \subseteq \A^{M+1}$ is $0$-dimensional, so lexicographic Gr\"obner or triangular decomposition enumerates all points of $W(\Qbar)$ over an explicit finite extension $L'/L$.
-  \item[\textbf{(P3)}] \emph{Effective absolute prime decomposition, radicals, and Hilbert dimension:} Given homogeneous polynomials generating $I \subseteq L[x_0, \dots, x_r]$, effective primary decomposition \cite{GTZ88} together with absolute multivariate polynomial factorization over number fields \cite{CG84} computes an explicit finite extension $L'/L$, the radical ideal $\sqrt{I}$, homogeneous prime ideals of all geometrically irreducible components of $V(I)$, and their exact dimensions and projective degrees from Hilbert polynomials.
+  \item[\textbf{(P3)}] \emph{Effective absolute prime decomposition, radicals, and Hilbert dimension:} Given homogeneous polynomials generating $I \subseteq L[x_0, \dots, x_r]$, effective primary decomposition \cite{GTZ88} together with absolute multivariate polynomial factorization over number fields \cite{GC84,Kal85} computes an explicit finite extension $L'/L$, the radical ideal $\sqrt{I}$, homogeneous prime ideals of all geometrically irreducible components of $V(I)$, and their exact dimensions and projective degrees from Hilbert polynomials.
   \item[\textbf{(P4)}] \emph{Effective projective Northcott enumeration:} Given $L$, $r \ge 1$, and an explicit rational bound $M \ge 0$, the finite set $\{[z] \in \PP^r(L) : [L:\Q]\, h(z) \le M\}$ (equivalently $\{h(z) \le M/[L:\Q]\}$) is effectively enumerable (via Minkowski class representatives and finite prime-norm and archimedean coordinate boxes), and likewise the finite set $\{[z] \in \PP^r(\Qbar) : [L(z):L] \le D,\ h(z) \le M\}$ is effectively enumerable (via minimal integer polynomials of normalized coordinate ratios of degree $\le D[L:\Q]$ with explicitly bounded coefficients).
 \end{itemize}
 
@@ -605,31 +612,7 @@ Let $c_{\mathrm{sym}} : A \hookrightarrow \PP^N_K$ ($N := (r+1)^2 - 1$) be the S
 where $\hat{h}_{c_{\mathrm{sym}}}(Q) = \lim_{n \to \infty} h_{c_{\mathrm{sym}}}(nQ)/n^2$ is a symmetric positive-semidefinite quadratic form. Hence $\hat{h}_{c_{\mathrm{sym}}}(Q)$ and the N\'eron--Tate pairing $\langle Q_1, Q_2 \rangle := \frac{1}{2}(\hat{h}_{c_{\mathrm{sym}}}(Q_1 + Q_2) - \hat{h}_{c_{\mathrm{sym}}}(Q_1) - \hat{h}_{c_{\mathrm{sym}}}(Q_2))$ are computable to arbitrary rational precision $\varepsilon > 0$.
 \end{theorem}
 
-\begin{proof}
-The affine open cover $U_{(a,b)} = U_a \cap [-1]^{-1}(U_b)$ and coordinate ratios $s_{(a,b),(a',b')} = s_{aa'} \cdot [-1]^*(s_{bb'})$ generate $\Gamma(A, U_{(a,b)})$ and separate points (fixing $b' = b$ recovers $s_{aa'}$). First compute the homogeneous radical ideal $I(A) := \sqrt{\langle \rho \rangle} \subset K[X_0, \dots, X_r]$ via Primitive \textbf{(P3)}. Writing $N^{(j)}(Y) := F^{(j)}(e_0, Y)$ (where $F^{(j)}$ is the $j$-th subtraction-law tuple in $\mathrm{law}$) for the complete negation cover, eliminate $(X,Y)$ via Gr\"obner bases from
-\[
-  I(A)(X) + I(A)(Y) + \bigl\langle Y_a N^{(j)}_b(X) - Y_b N^{(j)}_a(X) : 1 \le j \le n,\ 0 \le a, b \le r \bigr\rangle + \bigl\langle Z_{ab} - X_a Y_b \bigr\rangle
-\]
-(completeness of $\{N^{(j)}\}$ prevents spurious base-point fibers), and take the radical of the resulting elimination ideal via \textbf{(P3)} to obtain the homogeneous radical ideal $I_{\mathrm{sym}}(A) \subset K[Z_0, \dots, Z_N]$. To represent $[2] : A \to A \subset \PP^N_K$ by homogeneous polynomials in $Z_{ab} = X_a Y_b$ (where $X = c(P)$ and $Y = c(-P)$), for each pair $(u, v)$ of subtraction-law tuples of $(X,Y)$-bidegrees $(d_u, e_u)$ and $(d_v, e_v)$ set $D_{u,v} := \max(d_u + e_v, e_u + d_v)$; then $X(2P) = F^{(u)}(X, Y)$ and $X(-2P) = F^{(v)}(Y, X)$ give, for every $0 \le i_0, j_0 \le r$, the balanced-bidegree $(D_{u,v}, D_{u,v})$ products $X_{i_0}^{D_{u,v} - (d_u + e_v)} Y_{j_0}^{D_{u,v} - (e_u + d_v)} F_a^{(u)}(X, Y) F_b^{(v)}(Y, X)$, which pair $X$- and $Y$-factors into homogeneous degree-$D_{u,v}$ polynomials $G^{(u,v,i_0,j_0)}_{a,b}(Z)$ forming an explicit complete finite cover $\{G^{(j)}(Z)\}_{j=1}^M$ of $[2]$ on $A \subset \PP^N_K$.
-
-For any $m \ge 1$, the $m$-th Veronese embedding $v_m : \PP^N \hookrightarrow \PP^{N_m}$ ($N_m = \binom{N+m}{m} - 1$) satisfies $\max_{|\alpha|=m} |Z^\alpha|_v = (\max_i |Z_i|_v)^m$ at every place $v$, hence $h(v_m(Z)) = m h(Z)$. Search $m = 1, 2, 3, \dots$:
-\begin{enumerate}[label=\normalfont(\arabic*),leftmargin=1.8em]
-  \item Compute a Gr\"obner basis of $I_{\mathrm{sym}}(A)$ and extract the explicit finite standard-monomial basis $\mathcal{M}_{4m}$ of $W_{4m} := K[Z]_{4m} / I_{\mathrm{sym}}(A)_{4m}$. Parameterizing each $Q_a \in W_{4m}$ uniquely by its $K$-coefficients on $\mathcal{M}_{4m}$, solve the finite homogeneous $K$-linear system in $W_{4m}^{N_m + 1}$:
-  \[
-    Q_a(Z)\,(v_m(G^{(j)}(Z)))_b - Q_b(Z)\,(v_m(G^{(j)}(Z)))_a \;\equiv\; 0 \pmod{I_{\mathrm{sym}}(A)} \qquad (\forall j, a, b),
-  \]
-  by reducing each left-hand side to its Gr\"obner normal form modulo $I_{\mathrm{sym}}(A)$ and equating all normal-form coefficients to $0$.
-  \item If a nonzero solution $[Q] \in W_{4m}^{N_m + 1}$ exists, lift it to its unique standard-monomial representative $Q = (Q_0, \dots, Q_{N_m}) \in K[Z]_{4m}^{N_m+1}$ and test via Gr\"obner basis whether $I_{\mathrm{sym}}(A) + (Q_0, \dots, Q_{N_m})$ has empty projective zero locus---equivalently, compute $e \ge 4m$ and homogeneous cofactors $A_{i,k} \in K[Z]_{e-4m}$ with $Z_i^e \equiv \sum_{k=0}^{N_m} A_{i,k}(Z) Q_k(Z) \pmod{I_{\mathrm{sym}}(A)}$ for all $0 \le i \le N$.
-\end{enumerate}
-Because $I_{\mathrm{sym}}(A)_{4m}$ has been quotiented out in $W_{4m}^{N_m+1}$ and $I_{\mathrm{sym}}(A)$ is radical, every nonzero class $[\widetilde{Q}] \in W_{4m}^{N_m+1}$ restricts to a nonzero tuple on $A$. Whenever a base-point-free solution $[Q]$ exists at degree $4m$, any other nonzero solution $[\widetilde{Q}]$ defines the same morphism $v_m \circ [2]$ on $A$, so the coordinate ratio $\lambda = \widetilde{Q}_a / Q_a \in K(A)^\times$ has no poles along any prime divisor of the smooth proper variety $A$, forcing $\lambda \in H^0(A, \cO_A) = K^\times$. Thus the solution space in $W_{4m}^{N_m+1}$ is strictly $1$-dimensional (no extraneous solutions from $I_{\mathrm{sym}}(A)_{4m}$), so testing any nonzero basis vector suffices. By Serre vanishing ($H^1(\PP^N, \mathcal{I}_A(4m)) = 0$ for $m \gg 0$) and $[2]^* L_{\mathrm{sym}}^{\otimes m} \cong L_{\mathrm{sym}}^{\otimes 4m}$, pulling back hyperplane sections of $\PP^{N_m}$ along $v_m \circ [2]$ lifts to a base-point-free class $[Q] \in W_{4m}^{N_m+1}$ for $m \gg 0$, so the search terminates at a finite $m \ge 1$ with explicit $(Q, e, \{A_{i,k}\})$.
-
-Averaging placewise triangle and ultrametric bounds on $Q_k(Z)$ and $Z_i^e = \sum_k A_{i,k}(Z) Q_k(Z)$ yields, for all $P \in A(\Qbar)$,
-\begin{align*}
-  m h_{c_{\mathrm{sym}}}(2P) &\le 4m h_{c_{\mathrm{sym}}}(P) + \log\binom{N+4m}{4m} + h_{\mathrm{aff}}(Q), \\
-  4m h_{c_{\mathrm{sym}}}(P) &\le m h_{c_{\mathrm{sym}}}(2P) + \log\!\left((N_m+1)\binom{N+e-4m}{e-4m}\right) + h_{\mathrm{aff}}(A).
-\end{align*}
-Choosing any rational $C_0 \ge \frac{1}{m}\max(\text{upper error}, \text{lower error})$ and setting $C_{\mathrm{diff}} := C_0/3$ gives $|h_{c_{\mathrm{sym}}}(2P) - 4 h_{c_{\mathrm{sym}}}(P)| \le 3 C_{\mathrm{diff}}$, and telescoping $\sum_{j \ge k} C_0/4^{j+1} = C_{\mathrm{diff}}/4^k$ yields the stated error bound and arbitrary-precision computability of $\hat{h}_{c_{\mathrm{sym}}}$ and $\langle \cdot, \cdot \rangle$.
-\end{proof}
+The explicit Gr\"obner normal-form search and placewise height-telescoping proof of Theorem~\ref{thm:segre_sym} is given in Appendix~\ref{app:precision}.
 
 Over any explicitly presented number field $F/K$ of degree $d_F = [F:\Q]$, Theorem~\ref{thm:alpoge_inputs}(2) applied to $c_{\mathrm{sym}}$ provides $\hat{h}_{c_{\mathrm{sym}}}(Q) \ge \mu(F,g) := (2 d_F)^{-\ack(32,g)}$ for every non-torsion $Q \in A(F)$, and Theorem~\ref{thm:alpoge_inputs}(3) gives $|A(F)_{\tors}| \le T_{\max}(F,g) := (\ack(6, g+9)\, d_F)^{\ack(6, g+9)}$.
 
@@ -649,14 +632,7 @@ Factor $G = U^T U$ with $|\det U| = \sqrt{\det G}$. For every $R > \sqrt{d}(\det
 Using Theorem~\ref{thm:alpoge_inputs}{\normalfont(2)--(3)}, given $g_1, \dots, g_s \in A(F)$ generating $\Gamma = \langle g_1, \dots, g_s \rangle$, an explicit computable algorithm outputs the exact free rank $r_\Gamma$, $\Z$-bases of $\Lambda_\Gamma = \{\mathbf{a} \in \Z^s : \sum a_i g_i = 0_A\}$ and $\Lambda_{\Gamma,\tors} = \{\mathbf{a} \in \Z^s : \sum a_i g_i \in A(F)_{\tors}\}$, explicit free generators $f_1, \dots, f_{r_\Gamma} \in \Gamma$ (in terms of $g_1, \dots, g_s$), an explicit enumeration and group table of $T = \Gamma_{\tors}$, and exact coordinates of every $g_u$ in $\Gamma = \Z f_1 \oplus \dots \oplus \Z f_{r_\Gamma} \oplus T$.
 \end{theorem}
 
-\begin{proof}
-Set $\mu := \mu(F,g)$, $H_{\mathrm{ub}} := \max_u (h_{c_{\mathrm{sym}}}(g_u) + C_{\mathrm{diff}}) + 1$, and $M := H_{\mathrm{ub}} + 1$. Process $u = 1, \dots, s$ while maintaining a torsion-independent basis $\{e_1, \dots, e_k\} \subseteq \{g_1, \dots, g_{u-1}\}$ with Gram matrix $G_k$:
-\begin{itemize}[leftmargin=1.6em]
-  \item For $k = 0$, test $g_u \in A(F)_{\tors}$ via Lemma~\ref{lem:torsion_oracle}; if non-torsion, set $k := 1$ and $e_1 := g_u$.
-  \item For $k \ge 1$, set $d := k+1$, $D_d := (\mu/d)^d$, and approximate the Gram matrix $G_d$ of $(e_1, \dots, e_k, g_u)$ within $\delta_d := \min(1, D_d/(4 \cdot d! \cdot d \cdot M^{d-1}))$ so $|\det \widetilde{G}_d - \det G_d| \le D_d/4$. By Lemma~\ref{lem:minkowski_gram}, $\det \widetilde{G}_d \ge D_d/2 \iff \det G_d > 0$ (append $e_{k+1} := g_u$). Otherwise $\det G_d = 0$, so $g_u = \sum_{i=1}^k w_i e_i$ in $\Gamma \otimes \Q$ with $w = G_k^{-1} b \in \Q^k$. If $q \ge 1$ is the minimal common denominator of $w$, then $[(\Z e_1 + \dots + \Z e_k + \Z g_u)/\tors : (\Z e_1 + \dots + \Z e_k)/\tors] = q$, so Lemma~\ref{lem:minkowski_gram} and Hadamard's inequality $\det G_k \le H_{\mathrm{ub}}^k$ yield $q \le Q_{\max} := \lfloor (k H_{\mathrm{ub}}/\mu)^{k/2} \rfloor$. Approximating $G_k, b$ so $\Delta := k! k M^{k-1} \delta'_k \le \min(D_k/2, D_k^2 \eta / (4(k! M^k + D_k)))$ with $\eta := 1/(4 Q_{\max})$ guarantees by Cramer's rule that $|\tilde{w}_i - w_i| < 1/(4 Q_{\max})$; looping $m = 1, \dots, Q_{\max}$ and testing $m g_u - \sum_i \round(m \tilde{w}_i) e_i \in A(F)_{\tors}$ via Lemma~\ref{lem:torsion_oracle} recovers the exact minimal $q_u$ and exact $w^{(u)} \in \Q^k$.
-\end{itemize}
-Finally, if $r_\Gamma := k = 0$, then $\Gamma = T$ is enumerated directly via Lemma~\ref{lem:torsion_oracle} ($|T| \le T_{\max}$). For $r_\Gamma \ge 1$, set $M_{\mathrm{den}} := \lcm_u q_u$, form $W \in \Z^{s \times r_\Gamma}$ with rows $M_{\mathrm{den}} w^{(u)}$, and compute its Smith Normal Form $U W V = D$: the last $s - r_\Gamma$ rows of $U$ form a $\Z$-basis of $\Lambda_{\Gamma,\tors}$ (generating $T = \Gamma_{\tors}$, whose finite addition table is computed via Lemma~\ref{lem:torsion_oracle} and whose exact kernel $\Lambda_\Gamma = \ker(\Z^{s-r_\Gamma} \to T) \subseteq \Lambda_{\Gamma,\tors}$ is extracted by finite-abelian-group SNF), the first $r_\Gamma$ rows give $f_1, \dots, f_{r_\Gamma}$, and $U^{-1}$ yields exact coordinates of every $g_u$ in $\Z^{r_\Gamma} \oplus T$.
-\end{proof}
+The Minkowski--Cramer precision tolerances and Smith Normal Form splitting proof of Theorem~\ref{thm:relation_lattice} are given in Appendix~\ref{app:precision}.
 
 \begin{theorem}[Explicit Cayley--Hamilton orbit containment and coupled action]\label{thm:cayley_hamilton_orbit}
 For any $K$-morphism $f(x) = \Phi(x) + c_0$ on $A/K$ ($\Phi \in \End_K(A)$ arbitrary---neither \'etale, nor an isogeny, nor semisimple) and $P \in A(K)$, set $\cS_0 := (\Phi^j(P), \Phi^j(c_0))_{0 \le j < 2g}$ and $\Gamma := \langle \cS_0 \rangle \subseteq A(K)$. Then $\Phi(\Gamma) \subseteq \Gamma$ and $f^n(P) \in \Gamma$ for all $n \ge 0$. Using Theorem~\ref{thm:alpoge_inputs}{\normalfont(2)--(3)}, an explicit algorithm outputs $\Gamma = \Z f_1 \oplus \dots \oplus \Z f_{r_\Gamma} \oplus T$, $M_\Phi \in M_{r_\Gamma}(\Z)$, torsion-mixing elements $\boldsymbol{\tau} = (\tau_1, \dots, \tau_{r_\Gamma}) \in T^{r_\Gamma}$, $\Phi_T \in \End(T)$, and coordinates $(\mathbf{v}_0, t_0), (\mathbf{u}_c, t_c) \in \Z^{r_\Gamma} \times T$ of $P, c_0$ such that $f^n(P) = \sum_{i=1}^{r_\Gamma} v_i(n) f_i + t(n)$ satisfies
@@ -667,7 +643,7 @@ For any $K$-morphism $f(x) = \Phi(x) + c_0$ on $A/K$ ($\Phi \in \End_K(A)$ arbit
 \end{theorem}
 
 \begin{proof}
-The characteristic polynomial $P_\Phi(X) = \det(X I_{2g} - \Phi|_{T_\ell A}) \in \Z[X]$ is monic of degree $2g$, and $\End(A) \hookrightarrow \End_{\Z_\ell}(T_\ell A)$ is injective \cite[\S19, Theorems~3--4]{Mum70}, so $P_\Phi(\Phi) = 0$ in $\End(A)$. Hence $\Phi^{2g}(P), \Phi^{2g}(c_0) \in \Gamma$, giving $\Phi(\Gamma) \subseteq \Gamma$ and $f^n(P) \in \Gamma$ for all $n \ge 0$. To compute the exact action without $\ell$-adic computation, apply Theorem~\ref{thm:relation_lattice} first to the $4g$-element list $\cS_0$ to obtain $\Gamma = \Z f_1 \oplus \dots \oplus \Z f_{r_\Gamma} \oplus T$ with every $f_i$ expressed as a $\Z$-linear combination of $\cS_0$. Evaluate each $\Phi(f_i) \in \Gamma \subseteq A(K)$ directly using $\Phi$ and $\mathrm{law}$, extract its exact $\Q$-coordinates modulo torsion via the Gram-determinant and Cramer step in the proof of Theorem~\ref{thm:relation_lattice} on $(f_1, \dots, f_{r_\Gamma}, \Phi(f_i))$ (yielding column $i$ of $M_\Phi \in M_{r_\Gamma}(\Z)$ since $\Phi(f_i) \in \Gamma$), and match $\Phi(f_i) - \sum_j (M_\Phi)_{ji} f_j \in T$ against the explicit finite list $T$ to read off $\tau_i \in T$. Evaluating $\Phi$ on $T$ yields $\Phi_T$.
+The characteristic polynomial $P_\Phi(X) = \det(X I_{2g} - \Phi|_{T_\ell A}) \in \Z[X]$ is monic of degree $2g$, and $\End(A) \hookrightarrow \End_{\Z_\ell}(T_\ell A)$ is injective \cite[\S19, Theorems~3--4]{Mum70}, so $P_\Phi(\Phi) = 0$ in $\End(A)$. Hence $\Phi^{2g}(P), \Phi^{2g}(c_0) \in \Gamma$, giving $\Phi(\Gamma) \subseteq \Gamma$ and $f^n(P) \in \Gamma$ for all $n \ge 0$. To compute the exact action without $\ell$-adic computation, apply Theorem~\ref{thm:relation_lattice} first to the $4g$-element list $\cS_0$ to obtain $\Gamma = \Z f_1 \oplus \dots \oplus \Z f_{r_\Gamma} \oplus T$ with every $f_i$ expressed as a $\Z$-linear combination of $\cS_0$. Evaluate each $\Phi(f_i) \in \Gamma \subseteq A(K)$ directly using $\Phi$ and $\mathrm{law}$, extract its exact $\Q$-coordinates modulo torsion via the Gram-determinant and Cramer step in the proof of Theorem~\ref{thm:relation_lattice} (Appendix~\ref{app:precision}) on $(f_1, \dots, f_{r_\Gamma}, \Phi(f_i))$ (yielding column $i$ of $M_\Phi \in M_{r_\Gamma}(\Z)$ since $\Phi(f_i) \in \Gamma$), and match $\Phi(f_i) - \sum_j (M_\Phi)_{ji} f_j \in T$ against the explicit finite list $T$ to read off $\tau_i \in T$. Evaluating $\Phi$ on $T$ yields $\Phi_T$.
 \end{proof}
 
 \subsection{Effective abelian coset enumeration (Proposition~\texorpdfstring{\ref{prop:effective_faltings_cosets}}{3.10})}\label{subsec:abelian_cosets}
@@ -692,7 +668,7 @@ Let $V_D := H^0(\PP^r, \cO(D))$ ($M_D := \binom{r+D}{D}$), $Z(U) := \{[x] \in \P
 \end{proposition}
 
 \begin{proof}
-On each affine chart of $\Gr(s, V_D)$, $U$ is uniquely parameterized by the free coefficients of its reduced row-echelon basis $f_1, \dots, f_s \in V_D$, so (1), (2), and saturation ($\forall c \in \Qbar^{M_D},\ (\forall x \neq 0,\ \bigwedge_i f_i(x) = 0 \implies f_c(x) = 0) \implies f_c \in U$, where $f_c \in U$ is the $M_D - s$ explicit linear equations expressing $f_c = \sum_i c_{\mathrm{piv}(i)} f_i$) are explicit $\mathrm{ACF}_0$ formulas over $F$. Saturation makes $U \mapsto Z(U)$ injective, and padding homogeneous equations of degree $d_\alpha \le D$ by all degree-$(D - d_\alpha)$ monomials makes it surjective onto all closed subgroups cut out in degree $\le D$. By Lemma~\ref{lem:bezout_subgroups}(2)--(3), $\cS_{s,D}(\C)$ is a countable constructible subset of a complex algebraic variety, hence $0$-dimensional and finite (every positive-dimensional constructible complex set has cardinality $2^{\aleph_0}$), and defined over $\Qbar$. Primitives \textbf{(P1)}, \textbf{(P2)}, and \textbf{(P3)} enumerate all $U \in \cS_{s,D}(\Qbar)$, extract $B = H^0$ (the unique component containing $e_0$), filter by $\dim B \ge 1$, and deduplicate via Gr\"obner radicals.
+On each affine chart of $\Gr(s, V_D)$, $U$ is uniquely parameterized by the free coefficients of its reduced row-echelon basis $f_1, \dots, f_s \in V_D$, so (1), (2), and saturation ($\forall c,\ (\forall x \neq 0,\ \bigwedge_i f_i(x) = 0 \implies f_c(x) = 0) \implies f_c \in U$, where $f_c \in U$ is the $M_D - s$ explicit linear equations expressing $f_c = \sum_i c_{\mathrm{piv}(i)} f_i$) are explicit $\mathrm{ACF}_0$ formulas over $F$. Saturation makes $U \mapsto Z(U)$ injective, and padding homogeneous equations of degree $d_\alpha \le D$ by all degree-$(D - d_\alpha)$ monomials makes it surjective onto all closed subgroups cut out in degree $\le D$. By Lemma~\ref{lem:bezout_subgroups}(2)--(3), $\cS_{s,D}(\C)$ is a countable constructible subset of a complex algebraic variety, hence $0$-dimensional and finite (every positive-dimensional constructible complex set has cardinality $2^{\aleph_0}$), and defined over $\Qbar$. Primitives \textbf{(P1)}, \textbf{(P2)}, and \textbf{(P3)} enumerate all $U \in \cS_{s,D}(\Qbar)$, extract $B = H^0$ (the unique component containing $e_0$), filter by $\dim B \ge 1$, and deduplicate via Gr\"obner radicals.
 \end{proof}
 
 \begin{lemma}[Effective Poincar\'e complement $B^\perp$, annihilator $\alpha_B$, and direct chart restriction]\label{lem:poincare_complement}
@@ -726,7 +702,7 @@ Given an effectively presented abelian variety $(A, c, \rho, \mathrm{law}, 0_A)$
 \node[paneltitle] at (3.20, 5.82) {(a) Effective Poincar\'e Complement $\alpha_B : A \to B^\perp$};
 
 \draw[blue!45!black, line width=0.85pt, fill=blue!45!black!6] (3.20, 4.02) ellipse (2.75cm and 1.28cm);
-\node[font=\sffamily\bfseries\fontsize{7.2}{8.0}\selectfont, text=blue!45!black, anchor=west] at (-0.08, 5.26) {$A \subset \mathbb{P}^r_{L_0}$};
+\node[font=\sffamily\bfseries\fontsize{7.2}{8.0}\selectfont, text=blue!45!black, anchor=east] at (6.36, 5.26) {$A \subset \mathbb{P}^r_{L_0}$};
 
 \draw[blue!55!black, densely dashed, line width=0.85pt] (1.35, 3.05) -- (5.15, 4.10);
 \draw[blue!55!black, densely dashed, line width=0.85pt] (1.25, 3.85) -- (5.05, 4.90);
@@ -738,22 +714,24 @@ Given an effectively presented abelian variety $(A, c, \rho, \mathrm{law}, 0_A)$
 \draw[orange!70!black, line width=1.45pt] (2.28, 5.05) -- (4.12, 2.98);
 \node[lbl, font=\sffamily\bfseries\fontsize{6.6}{7.4}\selectfont, text=orange!65!black] at (4.42, 3.02) {$B^\perp$};
 
-\node[lbl, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.4pt, rounded corners=1pt, text=blue!55!black]
-  at (4.86, 3.40) {$X_B = \{x : x+B \subseteq X\}$};
+\node[lbl, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.6pt, rounded corners=1.2pt, draw=blue!45!black!40, text=blue!55!black]
+  at (1.50, 2.42) {$X_B = \{x : x+B \subseteq X\}$};
+\draw[->, blue!55!black, line width=0.65pt] (1.92, 2.66) -- (2.15, 3.24);
 
 \fill[red!65!black] (3.20, 4.02) circle (2.8pt);
 \draw[white, line width=0.6pt] (3.20, 4.02) circle (2.8pt);
-\node[lbl, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.8pt, rounded corners=1pt, text=red!55!black]
-  at (1.72, 4.40) {$F_B = B \cap B^\perp$\\[-1pt]{\fontsize{5.5}{6.3}\selectfont (finite, $|F_B| = N_B$)}};
+\node[lbl, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.8pt, rounded corners=1.2pt, draw=red!55!black!35, text=red!55!black]
+  at (1.28, 5.14) {$F_B = B \cap B^\perp$\\[-1pt]{\fontsize{5.5}{6.3}\selectfont (finite, $|F_B| = N_B$)}};
+\draw[->, red!60!black, line width=0.65pt] (2.12, 4.86) -- (3.12, 4.10);
 
 \draw[->, line width=1.2pt, black!80] (3.20, 2.66) -- (3.20, 1.56)
   node[midway, right=5pt, align=left, font=\sffamily\fontsize{6.4}{7.5}\selectfont]
   {$\alpha_B(b+b') = N_B b'$\\$\ker(\alpha_B) = B + B^\perp[N_B]$};
 
-\node[greenbox, minimum width=6.15cm, font=\sffamily\fontsize{6.0}{7.2}\selectfont] at (3.20, 0.58) {
+\node[greenbox, text width=6.15cm, inner sep=3.2pt, font=\sffamily\fontsize{5.9}{7.1}\selectfont] at (3.20, 0.58) {
   \textbf{Target $B^\perp \subset A_{L_1} \subset \mathbb{P}^r_{L_1}$} \; ($\dim B^\perp = g - \dim B < g$)\\[1pt]
-  Direct chart \& subtraction-law restriction (Lemma~3.9(3))\\[1pt]
-  {\fontsize{5.6}{6.5}\selectfont $Z_B = \alpha_B(X_B)$; no quotient embedding; outer IH on $\dim B^\perp < g$}
+  Direct chart \& subtraction-law restriction (Lemma~\ref{lem:poincare_complement}(3))\\[1pt]
+  {\fontsize{5.5}{6.4}\selectfont $Z_B = \alpha_B(X_B)$; no quotient embedding; induction on $\dim B^\perp < g$}
 };
 
 \draw[black!20, rounded corners=4pt, fill=black!1.5] (7.05, -0.35) rectangle (15.15, 6.20);
@@ -793,8 +771,8 @@ Given an effectively presented abelian variety $(A, c, \rho, \mathrm{law}, 0_A)$
 \draw[->, line width=0.85pt] (11.10, 3.24) -- (b2.north);
 \draw[->, line width=0.85pt] (13.52, 3.24) -- (b3.north);
 
-\node[box, draw=blue!55!black, fill=white, minimum width=7.30cm, align=center, font=\sffamily\fontsize{5.9}{7.1}\selectfont] (rec) at (11.10, 0.44) {
-  \textbf{Outer IH on $(B^\perp, Z'_t)$ via bounded-depth recursion over finite extensions:}\\
+\node[box, draw=blue!55!black, fill=white, text width=7.12cm, inner sep=3.2pt, align=center, font=\sffamily\fontsize{5.8}{7.0}\selectfont] (rec) at (11.10, 0.44) {
+  \textbf{Outer induction on $(B^\perp, Z'_t)$ via bounded-depth recursion over finite extensions:}\\
   covers $\alpha_B(x) \in Z'_t(L_1)$ by cosets $R'_k + C'_k$ over $L''/L'$ ($\dim C'_k < d$);\\
   recursion terminates in at most $d < g$ levels.
 };
@@ -843,7 +821,7 @@ and run Proposition~\ref{prop:grassmannian} at $D = D_0$ to compute $\cB_{D_0}(A
 \begin{enumerate}[label=\normalfont\arabic*.,leftmargin=1.8em]
   \item By Theorem~\ref{thm:cayley_hamilton_orbit}, compute $\Gamma = \Z f_1 \oplus \dots \oplus \Z f_{r_\Gamma} \oplus T \subseteq A(K)$ containing $\{f^n(P)\}_{n \ge 0}$ together with the exact coupled recurrence $(M_\Phi, \mathbf{u}_c, \Phi_T, \boldsymbol{\tau}, t_c)$ for $f^n(P) = \sum_{i=1}^{r_\Gamma} v_i(n) f_i + t(n)$.
   \item By Proposition~\ref{prop:effective_faltings_cosets}, compute an explicit finite extension $L/K$ and finite coset list $\{(Q_j, B_j)\}_{j=1}^J$ over $L$ with $Q_j + B_j \subseteq X$ and $X(K) \subseteq \bigcup_j (Q_j + B_j)$, so $\cN(f,P,X) = \bigcup_{j=1}^J \cN_j$ where $\cN_j := \{n \in \N : f^n(P) \in (Q_j + B_j) \cap \Gamma\}$.
-  \item \emph{Exact coset intersection $(Q_j + B_j) \cap \Gamma$ (no $\Phi$-invariance needed on $B_j$):} If $B_j = A$, then $\cN_j = \N$. If $B_j = \{0_A\}$, apply Theorem~\ref{thm:relation_lattice} over $L$ to $(\text{generators of }\Gamma, Q_j)$ to decide $Q_j \in \Gamma$ (if not, $\cN_j = \emptyset$; if so, $H_j := \{0_A\}$ and $\gamma_j := Q_j$). If $1 \le \dim B_j < g$, compute $(L_j, B_j^\perp, N_{B_j}, \alpha_{B_j})$ by Lemma~\ref{lem:poincare_complement}, evaluate $\alpha_{B_j}$ on the generators of $\Gamma$ and on $Q_j$ inside $(B_j^\perp, c|_{B_j^\perp}, \mathrm{law})$, and apply Theorem~\ref{thm:relation_lattice} on $B_j^\perp$ over $L_j$ with $-\alpha_{B_j}(Q_j)$ appended to decide $\alpha_{B_j}(Q_j) \in \alpha_{B_j}(\Gamma)$ (testing via SNF whether the $\gcd$ of the last coordinate of the relation lattice equals $1$, as in Lemma~\ref{lem:mult_relation_lattice}). If not, $\cN_j = \emptyset$. Otherwise we obtain $\gamma_0 \in \Gamma$ with $\alpha_{B_j}(\gamma_0) = \alpha_{B_j}(Q_j)$ and a generating set of $\Lambda_j := \ker(\alpha_{B_j}|_\Gamma) = \Gamma \cap (B_j + B_j^\perp[N_{B_j}])$. Since $N_{B_j} \Lambda_j \subseteq H_j := B_j \cap \Gamma \subseteq \Lambda_j$, enumerating a complete set of representatives $\mathcal{R}_j$ of the finite quotient $\Lambda_j / N_{B_j} \Lambda_j$ and testing $I(B_j) = 0$ on $\lambda \in \mathcal{R}_j$ yields an exact generating set of $H_j = B_j \cap \Gamma$, and testing $\gamma_0 + \lambda - Q_j \in B_j$ on $\lambda \in \mathcal{R}_j$ decides $(Q_j + B_j) \cap \Gamma \neq \emptyset$ and returns an exact witness $\gamma_j = \gamma_0 + \lambda_* \in \Gamma$ with $(Q_j + B_j) \cap \Gamma = \gamma_j + H_j$.
+  \item \emph{Exact coset intersection $(Q_j + B_j) \cap \Gamma$ (no $\Phi$-invariance needed on $B_j$):} If $B_j = A$, then $\cN_j = \N$. If $B_j = \{0_A\}$, apply Theorem~\ref{thm:relation_lattice} over $L$ to $(\text{generators of }\Gamma, Q_j)$ to decide $Q_j \in \Gamma$ (if not, $\cN_j = \emptyset$; if so, $H_j := \{0_A\}$ and $\gamma_j := Q_j$). If $1 \le \dim B_j < g$, compute $(L_j, B_j^\perp, N_{B_j}, \alpha_{B_j})$ by Lemma~\ref{lem:poincare_complement}, evaluate $\alpha_{B_j}$ on the generators of $\Gamma$ and on $Q_j$ inside $(B_j^\perp, c|_{B_j^\perp}, \mathrm{law})$, and apply Theorem~\ref{thm:relation_lattice} on $B_j^\perp$ over $L_j$ with $-\alpha_{B_j}(Q_j)$ appended to decide $\alpha_{B_j}(Q_j) \in \alpha_{B_j}(\Gamma)$ (testing via SNF whether the $\gcd$ of the last coordinate of the relation lattice equals $1$, as in Lemma~\ref{lem:mult_relation_lattice}). If not, $\cN_j = \emptyset$. Otherwise we obtain $\gamma_0 \in \Gamma$ with $\alpha_{B_j}(\gamma_0) = \alpha_{B_j}(Q_j)$ and a generating set of $\Lambda_j := \ker(\alpha_{B_j}|_\Gamma) = \Gamma \cap (B_j + B_j^\perp[N_{B_j}])$. Since $N_{B_j} \Lambda_j \subseteq H_j := B_j \cap \Gamma \subseteq \Lambda_j$, enumerating a complete set of representatives $\mathcal{R}_j$ of the finite quotient $\Lambda_j / N_{B_j} \Lambda_j$ and combining a generating set of $N_{B_j} \Lambda_j$ with all $\lambda \in \mathcal{R}_j$ satisfying $I(B_j)(\lambda) = 0$ yields an exact generating set of $H_j = B_j \cap \Gamma$, and testing $\gamma_0 + \lambda - Q_j \in B_j$ on $\lambda \in \mathcal{R}_j$ decides $(Q_j + B_j) \cap \Gamma \neq \emptyset$ and returns an exact witness $\gamma_j = \gamma_0 + \lambda_* \in \Gamma$ with $(Q_j + B_j) \cap \Gamma = \gamma_j + H_j$.
   \item \emph{Coupled Skolem and finite-state torsion extraction:} Compute the Smith Normal Form quotient $\psi_j = (\psi_{j,\mathrm{free}}, \psi_{j,\tors}) : \Gamma \twoheadrightarrow \Gamma / H_j \cong \Z^{s_j} \oplus T_j$.
   \begin{itemize}[leftmargin=1.4em]
     \item \emph{Torsion part:} Set $\widetilde{m}_j := \lcm(|T_j|, |T|)$. The reduced state $(\mathbf{v}(n) \bmod \widetilde{m}_j, t(n))$ evolves deterministically inside the finite set $(\Z/\widetilde{m}_j \Z)^{r_\Gamma} \times T$ of cardinality $\widetilde{m}_j^{r_\Gamma} |T|$ (tracking the torsion-mixing term $\sum_i v_i(n) \tau_i$), so iterating until the first repeat computes the exact preperiod and period of $\cN_{j,\tors} := \{n \in \N : \psi_{j,\tors}(f^n(P)) = \psi_{j,\tors}(\gamma_j)\}$.
@@ -886,10 +864,11 @@ satisfying~\eqref{eq:subspace_lhs} at $n = 0$ with equality. If $h(w) > H_0$, th
 \end{proof}
 
 \begin{theorem}[Effective weighted $T$-unit height bound]\label{thm:weighted_tunit}
-Using Theorem~\ref{thm:alpoge_inputs}{\normalfont(5)}, define $B_1(K, T, H_c) := H_c$, and for $r \ge 2$ with $S_T := \sum_{v \in T} \log N(\mathfrak{p}_v)$ and $\widetilde{H}_0 := \beta(r, r+1, d, 0)\,(1 + \log|D_K| + S_T + 2 d r H_c)$, set
+Using Theorem~\ref{thm:alpoge_inputs}{\normalfont(5)}, set $B_1(K, T, H_c) := H_c$. For $r \ge 2$, put $S_T := \sum_{v \in T} \log N(\mathfrak{p}_v)$ and define
 \begin{align*}
-  H'_c &:= H_c + \log 2 + 4^r(r+1)^2, & M_1 &:= \max_{1 \le m < r} B_m(K, T, H'_c), \\
-  H''_c &:= H_c + \log r + (r-1)(H_c + M_1), & M_2 &:= \max_{1 \le m < r} B_m(K, T, H''_c),
+  \widetilde{H}_0 &:= \beta(r, r+1, d, 0)\bigl(1 + \log|D_K| + S_T + 2 d r H_c\bigr), \\
+  H'_c &:= H_c + \log 2 + 4^r(r+1)^2, \qquad M_1 := \max_{1 \le m < r} B_m(K, T, H'_c), \\
+  H''_c &:= H_c + \log r + (r-1)(H_c + M_1), \qquad M_2 := \max_{1 \le m < r} B_m(K, T, H''_c),
 \end{align*}
 and $B_r(K, T, H_c) := \max(\log r + r \widetilde{H}_0 + H_c,\, M_1,\, M_2)$. Then every non-degenerate solution $(u_1, \dots, u_r) \in (\cO_{K,T}^\times)^r$ to $\sum_{i=1}^r c_i u_i = 1$ ($\max_i h(c_i) \le H_c$, no proper nonempty vanishing subsum) satisfies $\max_i h(u_i) \le B_r(K, T, H_c)$.
 \end{theorem}
@@ -899,21 +878,10 @@ We proceed by strong induction on $r$. The case $r = 1$ is immediate. For $r \ge
 \end{proof}
 
 \begin{lemma}[Self-contained effective multiplicative-relation lattice in $\G_m^N(K)$]\label{lem:mult_relation_lattice}
-Given $\gamma_1, \dots, \gamma_s, \mu \in \G_m^N(K)$ ($N \ge 1$), an explicit self-contained algorithm computes a $\Z$-basis of $\Lambda = \{\mathbf{m} \in \Z^s : \prod_{j=1}^s \gamma_j^{m_j} = \mathbf{1}\}$ and decides whether there exists $\mathbf{m}_0 \in \Z^s$ with $\prod_{j=1}^s \gamma_j^{m_{0,j}} = \mu$ (outputting one such $\mathbf{m}_0$ whenever it exists).
+Given a number field $K$ and $\gamma_1, \dots, \gamma_s, \mu \in \G_m^N(K)$ ($N \ge 1$), an explicit self-contained algorithm computes the finite root-of-unity group $\mu(K)$ (of order $w_K := |\mu(K)| \le 2[K:\Q]^2$), an explicit strict Northcott height gap $\eta_K > 0$ such that $h(\alpha) \ge \eta_K$ for every $\alpha \in K^\times \setminus \mu(K)$, and a $\Z$-basis of $\Lambda = \{\mathbf{m} \in \Z^s : \prod_{j=1}^s \gamma_j^{m_j} = \mathbf{1}\}$, and decides whether there exists $\mathbf{m}_0 \in \Z^s$ with $\prod_{j=1}^s \gamma_j^{m_{0,j}} = \mu$ (outputting one such $\mathbf{m}_0$ whenever it exists).
 \end{lemma}
 
-\begin{proof}
-\emph{Step~1 ($N = 1$: exact relation lattice for $\gamma_1, \dots, \gamma_s \in K^\times$).} Let $T \subset M_K^0$ be the finite set of finite places where any $\gamma_j$ has valuation $\neq 1$, and define $\mathrm{Log} : \cO_{K,T}^\times \to \R^M$ ($M = |M_K^\infty| + |T|$) by $x \mapsto (n_\nu \log|x|_\nu)_{\nu \in M_K^\infty} \oplus (\log|x|_v)_{v \in T}$, where the product formula yields $\|\mathrm{Log}(\alpha)\|_1 = 2 d h(\alpha)$. For any $\alpha \in K^\times$ with $h(\alpha) \le 1$, its minimal primitive integer polynomial $P(X) = \sum_{j=0}^m a_j X^j$ has degree $m \le d$ and Mahler measure $M(P) = \exp(m h(\alpha)) \le \exp(d)$, whence $|a_j| \le \binom{m}{j} M(P) \le 2^d \exp(d)$ for all $0 \le j \le m$. Explicit Northcott enumeration of $\{\alpha \in K^\times : h(\alpha) \le 1\}$ therefore computes the finite root-of-unity group $\mu(K) = \langle \zeta \rangle$ ($w_K := |\mu(K)| \le 2 d^2$, as $\varphi(n) \ge \sqrt{n/2}$) and the strict gap $\eta_K := \min(\{1\} \cup \{h(\alpha) : \alpha \in K^\times,\ 0 < h(\alpha) \le 1\}) > 0$, so every non-torsion $\alpha \in \cO_{K,T}^\times$ satisfies $\|\mathrm{Log}(\alpha)\|_2 \ge \delta_K := 2 d \eta_K / \sqrt{M} > 0$.
-
-Set $v_j := \mathrm{Log}(\gamma_j)$ and pick an explicit rational $L_0 \ge \max(\delta_K, \max_j \|v_j\|_2)$. Process $j = 1, \dots, s$ maintaining an $\R$-independent basis $B = \{v_{j_1}, \dots, v_{j_k}\}$ ($k \ge 0$, initially $0$):
-\begin{itemize}[leftmargin=1.6em]
-  \item If $k = 0$, test $\gamma_j^{w_K} = 1$; if yes, record $q^{(j)} = ()$, $a_{0,j} := 1$ (torsion), else set $k := 1, j_1 := j$.
-  \item If $k \ge 1$, Lemma~\ref{lem:minkowski_gram} on $\Lambda_{\mathrm{sat}} := \mathrm{Log}(\cO_{K,T}^\times) \cap \spn_\R(B)$ yields $\covol(\Lambda_{\mathrm{sat}}) \ge (\delta_K/\sqrt{k})^k$. Whenever $v_j = \sum_{a=1}^k q_a v_{j_a} \in \spn_\R(B)$, the index $I := [\Lambda_{\mathrm{sat}} : \Z B] = \covol(\Z B)/\covol(\Lambda_{\mathrm{sat}})$ satisfies $I \le D_k := \lceil (\sqrt{k} L_0 / \delta_K)^k \rceil$ (by Hadamard's bound $\covol(\Z B) \le L_0^k$), with $I q_a \in \Z$ and $|I q_a| \le L_0^k / \covol(\Lambda_{\mathrm{sat}}) \le D_k$ (by Cramer's rule and Hadamard, cancelling $\covol(\Z B)$). Thus $v_j \in \spn_\R(B)$ if and only if there exists $(a_0, \mathbf{a}) \in \{1, \dots, D_k\} \times [-D_k, D_k]^k$ with $(\gamma_j^{a_0} \prod_{\ell=1}^k \gamma_{j_\ell}^{a_\ell})^{w_K} = 1$. Testing this finite box decides $\R$-independence exact-algebraically: if no solution exists, append $j_{k+1} := j$ and increment $k$; otherwise record the minimal $a_{0,j} := a_0 \ge 1$ and $\mathbf{a}^{(j)} := \mathbf{a}$ (giving $q^{(j)} := -\mathbf{a}^{(j)}/a_{0,j}$).
-\end{itemize}
-Let $t := k$ be the final rank of $B$. If $t = 0$, then $\Lambda_{\mathrm{tor}} := \{\mathbf{m} \in \Z^s : \prod_j \gamma_j^{m_j} \in \mu(K)\} = \Z^s$. If $t \ge 1$, pad each $q^{(j)}$ with trailing zeros to length $t$ (setting $q^{(j_a)} := e_a, a_{0,j_a} := 1$), set $M_{\mathrm{den}} := \lcm_j a_{0,j}$, and form $W \in \Z^{s \times t}$ with rows $M_{\mathrm{den}} q^{(j)}$; since $\mathbf{m} \in \Lambda_{\mathrm{tor}} \iff \mathbf{m}^T W = \mathbf{0}$, Smith Normal Form $U W V = D$ yields an exact $\Z$-basis $\mathbf{b}_1, \dots, \mathbf{b}_{s-t}$ of $\Lambda_{\mathrm{tor}}$ from the last $s - t$ rows of $U$. Finally, compute $e_\ell \in \Z/w_K\Z$ with $\prod_j \gamma_j^{b_{\ell,j}} = \zeta^{e_\ell}$ and solve $\sum_\ell c_\ell e_\ell \equiv 0 \pmod{w_K}$ via SNF to output a $\Z$-basis of $\Lambda \subseteq \Z^s$.
-
-\emph{Step~2 (General $N \ge 1$ and $\mu$-membership).} For each coordinate $k = 1, \dots, N$, apply Step~1 to $(\gamma_{1,k}, \dots, \gamma_{s,k}, \mu_k^{-1}) \in (K^\times)^{s+1}$ to compute a $\Z$-basis of $\widetilde{\Lambda}^{(k)} := \{(\mathbf{m}, m_{s+1}) \in \Z^{s+1} : \mu_k^{-m_{s+1}} \prod_{j=1}^s \gamma_{j,k}^{m_j} = 1\}$, and compute $\widetilde{\Lambda} := \bigcap_{k=1}^N \widetilde{\Lambda}^{(k)}$ via SNF. Then $\Lambda = \{\mathbf{m} : (\mathbf{m}, 0) \in \widetilde{\Lambda}\}$ is extracted by SNF on the $(s+1)$-st coordinate, and $\exists \mathbf{m}_0$ with $\prod_j \gamma_j^{m_{0,j}} = \mu$ holds if and only if the $\gcd$ of the $(s+1)$-st coordinates of the basis of $\widetilde{\Lambda}$ equals $1$, in which case the Extended Euclidean Algorithm outputs $(\mathbf{m}_0, 1) \in \widetilde{\Lambda}$.
-\end{proof}
+The logarithmic-embedding, Hadamard--Cramer box enumeration, and Smith Normal Form proof of Lemma~\ref{lem:mult_relation_lattice} is given in Appendix~\ref{app:precision}.
 
 \begin{theorem}[Effective toric coset enumeration]\label{thm:toric_cosets}
 Using Theorem~\ref{thm:alpoge_inputs}{\normalfont(5)}, given $\Gamma = \langle \gamma_1, \dots, \gamma_s \rangle \subset \G_m^N(K)$ and $V = V(f_1, \dots, f_m) \subseteq \G_m^N$, an explicit algorithm outputs the canonical finite list of all maximal cosets $q_j \cdot H_j \subseteq V$ ($q_j \in \Gamma$, $H_j \subseteq \G_m^N$ a Zariski-closed diagonalizable algebraic subgroup, possibly disconnected) meeting $\Gamma$, covering $V(K) \cap \Gamma$.
@@ -978,7 +946,7 @@ Building on Theorem~\ref{thm:alpoge_inputs}{\normalfont(1)--(5)} (with Skolem de
 \begin{proof}
 \emph{Step~0 (Effective torus splitting and boundary-count scaling).} If $T_0$ is nonsplit over $K$, compute $K_{\mathrm{split}}/K$ and $T_{0,K_{\mathrm{split}}} \cong \G_{m,K_{\mathrm{split}}}^N$ as in Lemma~\ref{lem:semiabelian_sublattice} Step~0 and base-change $(G, f_i, P, V)$ to $K_{\mathrm{split}}$. By Lemma~\ref{lem:coset_list_extraction} (Appendix~\ref{app:size_norm}), replacing $B_S$ by $B'_S := [K_{\mathrm{split}}:K]\, B_S$ preserves $b_{\omega, K_{\mathrm{split}}}(z) \le B'_S$ uniformly on $\cO$. Replacing $K$ by $K_{\mathrm{split}}$, assume $T_0 = \G_m^N$.
 
-\emph{Step~1 (Orbit containment in one finitely generated $\Gamma \subset G(K)$).} Writing $g_A := \dim A$, since $\Hom(\G_m^N, A) = 0$, every $\Phi \in \End_K(G)$ induces $\Phi_T \in M_N(\Z)$ and $\Phi_A \in \End_K(A)$, so the monic integer polynomial $Q_\Phi(X) := \chi_{\Phi_T}(X) P_{\Phi_A}(X) \in \Z[X]$ of degree $D = 2 g_A + N$ satisfies $Q_\Phi(\Phi) = 0$ in $\End_K(G)$. Hence $\cO$ lies in $\Gamma := \langle \Phi_1^{j_1} \cdots \Phi_k^{j_k}(P),\ \Phi_1^{j_1} \cdots \Phi_k^{j_k}(c_a) : 0 \le j_b < D \rangle \subset G(K)$. Lemma~\ref{lem:semiabelian_sublattice} computes $\Gamma \cong \Z^r \oplus T$ and the exact coupled affine actions $(v, \tau) \mapsto (B_i v + \tilde{c}_i,\, \alpha_i(v) + \bar{B}_i \tau + \bar{c}_i)$ (tracking the torsion-mixing homomorphism $\alpha_i : \Z^r \to T$). In the split case $G = A \times \G_m^N$, letting $S$ be the finite set of finite places where any $\G_m^N$-coordinate of any generator of $\Gamma$ is not a unit, Proposition~\ref{prop:segre_logforms} (Appendix~\ref{app:logforms}) certifies $b_{\omega_{\mathrm{prod}}}(z) \le B'_S := \sum_{v \in S} \log N(\mathfrak{p}_v)$ uniformly for all $z \in \Gamma$.
+\emph{Step~1 (Orbit containment in one finitely generated $\Gamma \subset G(K)$).} Writing $g_A := \dim A$, since $\Hom(\G_m^N, A) = 0$, every $\Phi \in \End_K(G)$ induces $\Phi_T \in M_N(\Z)$ and $\Phi_A \in \End_K(A)$, so the monic integer polynomial $Q_\Phi(X) := \chi_{\Phi_T}(X) P_{\Phi_A}(X) \in \Z[X]$ of degree $D = 2 g_A + N$ satisfies $Q_\Phi(\Phi) = 0$ in $\End_K(G)$. Hence $\cO$ lies in $\Gamma := \langle \Phi_1^{j_1} \cdots \Phi_k^{j_k}(P),\ \Phi_1^{j_1} \cdots \Phi_k^{j_k}(c_a) : 0 \le j_b < D \rangle \subset G(K)$. Lemma~\ref{lem:semiabelian_sublattice} computes $\Gamma \cong \Z^r \oplus T$ (and applying Lemma~\ref{lem:semiabelian_sublattice} with $H = \{0\}$ and $Q = \Phi_i(f_j)$ extracts the exact $\Z^r \oplus T$-coordinates of every $\Phi_i(f_j)$) together with the exact coupled affine actions $(v, \tau) \mapsto (B_i v + \tilde{c}_i,\, \alpha_i(v) + \bar{B}_i \tau + \bar{c}_i)$ (tracking the torsion-mixing homomorphism $\alpha_i : \Z^r \to T$). In the split case $G = A \times \G_m^N$, letting $S$ be the finite set of finite places where any $\G_m^N$-coordinate of any generator of $\Gamma$ is not a unit, Proposition~\ref{prop:segre_logforms} (Appendix~\ref{app:logforms}) certifies $b_{\omega_{\mathrm{prod}}}(z) \le B'_S := \sum_{v \in S} \log N(\mathfrak{p}_v)$ uniformly for all $z \in \Gamma$.
 
 \emph{Step~2 (Orbit coset covering).} In the pure abelian case ($G = A$ as in Section~\ref{sec:abelian}), Proposition~\ref{prop:effective_faltings_cosets} and Step~3 of Theorem~\ref{thm:main1}(a) yield a finite list $\{q_j + H_j\}_{j=1}^M$ ($q_j \in \Gamma$, $q_j + H_j \subseteq V$) covering $V(K) \cap \Gamma$; in the pure torus case ($G = \G_m^N$), Theorem~\ref{thm:toric_cosets} does the same directly. In the general semiabelian case with a logarithmic-$1$-form presentation, Appendix~\ref{app:size_norm} (Lemma~\ref{lem:coset_list_extraction}) normalizes all defining polynomials, forms, and laws to integer lifts in $\Z[\theta]$ at an explicit joint size parameter $s_0$, invokes Theorem~\ref{thm:alpoge_inputs}(1b), enumerates all bounded-size subgroups and bounded-height translates, tests containment strictly on the open interior of $\overline{G}$, and filters via Lemma~\ref{lem:semiabelian_sublattice} to output $\{q_j + H_j\}_{j=1}^M$ ($q_j \in \Gamma$, $q_j + H_j \subseteq V$) satisfying
 \[
@@ -991,6 +959,7 @@ Intersecting with $\cO \subseteq \Gamma$ yields $V(K) \cap \cO = \bigcup_{j=1}^M
 \emph{Step~4 (Finishing {\normalfont(b)}, $k \ge 2$).} For each $q_j + H_j$, write $\psi_{j,\mathrm{free}}(x) - \psi_{j,\mathrm{free}}(q_j) = L_j (v, 1)^T$ for an explicit integer matrix $L_j \in M_{s_j \times (r+1)}(\Z)$. On $\Z^{s_j}$, the free condition $L_j \widetilde{B}_1^{n_1} \cdots \widetilde{B}_k^{n_k}(v_0, 1)^T = \mathbf{0}$ is solved as an explicit thresholded shifted-sublattice union by Theorem~\ref{thm:commuting_matrices}; on the finite set $F_j = (\Z/M_j\Z)^r \times T$, the commuting maps $\bar{f}_1, \dots, \bar{f}_k$ yield an explicit thresholded shifted-sublattice union by Lemma~\ref{lem:aug_diag_finite}(2). Intersecting via SNF completes the proof.
 \end{proof}
 
+\needspace{5\baselineskip}
 \subsection{Undecidability and non-semilinearity boundaries}\label{subsec:undecidability}
 
 \begin{figure}[t]
@@ -1004,9 +973,9 @@ Intersecting with $\cO \subseteq \Gamma$ yields $V(K) \cap \cO = \bigcup_{j=1}^M
     note/.style={font=\sffamily\fontsize{5.9}{6.9}\selectfont, align=left, rounded corners=1.5pt, inner sep=2.4pt}
 ]
 \begin{scope}[xshift=0cm]
-  \node[paneltitle] at (3.15, 5.14) {(a) Decidable Semilinear Set (Thms.~4.5 \& 4.8(b))};
+  \node[paneltitle] at (3.15, 5.14) {(a) Decidable Semilinear Set (Thms.~\ref{thm:commuting_matrices} \& \ref{thm:semiabelian_dml}(b))};
   \node[font=\sffamily\itshape\fontsize{6.1}{7.1}\selectfont, text=green!35!black] at (3.20, 4.82)
-    {Augmented-diagonalizable commuting maps ($0$ translation on $E_{\mathbf{1}}$)};
+    {Augmented-diagonalizable commuting maps (zero translation on $E_{\mathbf{1}}$)};
   \fill[green!45!black!10] (0.72, 0.25) rectangle (5.92, 4.18);
   \draw[green!45!black!70, densely dashed, line width=0.75pt] (0.72, 0.25) -- (5.92, 0.25);
   \draw[green!45!black!70, densely dashed, line width=0.75pt] (0.72, 0.25) -- (0.72, 4.18);
@@ -1042,9 +1011,9 @@ Intersecting with $\cO \subseteq \Gamma$ yields $V(K) \cap \cO = \bigcup_{j=1}^M
     {$(\mathbf{a}_\alpha + \Lambda_\alpha) \cap (\mathbf{s}_\alpha + \mathbb{N}^2)$\\[-1pt]Threshold $\mathbf{s}_\alpha \in \{0,1\}^2$};
 \end{scope}
 \begin{scope}[xshift=7.85cm]
-  \node[paneltitle] at (3.15, 5.14) {(b) Non-Semilinear \& Undecidability Boundary (Thm.~4.9)};
+  \node[paneltitle] at (3.15, 5.14) {(b) Non-Semilinear \& Undecidability Boundary (Thm.~\ref{thm:undecidability})};
   \node[font=\sffamily\itshape\fontsize{6.1}{7.1}\selectfont, text=red!55!black] at (3.20, 4.82)
-    {Dropping $0$-translation on $E_{\mathbf{1}}$ or semisimplicity escapes all lattices};
+    {Dropping zero translation on $E_{\mathbf{1}}$ or semisimplicity escapes all lattices};
   \foreach \x in {0,...,8} {
     \draw[black!10, line width=0.35pt] (\x*0.72, 0) -- (\x*0.72, 4.18);
     \node[axlbl, below=1.5pt] at (\x*0.72, 0) {$\x$};
@@ -1057,22 +1026,26 @@ Intersecting with $\cO \subseteq \Gamma$ yields $V(K) \cap \cO = \bigcup_{j=1}^M
   \draw[->, line width=0.8pt] (0, 0) -- (0, 4.35) node[above=1pt, axlbl] {$n_2$};
   \draw[red!65!black, line width=1.15pt, domain=0:4.06, samples=60]
     plot (\x*0.72, {pow(2, \x)*0.25});
-  \foreach \nx/\ny in {0/1, 1/2, 2/4, 3/8, 4/16} {
-    \fill[red!65!black] (\nx*0.72, \ny*0.25) circle (2.5pt);
+  \foreach \nx/\ny in {0/1, 1/2, 3/8} {
+    \fill[red!65!black] (\nx*0.72, \ny*0.25) circle (2.6pt);
+  }
+  \foreach \nx/\ny in {2/4, 4/16} {
+    \fill[red!65!black] (\nx*0.72, \ny*0.25) circle (3.9pt);
+    \draw[white, line width=0.7pt] (\nx*0.72, \ny*0.25) circle (2.6pt);
   }
   \draw[violet!75!black, densely dashed, line width=1.15pt, domain=0:4.06, samples=60]
     plot (\x*0.72, {(\x*\x)*0.25});
   \foreach \nx/\ny in {0/0, 1/1, 2/4, 3/9, 4/16} {
-    \fill[violet!75!black] (\nx*0.72-0.06, \ny*0.25-0.06) rectangle (\nx*0.72+0.06, \ny*0.25+0.06);
+    \fill[violet!75!black] (\nx*0.72-0.055, \ny*0.25-0.055) rectangle (\nx*0.72+0.055, \ny*0.25+0.055);
   }
-  \node[note, fill=white, draw=violet!75!black, text=violet!65!black, anchor=west] at (3.00, 2.88)
-    {\textbf{Unipotent $\{(m_1, m_1^2)\}$}\\[1.5pt]Shift $P = m_2 - m_1^2$ on\\[1.0pt]$\mathbb{G}_a^d,\,\mathbb{G}_m^d,\,E^d$ (Thm.~4.9(1))\\[0.5pt]{\fontsize{5.4}{6.2}\selectfont $k=9$ $\implies$ Hilbert 10th undec.}};
-  \draw[->, violet!75!black, line width=0.75pt] (2.99, 2.66) -- (2.26, 2.28);
-  \node[note, fill=white, draw=red!65!black, text=red!55!black, anchor=west] at (3.00, 1.15)
-    {\textbf{Exponential $\{(n_1, 2^{n_1})\}$}\\[1.5pt]$f_1=(x^2,y),\, f_2=(x,2y)$\\[1.0pt]on $\mathbb{G}_m^2$ (Thm.~4.9(2))\\[0.5pt]{\fontsize{5.4}{6.2}\selectfont Sharpness of $0$-transl.\ on $E_{\mathbf{1}}$}};
-  \draw[->, red!65!black, line width=0.75pt] (2.99, 1.48) -- (2.26, 1.96);
-  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=black!65, anchor=east] at (1.35, 1.16) {$(2,4)$};
-  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=black!65, anchor=east] at (2.78, 3.98) {$(4,16)$};
+  \node[note, fill=white, fill opacity=0.95, text opacity=1, draw=violet!75!black, text=violet!65!black, anchor=north west, inner sep=1.8pt, font=\sffamily\fontsize{5.1}{6.0}\selectfont] at (0.10, 4.14)
+    {\textbf{Unipotent $\{(m_1, m_1^2)\}$}\\[0.8pt]Shift $P = m_2 - m_1^2$\\[0.5pt]on $\mathbb{G}_a^d,\,\mathbb{G}_m^d,\,E^d$\\[0.5pt]{\fontsize{4.8}{5.5}\selectfont Thm.~\ref*{thm:undecidability}(1): $k\!=\!9$}\\[-0.3pt]{\fontsize{4.8}{5.5}\selectfont undecidable}};
+  \draw[->, violet!75!black, line width=0.75pt] (1.30, 2.82) -- (2.08, 2.32);
+  \node[note, fill=white, fill opacity=0.95, text opacity=1, draw=red!65!black, text=red!55!black, anchor=west] at (3.06, 1.56)
+    {\textbf{Exponential $\{(n_1, 2^{n_1})\}$}\\[1.2pt]$f_1=(x^2,y),\, f_2=(x,2y)$\\[0.8pt]on $\mathbb{G}_m^2$ (Thm.~\ref*{thm:undecidability}(2))\\[0.4pt]{\fontsize{5.2}{6.0}\selectfont Sharpness of zero translation on $E_{\mathbf{1}}$}};
+  \draw[->, red!65!black, line width=0.75pt] (3.05, 1.76) -- (2.25, 1.97);
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=black!65, anchor=west] at (1.56, 0.90) {$(2,4)$};
+  \node[font=\sffamily\fontsize{5.5}{6.2}\selectfont, text=black!65, anchor=west] at (3.02, 4.00) {$(4,16)$};
 \end{scope}
 \end{tikzpicture}
 }
@@ -1085,7 +1058,7 @@ Independently of \cite{Alpoge2026}:
 \begin{enumerate}[label=\normalfont(\arabic*)]
   \item \emph{(Uniform $k = 9$ undecidability across $\G_a^d$, $\G_m^d$, and $E^d$ for a single codimension-$1$ subgroup target.)} Let $P(x_1, \dots, x_9) \in \Z[x_1, \dots, x_9]$ be an arbitrary polynomial of total degree $D$, set $d := \binom{9+D}{D}$, equip $W_D = \Q[x_1, \dots, x_9]_{\le D}$ with the $\Z$-basis of binomial polynomials $e_{\boldsymbol{\alpha}}(x) = \prod_{i=1}^9 \binom{x_i}{\alpha_i}$ ($|\boldsymbol{\alpha}| \le D$, in which $P$ has integer coordinate vector $v_P \in \Z^d$), and let $T_1, \dots, T_9 \in \SL_d(\Z)$ be the pairwise commuting upper-triangular unipotent matrices representing the shifts $(T_i f)(x) = f(x + e_i)$. Then deciding $\exists (n_1, \dots, n_9) \in \N^9 : \Phi_1^{n_1} \cdots \Phi_9^{n_9}(x_0) \in H$ is \emph{undecidable} in all three group settings for a single codimension-$1$ algebraic subgroup target:
   \begin{enumerate}[label=\normalfont(\alph*)]
-    \item \emph{Additive group $\G_a^d$:} $\Phi_i = T_i$, $x_0 = v_P$, hyperplane $H = \{y_{\mathbf{0}} = 0\}$ (and already on $\G_a^{10}$ with $M_i = I_{10} + E_{i,0} \in \SL_{10}(\Z)$ for the hypersurface $V_P$);
+    \item \emph{Additive group $\G_a^d$:} $\Phi_i = T_i$, $x_0 = v_P$, hyperplane $H = \{y_{\mathbf{0}} = 0\}$ (and already on $\G_a^{10}$ with coordinates $(y_0, y_1, \dots, y_9)$, starting point $e_0 = (1, 0, \dots, 0)$, and $M_i = I_{10} + E_{i,0} \in \SL_{10}(\Z)$ for the hypersurface $V_P = \{P(y_1, \dots, y_9) = 0\}$);
     \item \emph{Split torus $\G_m^d$:} $\Phi_i \in \Aut(\G_m^d)$ defined by $T_i$, $x_0 = (2^{(v_P)_{\boldsymbol{\alpha}}})_{\boldsymbol{\alpha}} \in \G_m^d(\Q)$, codimension-$1$ subtorus $H = \{z_{\mathbf{0}} = 1\}$;
     \item \emph{Abelian variety $E^d/\Q$:} for any elliptic curve $E/\Q$ with a fixed non-torsion $P_0 \in E(\Q)$, $\Phi_i \in \Aut_\Q(E^d)$ defined by $T_i$, $x_0 = ((v_P)_{\boldsymbol{\alpha}} \cdot P_0)_{\boldsymbol{\alpha}} \in E^d(\Q)$, codimension-$1$ abelian subvariety $H = \{Q_{\mathbf{0}} = O_E\}$.
   \end{enumerate}
@@ -1098,8 +1071,15 @@ Independently of \cite{Alpoge2026}:
 By Pascal's identity $\binom{x_i + 1}{\alpha_i} = \binom{x_i}{\alpha_i} + \binom{x_i}{\alpha_i - 1}$, each shift $T_i$ acts on the $\Z$-basis $\{e_{\boldsymbol{\alpha}}\}$ by an upper-triangular integer unipotent matrix in $\SL_d(\Z)$, pairwise commuting because shifts commute, and the $e_{\mathbf{0}}$-coordinate of $T_1^{n_1} \cdots T_9^{n_9} v_P$ equals $(T_1^{n_1} \cdots T_9^{n_9} P)(\mathbf{0}) = P(n_1, \dots, n_9)$ identically. Thus the target condition reduces to $P(n_1, \dots, n_9) = 0$ in (a), $2^{P(n_1, \dots, n_9)} = 1 \iff P(n_1, \dots, n_9) = 0$ in (b), and $P(n_1, \dots, n_9) \cdot P_0 = O_E \iff P(n_1, \dots, n_9) = 0$ (since $P_0$ is non-torsion) in (c). By Jones \cite{Jon82} (refining Matiyasevich--Robinson--Davis--Putnam), testing $\exists \mathbf{n} \in \N^9 : P(\mathbf{n}) = 0$ is undecidable. Part~(2) follows directly from $f_1^{n_1} f_2^{n_2}(2,1) = (2^{2^{n_1}}, 2^{n_2})$, which meets $\{x = y\}$ if and only if $n_2 = 2^{n_1}$.
 \end{proof}
 
-\begin{remark}[Relation to Scanlon--Yasufuku \cite{SY14} and Ganz \cite{Ganz2026}]\label{rem:unipotent_lit}
-Theorem~\ref{thm:undecidability}(1) tightens Scanlon--Yasufuku \cite{SY14} via a single uniform integer binomial-polynomial shift basis and Jones's $9$-variable theorem \cite{Jon82} ($k = 9$ sufficient, not proved minimal); moreover, because Jones \cite{Jon82} constructs a universal $9$-variable Diophantine polynomial of fixed degree $D_0$, undecidability already holds in a single fixed ambient dimension $d_0 = \binom{9 + D_0}{D_0}$ with fixed commuting unipotent automorphisms $\Phi_1, \dots, \Phi_9$ and only the starting point varying. It complements Ganz \cite[\S\S3.1--3.2]{Ganz2026}, where commuting rank-$\le 2$ square-zero unipotent displacements on $\G_a^d$ and $E^d$ give undecidability with arbitrary generator counts and higher-codimension fibers.
+\begin{remark}[Relation to Scanlon--Yasufuku \cite{SY14}, Bell \cite{Bell2026}, and Ganz \cite{Ganz2026}]\label{rem:unipotent_lit}
+Theorem~\ref{thm:undecidability}(1) tightens Scanlon--Yasufuku \cite{SY14} via a single uniform integer binomial-polynomial shift basis and Jones's $9$-variable theorem \cite{Jon82} ($k = 9$ sufficient, not proved minimal); moreover, because Jones \cite{Jon82} constructs a universal $9$-variable Diophantine polynomial of fixed degree $D_0$, undecidability already holds in a single fixed ambient dimension $d_0 = \binom{9 + D_0}{D_0}$ with fixed commuting unipotent automorphisms $\Phi_1, \dots, \Phi_9$ and only the starting point varying. It contrasts with Bell's recent undecidability theorem \cite{Bell2026} for single-map \emph{subvariety-to-subvariety} hitting $\{n : \varphi^n(Y) \cap Z \neq \emptyset\}$ (where a single fixed $(X,\varphi)$ suffices once the starting point is replaced by a subvariety $Y$) and complements Ganz \cite[\S\S3.1--3.2]{Ganz2026}, where commuting rank-$\le 2$ square-zero unipotent displacements on $\G_a^d$ and $E^d$ give undecidability with arbitrary generator counts and higher-codimension fibers.
+\end{remark}
+
+\needspace{4\baselineskip}
+\begin{remark}[Many-one equivalence with $k$-variable Hilbert's tenth problem and decidability at $k = 2$]\label{rem:k2_unipotent}
+Fix $G \in \{\G_a^d, \G_m^d, E^d\}$ over $\Q$ (with $\End_\Q(E) = \Z$, so $\Aut_\Q(\G_m^d) = \Aut_\Q(E^d) = \GL_d(\Z)$), $k \ge 1$ pairwise commuting unipotent $\Q$-automorphisms $\Phi_1, \dots, \Phi_k \in \Aut_\Q(G)$, $x_0 \in G(\Q)$, and a (possibly disconnected) codimension-$1$ $\Q$-algebraic subgroup $H \subseteq G$, cut out by a surjective homomorphism $\varphi : G \to G_1 \in \{\G_a, \G_m, E\}$ via $\varphi(x) \in F$ for a finite torsion subgroup $F \subset G_1(\Qbar)$ (the same argument applies over any number field $K$). The coordinates of $x_0$ generate a finitely generated subgroup $\Gamma_0 \cong \Z^r \oplus T_0$ inside $G_1(\Q)$ (computed by linear algebra on $\G_a$, Lemma~\ref{lem:mult_relation_lattice} on $\G_m$, or Theorem~\ref{thm:relation_lattice} using Theorem~\ref{thm:alpoge_inputs}{\normalfont(2)--(3)} on $E/\Q$). Writing $\Phi_i = I + N_i$ with commuting nilpotent $N_i$, Newton's binomial expansion gives $\varphi(\Phi_1^{m_1} \cdots \Phi_k^{m_k}(x_0)) = \sum_{u=1}^r F_u(\mathbf{m}) e_u + \tau(\mathbf{m})$, where each $F_u(\mathbf{m}) \in \Q[m_1, \dots, m_k]$ is integer-valued on $\N^k$ with common denominator $M \in \Z_{>0}$ clearing all binomial denominators $1/j!$, and $\tau(\mathbf{m}) \in T_0$ is periodic modulo $L := M |T_0|$. Collapsing the free system via the sum of squares $F(\mathbf{m}) := \sum_{u=1}^r (M F_u(\mathbf{m}))^2 \in \Z[m_1, \dots, m_k]$ and taking the product $Q(\mathbf{n}) := \prod_{\mathbf{r} \in \mathcal{R}_{\mathrm{good}}} F(\mathbf{r} + L\mathbf{n}) \in \Z[n_1, \dots, n_k]$ over all admissible residue classes $\mathcal{R}_{\mathrm{good}} := \{\mathbf{r} \in \{0,\dots,L-1\}^k : \tau(\mathbf{r}) \in F \cap T_0\}$ (putting $Q \equiv 1$ if $\mathcal{R}_{\mathrm{good}} = \emptyset$) reduces emptiness of $\{\mathbf{m} \in \N^k : \Phi_1^{m_1}\cdots\Phi_k^{m_k}(x_0) \in H\}$ to $\exists \mathbf{n} \in \N^k : Q(\mathbf{n}) = 0$ without adding variables. Conversely, the binomial-polynomial shift construction of Theorem~\ref{thm:undecidability}(1) embeds every $Q \in \Z[x_1, \dots, x_k]$ into all three group families. Thus $k$-generator commuting unipotent codimension-$1$ subgroup hitting is many-one equivalent to $k$-variable Diophantine solvability over $\N^k$.
+
+In particular, at $k = 2$, even though return sets can be non-semilinear (such as $\{(m_1, m_1^2)\}$), emptiness is \emph{decidable} building on Theorem~\ref{thm:alpoge_inputs}{\normalfont(6)} (plus Theorem~\ref{thm:alpoge_inputs}{\normalfont(2)--(3)} on $E^d$): on each admissible residue class $\mathbf{r} \in \mathcal{R}_{\mathrm{good}}$, decompose $V(M F_1(\mathbf{r} + L\mathbf{n}), \dots, M F_r(\mathbf{r} + L\mathbf{n})) \subset \A^2_\Q$ via \textbf{(P3)} into isolated points (enumerated by \textbf{(P2)}), trivial horizontal/vertical lines, and geometrically irreducible plane curves $C \subset \A^2_{\Qbar}$. Non-$\Q$-defined curves have finite explicit rational points $C \cap C^\sigma$; every $\Q$-defined curve with $2g(C) + n_\infty(C) > 2$ has explicitly bounded integer points by Theorem~\ref{thm:alpoge_inputs}{\normalfont(6)(i)} (at $F = \Q$, $S = \emptyset$); and every $\Q$-defined curve with $2g(C) + n_\infty(C) \le 2$ ($g = 0$, $n_\infty \in \{1, 2\}$) is classically decidable over $\Z^2$ by Poulakis--Voskos \cite{PV02}, with restriction to $\N^2$ decided elementarily across all four subcases (polynomial parameterization for $n_\infty = 1$; finitely many Laurent solutions for rational $n_\infty = 2$; compact real locus for imaginary quadratic $n_\infty = 2$; and finitely many generalized Pell orbits with periodic integrality and fixed asymptotic signs as $m \to \pm\infty$ for real quadratic $n_\infty = 2$). Consequently, the genuine open undecidability threshold satisfies $k_{\min} \in \{3, \dots, 9\}$, matching the open minimal variable count of Hilbert's tenth problem over $\N$.
 \end{remark}
 
 \begin{remark}[Non-semiabelian coupled limit]\label{rem:coupled_limit}
@@ -1123,6 +1103,7 @@ Given a curve $C \subset \A^N_K$ ($N \ge 2$), an explicit algorithm decomposes $
 For any $f(z) = \sum_{j=0}^d a_j z^j \in K[z]$ ($d \ge 2$, $a_d \neq 0$), elementary placewise bounds yield an explicit $C_1(f) > 0$ with $|h(f(z)) - d h(z)| \le C_1(f)$ and $|h(z) - \hat{h}_f(z)| \le C(f) := C_1(f)/(d-1)$ ($\hat{h}_f(f(z)) = d \hat{h}_f(z)$). Given $x \in K$, explicit Northcott enumeration of $B_K(f) := \{y \in K : h(y) \le C(f)\}$ (cardinality $M_0$) decides preperiodicity: iterating $k = 0, 1, \dots, M_0$ either finds a repeat $f^{n_0 + p}(x) = f^{n_0}(x)$ with $n_0 + p \le M_0$, or reaches an index $k \le M_0$ with $h(f^k(x)) > C(f)$ (since every preperiodic point $y \in K$ has $\hat{h}_f(y) = 0$ and thus lies in $B_K(f)$, forcing a repeat by $k = M_0$ by pigeonhole), certifying $\hat{h}_f(x) \ge \varepsilon(f,x) := (h(f^k(x)) - C(f))/d^k > 0$ and $\hat{h}_f(x) \le H_{\mathrm{up}}(f,x) := (h(f^k(x)) + C(f))/d^k$, with $h(f^n(x)) \ge d^n \varepsilon(f,x) - C(f)$ for all $n \ge 0$.
 \end{lemma}
 
+\needspace{4\baselineskip}
 \begin{lemma}[Effective special-polynomial recognition]\label{lem:special_poly}
 A polynomial $f \in K[z]$ of degree $d \ge 2$ is \emph{special} (linearly conjugate over $\Qbar$ to $z^d$ or $\pm T_d(z)$, where $T_d(t + t^{-1}) = t^d + t^{-d}$ is the monic Chebyshev polynomial) if and only if, after putting $f$ into monic centered form $\tilde{f}(z) = \lambda \circ f \circ \lambda^{-1}(z) = z^d + c_{d-2} z^{d-2} + \dots + c_0$ over a computable extension of degree $\le d - 1$, either {\normalfont(1)} $c_{d-2} = \dots = c_0 = 0$ (power type $z^d$), or {\normalfont(2)} there exists $\gamma \in \Qbar^\times$ with $\gamma^{d-1} \in \{1, -1\}$ such that $\gamma^{-1}\tilde{f}(\gamma z) = \gamma^{d-1} T_d(z)$. Thus whether $f$ is special or \emph{disintegrated} (non-special), and the exact conjugacy when special, are decided by testing the $2(d-1)$ roots of $\gamma^{d-1} = \pm 1$.
 \end{lemma}
@@ -1134,12 +1115,16 @@ Any linear conjugacy between monic centered polynomials of degree $d$ is a pure 
 \subsection{Fixed-field pullback-or-periodic dichotomy and Laurent-series common-iterate test}\label{subsec:pullback_dichotomy}
 
 \begin{lemma}[Punctured Riemann--Hurwitz for polynomial pullbacks]\label{lem:punctured_rh}
-Let $F = (f_1, \dots, f_N) : \A^N \to \A^N$ ($\deg f_i \ge 2$), $C \subset \A^N$ a geometrically irreducible curve, and $D \subseteq F^{-m}(C)$ ($m \ge 1$) a geometrically irreducible component with finite morphism $\psi = F^m|_D : D \to C$ of degree $M \ge 1$, extending to $\overline{\psi} : \overline{D} \to \overline{C}$. Then $\overline{\psi}^{-1}(\infty(C)) = \infty(D)$ and
+Let $F = (f_1, \dots, f_N) : \A^N \to \A^N$ ($\deg f_i \ge 2$), $C \subset \A^N$ a geometrically irreducible curve, and $D \subseteq F^{-m}(C)$ ($m \ge 1$) a geometrically irreducible component with finite morphism $\psi = F^m|_D : D \to C$ of degree $M \ge 1$, inducing $\overline{\psi} : \overline{D} \to \overline{C}$ between their smooth projective models (normalizations) with $\infty(D) \subset \overline{D}$ and $\infty(C) \subset \overline{C}$ the respective sets of places at infinity. Then $\overline{\psi}^{-1}(\infty(C)) = \infty(D)$ and
 \[
-  2 g(D) - 2 + n_\infty(D) \;=\; M\bigl(2 g(C) - 2 + n_\infty(C)\bigr) \;+\; \sum_{P \in D} \bigl(e_P(\overline{\psi}) - 1\bigr).
+  2 g(D) - 2 + n_\infty(D) \;=\; M\bigl(2 g(C) - 2 + n_\infty(C)\bigr) \;+\; \sum_{P \in \overline{D} \setminus \infty(D)} \bigl(e_P(\overline{\psi}) - 1\bigr).
 \]
-In particular: {\normalfont(1)} $2g(C) + n_\infty(C) > 2 \implies 2g(D) + n_\infty(D) > 2$; {\normalfont(2)} if $g(C) = 0$ and $n_\infty(C) = 2$, then $2g(D) + n_\infty(D) \le 2 \iff g(D) = 0$, $n_\infty(D) = 2$, and $\psi : D \to C$ is unramified on $D$; {\normalfont(3)} if $F^p(C) = C$ ($p \ge 1$, so $M \ge 2$), then $2g(C) + n_\infty(C) \le 2$.
+In particular: {\normalfont(1)} $2g(C) + n_\infty(C) > 2 \implies 2g(D) + n_\infty(D) > 2$; {\normalfont(2)} if $g(C) = 0$ and $n_\infty(C) = 2$, then $2g(D) + n_\infty(D) \le 2 \iff g(D) = 0$, $n_\infty(D) = 2$, and $\overline{\psi}$ is unramified on the smooth affine locus $\overline{D} \setminus \infty(D)$; {\normalfont(3)} if $F^p(C) = C$ ($p \ge 1$, so $M \ge 2$), then $2g(C) + n_\infty(C) \le 2$.
 \end{lemma}
+
+\begin{proof}
+Because each $f_i$ is a nonconstant polynomial, $F^m : \A^N \to \A^N$ is finite (hence proper), so a place $P \in \overline{D}$ has a pole in some coordinate if and only if $\overline{\psi}(P) \in \overline{C}$ has a pole, giving $\overline{\psi}^{-1}(\infty(C)) = \infty(D)$. Applying Riemann--Hurwitz to $\overline{\psi} : \overline{D} \to \overline{C}$ and using $\sum_{P \in \infty(D)} e_P(\overline{\psi}) = M n_\infty(C)$ yields the stated Euler-characteristic identity. Part~(1) is immediate because both terms on the right are nonnegative with the first positive; in~(2), the right-hand side vanishes if and only if $\overline{\psi}$ is unramified on $\overline{D} \setminus \infty(D)$, in which case surjectivity of $\overline{\psi} : \infty(D) \to \infty(C)$ gives $n_\infty(D) \ge n_\infty(C) = 2$, forcing $g(D) = 0$ and $n_\infty(D) = 2$; in~(3), choosing a coordinate $i$ nonconstant on $C$ gives $M = (\deg f_i)^p \ge 2$, forcing $2g(C) - 2 + n_\infty(C) \le 0$.
+\end{proof}
 
 \begin{lemma}[Chain-rule ramification criterion for monomial conjugacy]\label{lem:ramification_criterion}
 Let $f \in \C[z]$ have degree $d \ge 2$. If there exists a constant $B \ge 1$ such that for infinitely many $k \ge 1$ there exists a finite point $z_k \in \C$ with ramification index $e(f^k, z_k) \ge d^k / B$, then $f$ is linearly conjugate over $\C$ to $z^d$. In particular, if $f$ is not conjugate to $z^d$, then no iterate $f^a$ ($a \ge 1$) is conjugate to $z^{d^a}$.
@@ -1175,16 +1160,16 @@ Set $L := \lfloor \log(B)/\log(d/(d-1)) \rfloor$ and pick $k > 2L + 1$ with $e(f
 \node[cnode] (E0) at (3.85, 3.85) {$E$};
 \node[lbl, right=5pt, text=blue!45!black] at (E0.east) {$\in \mathcal{C}_0(E)$ ($K'$-defined)};
 
-\node[gnode] (G1) at (1.84, 2.55) {\textbf{Non-$K'$-def.}\\[-0.5pt]$D' \cap (D')^\sigma \subseteq \Sigma_1$\\{\fontsize{5.2}{6}\selectfont finite (pruned)}};
+\node[gnode] (G1) at (1.76, 2.55) {\textbf{Not $K'$-defined}\\[-0.5pt]$D' \cap (D')^\sigma \subseteq \Sigma_1$\\{\fontsize{5.2}{6}\selectfont finite (pruned)}};
 \node[cnode] (C1) at (3.85, 2.55) {$D_1$};
 \node[snode] (S1) at (6.28, 2.55) {\textbf{Siegel Leaf} $\in \mathcal{S}_1$\\[-0.5pt]$2g + n_\infty > 2$\\{\fontsize{5.2}{6}\selectfont height-bounded}};
 
 \draw[->, line width=0.85pt] (E0) -- (G1) node[midway, above left=-2pt, font=\sffamily\fontsize{5.6}{6.4}\selectfont] {$F^{-1}$};
 \draw[->, line width=0.85pt] (E0) -- (C1);
-\node[font=\sffamily\fontsize{5.2}{6.0}\selectfont, text=blue!45!black, align=center] at (4.84, 2.56) {$2g\!+\!n_\infty$\\[-1pt]$\le 2$};
+\node[font=\sffamily\fontsize{5.1}{6.2}\selectfont, text=blue!45!black, align=center] at (4.54, 3.12) {$2g\!+\!n_\infty$\\[0.5pt]$\le 2$};
 \draw[->, line width=0.85pt] (E0) -- (S1) node[midway, above right=-2pt, font=\sffamily\fontsize{5.6}{6.4}\selectfont] {$F^{-1}$};
 
-\node[gnode] (Gm) at (1.98, 1.25) {Non-$K'$\\[-0.5pt]$\Sigma_m(E)$};
+\node[gnode] (Gm) at (1.82, 1.25) {Not $K'$-defined\\[-0.5pt]$\Sigma_m(E)$};
 \node[snode] (Sm1) at (3.95, 1.25) {$\mathcal{S}_m(E)$\\[-0.5pt]$2g+n_\infty > 2$};
 \node[snode] (Sm2) at (6.12, 1.25) {$\mathcal{S}_m(E)$\\[-0.5pt]$2g+n_\infty > 2$};
 
@@ -1216,7 +1201,7 @@ Set $L := \lfloor \log(B)/\log(d/(d-1)) \rfloor$ and pick $k > 2L + 1$ with $e(f
 \node[draw=blue!55!black, fill=blue!45!black!10, line width=0.8pt, rounded corners=2.5pt, inner sep=3.2pt, align=center, font=\sffamily\fontsize{5.8}{6.8}\selectfont] (Ent1) at (9.35, 3.48)
   {$E' \subseteq \mathcal{Z}^{\mathrm{entry}}$\\[-0.5pt]{\fontsize{5.2}{6}\selectfont non-periodic}};
 \node[gnode] (Ent2) at (9.25, 1.98)
-  {Non-$K'$\\[-0.5pt]entry comp.};
+  {Not $K'$-defined\\[-0.5pt]entry component};
 
 \draw[->, line width=0.95pt, blue!55!black] (Ent1) -- (P0) node[midway, above, font=\sffamily\fontsize{5.6}{6.4}\selectfont] {$F$};
 \draw[->, line width=0.85pt, orange!70!black] (Ent2) -- (Pm) node[midway, above, font=\sffamily\fontsize{5.6}{6.4}\selectfont] {$F$};
@@ -1292,13 +1277,13 @@ The following hold:
 \begin{proof}
 (1) Writing $A(w) = a_D(w + \alpha_1)^D + O(w^{D-2})$ and $C(w) = c_D(w + \gamma_1)^D + O(w^{D-2})$, extracting $D$-th roots in $\C((z^{-1}))$ gives $B(z) + \alpha_1 + O(z^{-M}) = \zeta(E(z) + \gamma_1 + O(z^{-M}))$ for $\zeta = \xi (c_D/a_D)^{1/D}$ ($\xi^D = 1$). Since $M \ge 1$, taking polynomial parts gives $B + \alpha_1 = \zeta(E + \gamma_1)$, so $B = \lambda \circ E$ and $C = A \circ \lambda$.
 
-(2) If $\log d_1 / \log d_2 \notin \Q$, return no. Otherwise let $(a,b)$ be coprime with $d_1^a = d_2^b =: D \ge 2$ and set $g_1 := f_1^a, g_2 := f_2^b$ (without loss of generality $f_1$ is not conjugate to $z^{d_1}$, so by Lemma~\ref{lem:ramification_criterion} $g_1$ is not conjugate to $z^D$). Any common iterate has $(r,s) = (ka, kb)$ with $g_1^k = g_2^k$, so $g_1, g_2$ must share the same root-centroid (as $g^k(z) = a(z + \alpha)^{D^k} + O(z^{D^k - 2})$ preserves the root-centroid for $D \ge 2$); translate so both are centered at $0$. Test $k = 1$ ($g_1 = g_2$) directly. For $k \ge 2$: applying~(1) to $g_1^{k-1} \circ g_1 = g_2^{k-1} \circ g_2$ yields $g_1 = \lambda_1 \circ g_2$ and $g_2^{k-1} = g_1^{k-1} \circ \lambda_1$; since right-composing by $\lambda_1(w) = \zeta w + \delta$ shifts the root-centroid from $0$ to $-\delta/\zeta$, we must have $\delta = 0$, hence $g_2 = \xi g_1$ ($\xi = \lc(g_2)/\lc(g_1) \in K^\times$, checkable directly). Similarly, applying~(1) to $g_1 \circ g_1^{k-1} = g_2 \circ g_2^{k-1}$ gives $g_2 = g_1 \circ \mu$ with $\mu(w) = \mu_0 w$, so $g_1(\mu_0 w) = \xi g_1(w)$ with $\xi = \mu_0^D$. Since $g_1$ is not a monomial, some lower term $c_j w^j$ ($0 \le j \le D-2$) is nonzero, giving $\mu_0^j = \xi = \mu_0^D \implies \mu_0^{D-j} = 1 \implies \xi^{D-j} = 1$, so $\xi$ is a root of unity of order $e \mid (D - j) \le D$, and iterating $D$ times gives $g_1(\xi w) = \xi^D g_1(w)$ (checkable directly). Under $g_1(\xi w) = \xi^D g_1(w)$, induction yields $g_2^k = \xi^{S_k} g_1^k$ where $S_k := \sum_{i=0}^{k-1} D^i$ satisfies $S_{k+1} \equiv D S_k + 1 \pmod{e}$, so testing $1 \le k \le e$ decides $e \mid S_k$ and finds the minimal $k$.
+(2) If $\log d_1 / \log d_2 \notin \Q$, return no. Otherwise let $(a,b)$ be coprime with $d_1^a = d_2^b =: D \ge 2$ and set $g_1 := f_1^a, g_2 := f_2^b$ (without loss of generality $f_1$ is not conjugate to $z^{d_1}$, so by Lemma~\ref{lem:ramification_criterion} $g_1$ is not conjugate to $z^D$). Any common iterate has $(r,s) = (ka, kb)$ with $g_1^k = g_2^k$, so $g_1, g_2$ must share the same root-centroid (as $g^k(z) = a(z + \alpha)^{D^k} + O(z^{D^k - 2})$ preserves the root-centroid for $D \ge 2$); translate so both are centered at $0$. Test $k = 1$ ($g_1 = g_2$) directly. For $k \ge 2$: applying~(1) to $g_1^{k-1} \circ g_1 = g_2^{k-1} \circ g_2$ yields $g_1 = \lambda_1 \circ g_2$ and $g_2^{k-1} = g_1^{k-1} \circ \lambda_1$; since right-composing by $\lambda_1(w) = \zeta w + \delta$ shifts the root-centroid from $0$ to $-\delta/\zeta$, we must have $\delta = 0$, hence $g_2 = \xi g_1$ ($\xi = \lc(g_2)/\lc(g_1) \in K^\times$, checkable directly). Similarly, applying~(1) to $g_1 \circ g_1^{k-1} = g_2 \circ g_2^{k-1}$ gives $g_2 = g_1 \circ \mu$ with $\mu(w) = \mu_0 w$, so $g_1(\mu_0 w) = \xi g_1(w)$ with $\xi = \mu_0^D$. Since $g_1$ is not a monomial, some lower term $c_j w^j$ ($0 \le j \le D-2$) is nonzero, giving $\mu_0^j = \xi = \mu_0^D \implies \mu_0^{D-j} = 1 \implies \xi^{D-j} = 1$, so $\xi$ is a root of unity of order $e \mid (D - j) \le D$, and applying the scaling symmetry $w \mapsto \mu_0 w$ repeatedly $D$ times gives $g_1(\xi w) = g_1(\mu_0^D w) = \xi^D g_1(w)$ (checkable directly). Under $g_1(\xi w) = \xi^D g_1(w)$, induction yields $g_2^k = \xi^{S_k} g_1^k$ where $S_k := \sum_{i=0}^{k-1} D^i$ satisfies $S_{k+1} \equiv D S_k + 1 \pmod{e}$; if $S_1, \dots, S_e \not\equiv 0 \pmod{e}$, then by the pigeonhole principle on $(\Z/e\Z) \setminus \{0\}$ the sequence $S_k \bmod e$ repeats within $\{1, \dots, e\}$ and enters a cycle avoiding $0$, so testing $1 \le k \le e$ decides $e \mid S_k$ and finds the minimal $k$.
 \end{proof}
 
 \subsection{Effective split-polynomial curve DML in all dimensions \texorpdfstring{$N \ge 1$}{N >= 1}}\label{subsec:split_poly_dml}
 
 \begin{theorem}[Effective split-polynomial curve DML in all dimensions $N \ge 1$]\label{thm:split_poly_dml}
-Given arbitrary polynomials $f_1, \dots, f_N \in K[z]$ ($\deg f_i = d_i \ge 0$), $F = (f_1, \dots, f_N)$, $x \in K^N$, and any closed algebraic curve (or $0$-dimensional closed subvariety) $C \subset \A^N_K$, an explicit computable algorithm outputs the complete return set $\cN(F, x, C) = \{n \in \N : F^n(x) \in C(K)\}$ as a finite union of singletons and arithmetic progressions (building solely on Theorem~\ref{thm:alpoge_inputs}{\normalfont(6)} whenever every wandering coordinate has $d_i \ge 2$, and additionally on Theorem~\ref{thm:alpoge_inputs}{\normalfont(4)} only if all wandering coordinates have $d_i = 1$).
+Given arbitrary polynomials $f_1, \dots, f_N \in K[z]$ ($\deg f_i = d_i \ge 0$), $F = (f_1, \dots, f_N)$, $x \in K^N$, and any closed algebraic curve (or $0$-dimensional closed subvariety) $C \subset \A^N_K$, an explicit computable algorithm outputs the complete return set $\cN(F, x, C) = \{n \in \N : F^n(x) \in C(K)\}$ as a finite union of singletons and arithmetic progressions (building solely on Theorem~\ref{thm:alpoge_inputs}{\normalfont(6)} whenever at least one wandering coordinate has $d_i \ge 2$, and solely on Theorem~\ref{thm:alpoge_inputs}{\normalfont(4)} when all wandering coordinates have $d_i = 1$).
 \end{theorem}
 
 \begin{proof}
@@ -1308,7 +1293,7 @@ Given arbitrary polynomials $f_1, \dots, f_N \in K[z]$ ($\deg f_i = d_i \ge 0$),
   \item If $d_i = 1$, write $f_i(z) = a_i z + b_i$ ($a_i \in K^\times$). If $a_i = 1$, then $(f_i, x_i)$ is preperiodic iff $b_i = 0$; otherwise it is wandering with $f_i^n(x_i) = x_i + n b_i$ and $h(f_i^n(x_i)) \le h(x_i) + h(b_i) + \log(n+1) + \log 2 = O(\log(n+2))$. If $a_i \neq 1$, set $c_i := b_i/(1-a_i)$ so $f_i^n(x_i) = c_i + a_i^n(x_i - c_i)$: $(f_i, x_i)$ is preperiodic iff $x_i = c_i$ or $a_i \in \mu(K)$ (decided by testing $a_i^{w_K} = 1$ with $w_K \le 2[K:\Q]^2$), and otherwise wandering with $h(a_i) \ge \eta_K > 0$ (Lemma~\ref{lem:mult_relation_lattice}) and $h(f_i^n(x_i)) \le n h(a_i) + h(x_i - c_i) + h(c_i) + \log 2$.
   \item If $d_i \ge 2$, run Lemma~\ref{lem:poly_heights} to decide preperiodicity and certify $\varepsilon_i \le \hat{h}_{f_i}(x_i) \le H_{\mathrm{up},i}$ when wandering.
 \end{itemize}
-Substitute all preperiodic coordinates on residue classes modulo $P_0 = \lcm p_i$ (testing $n < n_0$ directly), leaving only wandering coordinates ($d_i \ge 1$). If no wandering coordinate remains, output directly. If all remaining wandering coordinates have $d_i = 1$, then $F$ is an affine morphism on $\G_a^{N'}$, solved directly by Theorem~\ref{thm:semiabelian_dml}(a) (using Theorem~\ref{thm:alpoge_inputs}(4)). Otherwise at least one wandering coordinate has $d_i \ge 2$, and we choose an explicit finite place set $S$ with $f_i \in \cO_{K,S}[z]$ and $F^n(x) \in \cO_{K,S}^N$. If $N = 1$, either $C = \A^1_K$ (output $\N$) or $C$ is finite (bounded directly via Lemma~\ref{lem:poly_heights}). For $N \ge 2$, decompose $C$ over a computable finite Galois extension $K'/K$ into isolated points plus geometrically irreducible curves $C_1, \dots, C_r \subset \A^N_{K'}$ via Lemma~\ref{lem:noether_proj} (replacing $K, S$ by $K', S'$ and taking the union over components). Any isolated point or component with a constant coordinate $y_i = c_i$ immediately bounds $n$ (via Lemma~\ref{lem:poly_heights} when $d_i \ge 2$, directly from $x_i + n b_i = c_i$ when $d_i = 1, a_i = 1$, or from $n h(a_i) = h((c_i - c'_i)/(x_i - c'_i))$ when $d_i = 1, a_i \neq 1$). Finally, if a component $C$ has all projections nonconstant and mixes a wandering coordinate $i$ ($d_i \ge 2$) with a wandering coordinate $j$ ($d_j = 1$), project onto $C_{ij} = \overline{\pi_{ij}(C)} = \{G_{ij}(X,Y) = 0\} \subset \A^2_{K'}$ with $X$-degree $e_2 \ge 1$, $Y$-degree $e_1 \ge 1$, and leading $X$-coefficient $a_{e_2}(Y) \not\equiv 0$: any $n$ with $a_{e_2}(f_j^n(x_j)) = 0$ is bounded explicitly as above (solving $f_j^n(x_j) = \beta$ for the roots $\beta$ of $a_{e_2}$), while for all other hits eq.~\eqref{eq:curve_height_bound} yields $d_i^n \varepsilon_i - C(f_i) \le h(f_i^n(x_i)) \le e_1 h(f_j^n(x_j)) + B_1 \le e_1(C_{\mathrm{lin},j} n + C'_j) + B_1$, explicitly bounding $n \le N_{\max}$ because $d_i^n$ grows exponentially while $C_{\mathrm{lin},j} n$ grows linearly. Assume henceforth $N \ge 2$, all $d_i \ge 2$, and $C \subset \A^N_{K'}$ is geometrically irreducible with all coordinate projections nonconstant.
+Substitute all preperiodic coordinates on each residue class $n = n_0 + r + P_0 m$ modulo $P_0 = \lcm p_i$ (testing $n < n_0$ directly), leaving $N'$ wandering coordinates ($d_i \ge 1$). If $N' = 0$, output directly. If all remaining wandering coordinates have $d_i = 1$, then $F^{P_0}$ is an affine morphism on $\G_a^{N'}$, solved directly by Theorem~\ref{thm:semiabelian_dml}(a) (using Theorem~\ref{thm:alpoge_inputs}(4)). Otherwise at least one wandering coordinate has $d_i \ge 2$; replacing $N$ by $N'$, $f_i$ by $f_i^{P_0}$, and $x_i$ by $f_i^{n_0+r}(x_i)$, choose an explicit finite place set $S$ with $f_i \in \cO_{K,S}[z]$ and $F^n(x) \in \cO_{K,S}^N$. If $N = 1$, either $C = \A^1_K$ (output $\N$) or $C$ is finite (bounded directly via Lemma~\ref{lem:poly_heights}). For $N \ge 2$, decompose $C$ over a computable finite Galois extension $K'/K$ into isolated points plus geometrically irreducible curves $C_1, \dots, C_r \subset \A^N_{K'}$ via Lemma~\ref{lem:noether_proj} (replacing $K, S$ by $K', S'$ and taking the union over components). Any isolated point or component with a constant coordinate $y_i = c_i$ immediately bounds $n$ (via Lemma~\ref{lem:poly_heights} when $d_i \ge 2$, directly from $x_i + n b_i = c_i$ when $d_i = 1, a_i = 1$, or when $d_i = 1, a_i \neq 1$, returning no hits if $c_i = c'_i$ since $x_i \neq c'_i$ and otherwise bounding $n$ from $n h(a_i) = h((c_i - c'_i)/(x_i - c'_i))$). Finally, if a component $C$ has all projections nonconstant and mixes a wandering coordinate $i$ ($d_i \ge 2$) with a wandering coordinate $j$ ($d_j = 1$), project onto $C_{ij} = \overline{\pi_{ij}(C)} = \{G_{ij}(X,Y) = 0\} \subset \A^2_{K'}$ with $X$-degree $e_2 \ge 1$, $Y$-degree $e_1 \ge 1$, and leading $X$-coefficient $a_{e_2}(Y) \not\equiv 0$: any $n$ with $a_{e_2}(f_j^n(x_j)) = 0$ is bounded explicitly as above (solving $f_j^n(x_j) = \beta$ for the roots $\beta$ of $a_{e_2}$), while for all other hits eq.~\eqref{eq:curve_height_bound} yields $d_i^n \varepsilon_i - C(f_i) \le h(f_i^n(x_i)) \le e_1 h(f_j^n(x_j)) + B_1 \le e_1(C_{\mathrm{lin},j} n + C'_j) + B_1$, explicitly bounding $n \le N_{\max}$ because $d_i^n$ grows exponentially while $C_{\mathrm{lin},j} n$ grows linearly. Assume henceforth $N \ge 2$, all $d_i \ge 2$, and $C \subset \A^N_{K'}$ is geometrically irreducible with all coordinate projections nonconstant.
 
 \emph{Step~2 (Complete algorithm for $N = 2$).} Compute $(g(C), n_\infty(C))$ via Lemma~\ref{lem:noether_proj}(1):
 \begin{itemize}[leftmargin=1.6em]
@@ -1322,7 +1307,7 @@ Substitute all preperiodic coordinates on residue classes modulo $P_0 = \lcm p_i
   \end{itemize}
 \end{itemize}
 
-\emph{Step~3 (Elementary $N = 2 \implies \text{all } N \ge 2$ lift).} Run Step~2 on every plane projection $C_{ij} = \overline{\pi_{ij}(C)}$ ($1 \le i < j \le N$) to compute $S_{ij} := \cN((f_i, f_j), (x_i, x_j), C_{ij})$. If any $S_{ij}$ is finite, test $n \in S_{ij}$ against $C$ directly. If all $S_{ij}$ are infinite, write $\bigcap_{i<j} S_{ij}$ as a finite set (tested directly) plus progressions $n = a_\alpha + k P$. On each progression ($G = F^P$, $y = F^{a_\alpha}(x)$), since $x_i$ is wandering the orbit $\{G_{ij}^k(y_i, y_j)\}_{k \ge 0}$ is infinite and hence Zariski-dense in the irreducible curve $C_{ij}$, forcing $G_{ij}(C_{ij}) = C_{ij}$. Thus $W := \bigcap_{i<j} \pi_{ij}^{-1}(C_{ij})$ is $G$-invariant and contains both $C$ and $\{G^k(y)\}_{k \ge 0}$. Because every $C_{1j} \subset \A^2$ is a curve with nonconstant first projection, each fiber of the projection $W \to C_{12}$ is finite (fixing $y_1$ fixes finitely many $y_j$ on each $C_{1j}$), so $\dim W = 1$. Hence $C = E_1$ is one of the finitely many curve components $E_1, \dots, E_r$ of $W$, and $G$ induces an explicit finite self-map $\tau : \{1, \dots, r\} \to \{1, \dots, r\}$ on them. Past an explicit height threshold $k_{\mathrm{sep}}$ avoiding $\Sigma_W = \bigcup_{a<b} (E_a \cap E_b)$ and isolated points, $G^k(y) \in C \iff \tau^{k - k_{\mathrm{sep}}}(a_0) = 1$, computed immediately as a finite set plus at most one arithmetic progression.
+\emph{Step~3 (Elementary $N = 2 \implies \text{all } N \ge 2$ lift).} Run Step~2 on every plane projection $C_{ij} = \overline{\pi_{ij}(C)}$ ($1 \le i < j \le N$) to compute $S_{ij} := \cN((f_i, f_j), (x_i, x_j), C_{ij})$. If any $S_{ij}$ is finite, test $n \in S_{ij}$ against $C$ directly. If all $S_{ij}$ are infinite, write $\bigcap_{i<j} S_{ij}$ as a finite set (tested directly) plus progressions $n = a_\alpha + k P$. On each progression ($G = F^P$, $y = F^{a_\alpha}(x)$), since $x_i$ is wandering the orbit $\{G_{ij}^k(y_i, y_j)\}_{k \ge 0}$ is infinite and hence Zariski-dense in the irreducible curve $C_{ij}$, forcing $G_{ij}(C_{ij}) = C_{ij}$. Thus $W := \bigcap_{i<j} \pi_{ij}^{-1}(C_{ij})$ is $G$-invariant and contains both $C$ and $\{G^k(y)\}_{k \ge 0}$. Because every $C_{1j} \subset \A^2$ is a curve with nonconstant first projection, each fiber of the projection $W \to C_{12}$ is finite (fixing $y_1$ fixes finitely many $y_j$ on each $C_{1j}$), so $\dim W = 1$. Hence $C = E_1$ is one of the finitely many geometrically irreducible curve components $E_1, \dots, E_r$ of $W$ over a finite extension computed via \textbf{(P3)}; because $G = F^P$ is a finite morphism, each image $G(E_a)$ is a $1$-dimensional irreducible component $E_{\tau(a)}$ of $W$, so $G$ induces an explicit finite self-map $\tau : \{1, \dots, r\} \to \{1, \dots, r\}$ on them. Past an explicit height threshold $k_{\mathrm{sep}}$ avoiding $\Sigma_W = \bigcup_{a<b} (E_a \cap E_b)$ and isolated points, $G^k(y) \in C \iff \tau^{k - k_{\mathrm{sep}}}(a_0) = 1$, computed immediately as a finite set plus at most one arithmetic progression.
 \end{proof}
 
 \subsection{Effective two-orbit intersections}\label{subsec:two_orbit}
@@ -1353,7 +1338,7 @@ Let $K$ be a number field.
 
 \emph{Subcase~2 (At least one disintegrated, without loss of generality $f_1$).} Run Lemma~\ref{lem:common_iterate}(2):
 \begin{itemize}[leftmargin=1.6em]
-  \item \emph{Common iterate $f_1^r = f_2^s =: g$ ($\deg g = D \ge 2$, $g$ not conjugate to $z^D$ by Lemma~\ref{lem:ramification_criterion}):} Split $n = q_1 r + r_1$ ($0 \le r_1 < r$), $m = q_2 s + s_2$ ($0 \le s_2 < s$), and set $Q_1 := f_1^{r_1}(P_1)$, $Q_2 := f_2^{s_2}(P_2)$. Any solution to $g^{q_1}(Q_1) = g^{q_2}(Q_2)$ satisfies $q_1 - q_2 = \log_D(\hat{h}_g(Q_2)/\hat{h}_g(Q_1)) \in \Z$. Approximating $\log_D$ within $< 1/4$ (Lemma~\ref{lem:poly_heights}) pins at most one integer $\delta = q_1 - q_2$; without loss of generality $\delta \ge 0$ (else swap) and set $Q'_1 := g^\delta(Q_1)$, reducing to $S_{\mathrm{eq}} = \{q \in \N : G^q(Q'_1, Q_2) \in \Delta(K)\}$ for $G := (g,g)$ and the $G$-invariant diagonal $\Delta = \{y_1 = y_2\}$. Form the entry locus $\cZ^{\mathrm{entry}} := \overline{G^{-1}(\Delta) \setminus \Delta} = \{(z_1, z_2) : \frac{g(z_1) - g(z_2)}{z_1 - z_2} = 0\}$. Every non-$K$-defined component $E \subseteq \cZ^{\mathrm{entry}}$ has finite explicit $E(K) \subseteq E \cap E^\sigma$, and every $K$-defined component $E$ has both projections nonconstant and is not $G$-periodic ($G(E) = \Delta \neq E$), so Theorem~\ref{thm:pullback_dichotomy} and Theorem~\ref{thm:alpoge_inputs}(6) yield the all-times bound $N_E$ on all $q \ge 0$ with $G^q(Q'_1, Q_2) \in E(K)$, giving $N_{\mathrm{entry}} := \max(\{0\} \cup \{N_E\})$. Testing $0 \le q \le N_{\mathrm{entry}} + 1$ directly: if no hit occurs, $S_{\mathrm{eq}} = \emptyset$; if a minimal hit $q_0 \le N_{\mathrm{entry}} + 1$ occurs, then $S_{\mathrm{eq}} = \{q \in \N : q \ge q_0\}$.
+  \item \emph{Common iterate $f_1^r = f_2^s =: g$ ($\deg g = D \ge 2$, $g$ not conjugate to $z^D$ by Lemma~\ref{lem:ramification_criterion}):} Split $n = q_1 r + r_1$ ($0 \le r_1 < r$), $m = q_2 s + s_2$ ($0 \le s_2 < s$), and set $Q_1 := f_1^{r_1}(P_1)$, $Q_2 := f_2^{s_2}(P_2)$. Any solution to $g^{q_1}(Q_1) = g^{q_2}(Q_2)$ satisfies $q_1 - q_2 = \log_D(\hat{h}_g(Q_2)/\hat{h}_g(Q_1)) \in \Z$. Approximating $\log_D$ within $< 1/4$ (Lemma~\ref{lem:poly_heights}) pins at most one integer $\delta = q_1 - q_2$; without loss of generality $\delta \ge 0$ (else swap) and set $Q'_1 := g^\delta(Q_1)$, reducing to $S_{\mathrm{eq}} = \{q \in \N : G^q(Q'_1, Q_2) \in \Delta(K)\}$ for $G := (g,g)$ and the $G$-invariant diagonal $\Delta = \{y_1 = y_2\}$. Form the entry locus $\cZ^{\mathrm{entry}} := \overline{G^{-1}(\Delta) \setminus \Delta} = \{(z_1, z_2) : \frac{g(z_1) - g(z_2)}{z_1 - z_2} = 0\}$ (note $\Delta$ is not a component of $\cZ^{\mathrm{entry}}$, because restricting $(g(z_1)-g(z_2))/(z_1-z_2)$ to $\Delta$ gives $g'(z) \not\equiv 0$ in characteristic~$0$ for $\deg g \ge 2$). Every non-$K$-defined component $E \subseteq \cZ^{\mathrm{entry}}$ has finite explicit $E(K) \subseteq E \cap E^\sigma$, and every $K$-defined component $E$ has both projections nonconstant and is not $G$-periodic ($G(E) = \Delta \neq E$), so Theorem~\ref{thm:pullback_dichotomy} and Theorem~\ref{thm:alpoge_inputs}(6) yield the all-times bound $N_E$ on all $q \ge 0$ with $G^q(Q'_1, Q_2) \in E(K)$, giving $N_{\mathrm{entry}} := \max(\{0\} \cup \{N_E\})$. Testing $0 \le q \le N_{\mathrm{entry}} + 1$ directly: if no hit occurs, $S_{\mathrm{eq}} = \emptyset$; if a minimal hit $q_0 \le N_{\mathrm{entry}} + 1$ occurs, then $S_{\mathrm{eq}} = \{q \in \N : q \ge q_0\}$.
   \item \emph{No common iterate:} Search $k = 1, 2, 3, \dots$ on the equal-depth curve $C_k := \{f_1^k(z_1) = f_2^k(z_2)\} \subset \A^2_K$, decomposing $C_k$ into geometrically irreducible components over $\Qbar$ via Lemma~\ref{lem:noether_proj}(1) and computing $(g(D), n_\infty(D))$ for each component $D \subseteq C_k$, stopping at the first $k \ge 1$ where every component $D \subseteq C_k$ satisfies $2g(D) + n_\infty(D) > 2$. Because $f_1, f_2$ share no common iterate and at least one is disintegrated (so $(f_1, f_2)$ cannot be simultaneously linearly conjugate to $(X^{d_1}, \beta X^{d_2})$ or $(\varepsilon_1 T_{d_1}, \varepsilon_2 T_{d_2})$), Ghioca--Tucker--Zieve \cite[Proposition~6.3]{GTZ12} guarantees (for both $d_1 = d_2$ and $d_1 \neq d_2$) that for sufficiently large $k \ge 1$ every irreducible component of $C_k = \{f_1^k(z_1) = f_2^k(z_2)\}$ has $2g(D) + n_\infty(D) > 2$, ensuring termination at a finite $k \ge 1$. Let $H_{\max}$ be the maximum of $\{0\}$, all Theorem~\ref{thm:alpoge_inputs}(6) height bounds over $K$-defined components $D \subseteq C_k$ (both projections nonconstant), and $\max(h(\pi_1(Q)), h(\pi_2(Q)))$ over all $Q \in D \cap D^\sigma$ for non-$K$-defined components. Every $(n,m) \in I$ with $n, m \ge k$ then satisfies $\max(h(f_1^{n-k}(P_1)), h(f_2^{m-k}(P_2))) \le H_{\max}$, yielding the explicit bounds $n \le \max(k,\, k + \lfloor \log_{d_1}((H_{\max} + C(f_1))/\varepsilon_1) \rfloor)$ and $m \le \max(k,\, k + \lfloor \log_{d_2}((H_{\max} + C(f_2))/\varepsilon_2) \rfloor)$ via Lemma~\ref{lem:poly_heights}; on the boundary strips ($n < k$ or $m < k$), fixing the small coordinate bounds the other via Lemma~\ref{lem:poly_heights}. Testing all finitely many candidate pairs outputs $I(f_1, f_2; P_1, P_2)$.
 \end{itemize}
 
@@ -1366,24 +1351,43 @@ Let $K$ be a number field.
   \begin{itemize}[leftmargin=1.4em]
     \item $d_1 = d_2 = 0$: both constant; return $\N^2$ (giving $(a_1 + q_1 \N) \times (a_2 + q_2 \N)$) if equal, else $\emptyset$.
     \item $d_1 = 0, d_2 \ge 1$ (or symmetrically $d_1 \ge 1, d_2 = 0$): $u \equiv u_0$ is constant while some coordinate $v_{j_0}(k_2)$ is nonconstant; find all roots $k_2^* \in \N$ of $v_{j_0}(k_2) = u_{0,j_0}$ by the rational root test, filter by $v(k_2^*) = u_0$, and emit the infinite horizontal rays $\{(k_1, k_2^*) : k_1 \in \N\}$ (symmetrically vertical rays).
-    \item $d_1 \ge 1, d_2 \ge 1$: by linear independence of nonconstant vector coefficients, $u : \A^1 \xrightarrow{\sim} C_1 \subset \A^r_\Q$ and $v : \A^1 \xrightarrow{\sim} C_2 \subset \A^r_\Q$ are isomorphisms onto rational normal curves of degrees $d_1, d_2$. Compute $C_1 \cap C_2$ via Gr\"obner elimination: if $C_1 \neq C_2$, then $C_1 \cap C_2$ is finite, enumerated over $\Q$ by \textbf{(P2)}, and each $p \in (C_1 \cap C_2)(\Q)$ gives at most one $(k_1, k_2) \in \N^2$ via the rational root test; if $C_1 = C_2$ (forcing $d_1 = d_2 \ge 1$), then $u^{-1} \circ v \in \Aut(\A^1)$ is affine linear $k_1 = \alpha k_2 + \beta$ ($\alpha \in \Q^\times, \beta \in \Q$), whose solutions in $\N^2$ are finite if $\alpha < 0$, and empty or an explicit $1$-dimensional progression if $\alpha > 0$. \qedhere
+    \item $d_1 \ge 1, d_2 \ge 1$: by linear independence of nonconstant vector coefficients, $u : \A^1 \xrightarrow{\sim} C_1 \subset \A^r_\Q$ and $v : \A^1 \xrightarrow{\sim} C_2 \subset \A^r_\Q$ are isomorphisms onto rational normal curves of degrees $d_1, d_2$ whose inverses are given by explicit linear functionals on $\A^r_\Q$. Compute $C_1 \cap C_2$ via Gr\"obner elimination: if $C_1 \neq C_2$, then $C_1 \cap C_2$ is finite, enumerated over $\Q$ by \textbf{(P2)}, and each $p \in (C_1 \cap C_2)(\Q)$ gives at most one $(k_1, k_2) \in \N^2$ via the inverse linear functionals (or the rational root test); if $C_1 = C_2$ (forcing $d_1 = d_2 \ge 1$), then $u^{-1} \circ v \in \Aut(\A^1)$ is explicitly computed as affine linear $k_1 = \alpha k_2 + \beta$ ($\alpha \in \Q^\times, \beta \in \Q$), whose solutions in $\N^2$ are finite if $\alpha < 0$, and empty or an explicit $1$-dimensional progression if $\alpha > 0$. \qedhere
   \end{itemize}
 \end{enumerate}
 \end{proof}
 
+\needspace{4\baselineskip}
 \begin{remark}[Scope boundary for non-semisimple unit-eigenvalue two-orbit intersections]\label{rem:poly_exp_scope}
-If $\Phi_1, \Phi_2$ in Theorem~\ref{thm:two_orbit}(ii) are simultaneously non-semisimple with nontrivial Jordan blocks at multiplicatively independent algebraic units $\lambda, \mu \in \cO_L^\times$, then $2$-term sub-sums yield $2$-variable polynomial-exponential equations $P(n)\lambda^n = Q(m)\mu^m$ with $\deg P \ge 1$, which lie outside the pure-exponential scope of the Subspace Theorem (Theorem~\ref{thm:alpoge_inputs}(5)). Likewise, dropping zero translation on $\ker(M_{\Phi_i} - I)$ in Theorem~\ref{thm:two_orbit}(ii)(a) allows $f_1(x) = x + c_1$ and $f_2(x) = 2x$ (yielding the non-semilinear intersection $n = 2^m$).
+If $\Phi_1, \Phi_2$ in Theorem~\ref{thm:two_orbit}(ii) are simultaneously non-semisimple with nontrivial Jordan blocks at algebraic units $\lambda_a, \mu_b \in \cO_L^\times$, then multi-term ($\ge 3$-term) vanishing relations yield $2$-variable polynomial-exponential equations $\sum_a P_a(n)\lambda_a^n = \sum_b Q_b(m)\mu_b^m$ (for example, $P(n)\lambda^n + Q(m)\mu^m = c \neq 0$ or $P_1(n)\lambda_1^n + P_2(n)\lambda_2^n = Q(m)\mu^m$ with nontrivial polynomial coefficients), where additive sums obstruct taking placewise logarithms and which lie outside the pure-exponential scope of the Subspace Theorem (Theorem~\ref{thm:alpoge_inputs}(5)). (By contrast, a pure $2$-term equation $P(n)\lambda^n = Q(m)\mu^m$ with multiplicatively independent $\lambda, \mu \in \cO_L^\times$ is directly bounded by Dirichlet's logarithmic unit lattice and Liouville's inequality.) Likewise, dropping zero translation on $\ker(M_{\Phi_i} - I)$ in Theorem~\ref{thm:two_orbit}(ii)(a) allows $f_1(x) = x + c_1$ and $f_2(x) = 2x$ (yielding the non-semilinear intersection $n = 2^m$).
 \end{remark}
 
 \section{Discussion}\label{sec:discussion}
 
-The algorithms established in Theorems~\ref{thm:main1}--\ref{thm:main3} resolve the effective Dynamical Mordell--Lang problem across abelian varieties, split (logarithmic-$1$-form presented) and boundary-bounded compactified semiabelian algebraic groups, commuting diagonalizable actions, curves in affine space under arbitrary split polynomial maps in every dimension, and two-orbit intersections for nonlinear ($\deg \ge 2$) polynomials and augmented-diagonalizable or unipotent abelian maps by combining self-contained geometric reductions with the effective Diophantine and Skolem theorems of \cite{Alpoge2026}. Three concrete frontiers remain open and suggest natural directions for further work.
+The algorithms established in Theorems~\ref{thm:main1}--\ref{thm:main3} resolve the effective Dynamical Mordell--Lang problem across abelian varieties, split (logarithmic-$1$-form presented) and boundary-bounded compactified semiabelian algebraic groups, commuting diagonalizable actions, curves in affine space under arbitrary split polynomial maps in every dimension, and two-orbit intersections for nonlinear ($\deg \ge 2$) polynomials and augmented-diagonalizable or unipotent abelian maps by combining self-contained geometric reductions with the six effective Diophantine and Skolem theorems of \cite{Alpoge2026}. Our proofs and sharpness boundaries point naturally to three concrete conjectures and one sharp threshold problem for future work.
 
-First, Theorem~\ref{thm:semiabelian_dml}(a) resolves general non-split semiabelian varieties given an explicit projective logarithmic-$1$-form compactification together with a uniform orbit boundary-count bound $B_S$ (Definition~\ref{def:logforms_compact}). Algorithmically constructing such a projective compactification and bounding $b_\omega$ from a bare Yoneda extension class in $\Ext^1(A, \G_m^N)$ remains an attractive geometric-algorithmic problem.
+Motivated by Theorem~\ref{thm:semiabelian_dml}(a), Appendix~\ref{app:logforms}, and the canonical equivariant projective compactifications of semiabelian extensions associated to line bundles in $\mathrm{Pic}^0(A)$---together with the fact that every finitely generated subgroup $\Gamma \subset G(K)$ is $S$-integral in a smooth group-scheme model $\mathcal{G}/\cO_{K,S}$ for an explicit finite place set $S$ and therefore avoids the boundary divisor outside $S$---we expect the pre-packaged compactification and boundary-count hypotheses for non-split semiabelian varieties to be removable algorithmically.
 
-Second, extending Theorem~\ref{thm:split_poly_dml} from curves $C \subset \A^N_K$ to higher-dimensional subvarieties $V \subset (\PP^1)^N$ (where uniform Bombieri--Lang height bounds would replace effective Siegel's theorem), and extending effective DML to general non-split \'etale endomorphisms of non-group projective varieties, remain open. Likewise, resolving mixed non-semisimple unit-eigenvalue two-orbit intersections on abelian varieties (Remark~\ref{rem:poly_exp_scope}) requires an effective solver for $2$-variable polynomial-exponential equations $P(n)\lambda^n = Q(m)\mu^m$.
+\begin{conjecture}[Effective uniform compactification of general semiabelian varieties]\label{conj:semiabelian}
+For every semiabelian variety $0 \to T_0 \to G \to A \to 0$ over a number field $K$ specified solely by an effectively presented projective abelian variety $A/K$ and an explicit Yoneda extension class in $\Ext^1_K(A, T_0)$, there is an explicit algorithm that constructs a projective logarithmic-$1$-form compactification $(\overline{G}, \rho, \omega, \mathrm{law})$ (Definition~\ref{def:logforms_compact}) and, for any algebraic $K$-morphism $f(x) = \Phi(x) + c$ and $P \in G(K)$, an explicit uniform orbit boundary-count bound $B_S$ on $\cO_f(P)$. In particular, $\cN(f,P,V)$ is algorithmically computable for every semiabelian variety $G/K$ and closed subvariety $V \subseteq G$.
+\end{conjecture}
 
-Third, in Theorem~\ref{thm:undecidability}(1), sharpening \cite{SY14} via Jones's universal Diophantine representation \cite{Jon82} (and complementing Ganz's rank-$\le 2$ square-zero construction \cite[\S\S3.1--3.2]{Ganz2026}) shows that $k = 9$ commuting unipotent automorphisms suffice for uniform Hilbert-tenth undecidability across $\G_a^d, \G_m^d$, and $E^d/\Q$ with a single codimension-$1$ subgroup target, whereas $k = 1$ is decidable by Theorems~\ref{thm:main1} and~\ref{thm:semiabelian_dml}. Motivated by the transition from decidability at $k = 1$ to non-semilinear curves $\{(m_1, m_1^2)\}$ already at $k = 2$, it is natural to ask for the minimal number $k_{\min} \in \{2, \dots, 9\}$ of commuting unipotent automorphisms at which orbit hitting becomes undecidable.
+Moving beyond algebraic groups and curves under split polynomials, the two central remaining positive frontiers of characteristic-zero effective DML are general \'etale endomorphisms (where qualitative structure is due to Bell--Ghioca--Tucker~\cite{BGT10}) and higher-dimensional subvarieties $V \subseteq \A^N$ under split polynomials (where even qualitative DML remains open in general beyond Medvedev--Scanlon~\cite{MS14}, and uniform Bombieri--Lang height bounds would play the role of effective Siegel's theorem).
+
+\begin{conjecture}[Effective DML for \'etale endomorphisms and higher-dimensional split polynomials]\label{conj:etale_split}
+Let $K$ be a number field.
+\begin{enumerate}[label=\normalfont(\alph*)]
+  \item For every quasi-projective variety $X/K$, every \'etale $K$-endomorphism $f : X \to X$, every $P \in X(K)$, and every closed $K$-subvariety $V \subseteq X$, the return set $\cN(f, P, V)$ is algorithmically computable as an explicit finite union of singletons and arithmetic progressions.
+  \item For every $N \ge 2$, every split polynomial map $F = (f_1, \dots, f_N) : \A^N_K \to \A^N_K$, every $x \in K^N$, and every closed subvariety $V \subseteq \A^N_K$ of arbitrary dimension, the return set $\cN(F, x, V)$ is algorithmically computable.
+\end{enumerate}
+\end{conjecture}
+
+In the two-orbit setting, Theorem~\ref{thm:two_orbit}(ii) resolves any pair of non-commuting augmented-diagonalizable or unipotent abelian endomorphisms, leaving open mixed Jordan blocks at algebraic units (Remark~\ref{rem:poly_exp_scope}).
+
+\begin{conjecture}[Effective two-orbit intersections for arbitrary abelian endomorphisms]\label{conj:two_orbit}
+For every effectively presented projective abelian variety $A/K$, arbitrary algebraic $K$-morphisms $f_1, f_2 : A \to A$ (not required to commute, be \'etale, or be augmented-diagonalizable or unipotent), and $P_1, P_2 \in A(K)$, emptiness of $I_A(f_1, f_2; P_1, P_2) = \{(n, m) \in \N^2 : f_1^n(P_1) = f_2^m(P_2)\}$ is algorithmically decidable; moreover, non-degenerate multi-term ($\ge 3$-term) $2$-variable polynomial-exponential equations $\sum_a P_a(n)\lambda_a^n = \sum_b Q_b(m)\mu_b^m$ of Remark~\ref{rem:poly_exp_scope} (for nonzero $P_a, Q_b \in L[x]$ and algebraic units $\lambda_a, \mu_b \in \cO_L^\times$) admit effective height bounds.
+\end{conjecture}
+
+Finally, on the undecidability side, Theorem~\ref{thm:undecidability}(1) and Remark~\ref{rem:k2_unipotent} show that orbit hitting for $k$ pairwise commuting unipotent automorphisms against a single codimension-$1$ subgroup on $\G_a^d$, $\G_m^d$, or $E^d/\Q$ is many-one equivalent to $k$-variable Diophantine solvability over $\N^k$: decidable at $k = 1$ (and for general subvarieties by Theorems~\ref{thm:main1} and~\ref{thm:semiabelian_dml}), still decidable at $k = 2$ via Theorem~\ref{thm:alpoge_inputs}(6) and genus-$0$ methods \cite{PV02} despite non-semilinear return sets such as $\{(m_1, m_1^2)\}$, and uniformly undecidable at $k = 9$ independently of \cite{Alpoge2026}. Determining the exact minimal undecidable generator count $k_{\min} \in \{3, \dots, 9\}$---which coincides across all three group families with the minimal number of nonnegative integer variables for Hilbert's tenth problem---remains a compelling open problem.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. Following extensive verification, the author stands unreservedly behind every result and claim in this paper and takes full responsibility for it.
@@ -1450,6 +1454,58 @@ Replacing each $\Z[\theta]$-coefficient by its polynomial lift in $\Z[T]$ yields
 For readers cross-checking Theorem~\ref{thm:alpoge_inputs} against Alp\"oge's December~7, 2026 Lean~4 statements archive \cite{Alpoge2026}: Parts~(1a)--(1b) correspond to \nolinkurl{EffectiveFaltingsCosets.lean} (projective abelian dichotomy and logarithmic-cotangent coset bound), Part~(2) to \nolinkurl{LangSilvermanConjecture.lean} (canonical height gap), Part~(3) to \nolinkurl{TorsionConjecture.lean} (uniform torsion bound), Part~(4) to \nolinkurl{SkolemProblem.lean} (exact integer recurrence zero-set decidability), Part~(5) to \nolinkurl{EffectiveSubspace.lean} (explicit Subspace Theorem), and Part~(6) to \nolinkurl{EffectiveMordellSharp.lean} (all-degrees Mordell and Siegel bounds).
 \end{remark}
 
+\section{Explicit precision and lattice-splitting computations}\label{app:precision}
+
+This appendix collects the self-contained Gr\"obner normal-form, Minkowski--Cramer precision, and Smith Normal Form proofs of Theorems~\ref{thm:segre_sym}, \ref{thm:relation_lattice}, and Lemma~\ref{lem:mult_relation_lattice}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:segre_sym}]
+The affine open cover $U_{(a,b)} = U_a \cap [-1]^{-1}(U_b)$ and coordinate ratios $s_{(a,b),(a',b')} = s_{aa'} \cdot [-1]^*(s_{bb'})$ generate $\Gamma(A, U_{(a,b)})$ and separate points (fixing $b' = b$ recovers $s_{aa'}$). First compute the homogeneous radical ideal $I(A) := \sqrt{\langle \rho \rangle} \subset K[X_0, \dots, X_r]$ via Primitive \textbf{(P3)}. Writing $N^{(j)}(Y) := F^{(j)}(e_0, Y)$ (where $F^{(j)}$ is the $j$-th subtraction-law tuple in $\mathrm{law}$) for the complete negation cover, eliminate $(X,Y)$ via Gr\"obner bases from
+\[
+  I(A)(X) + I(A)(Y) + \bigl\langle Y_a N^{(j)}_b(X) - Y_b N^{(j)}_a(X) : 1 \le j \le n,\ 0 \le a, b \le r \bigr\rangle + \bigl\langle Z_{ab} - X_a Y_b \bigr\rangle
+\]
+(completeness of $\{N^{(j)}\}$ prevents spurious base-point fibers), and take the radical of the resulting elimination ideal via \textbf{(P3)} to obtain the homogeneous radical ideal $I_{\mathrm{sym}}(A) \subset K[Z_0, \dots, Z_N]$. To represent $[2] : A \to A \subset \PP^N_K$ by homogeneous polynomials in $Z_{ab} = X_a Y_b$ (where $X = c(P)$ and $Y = c(-P)$), for each pair $(u, v)$ of subtraction-law tuples of $(X,Y)$-bidegrees $(d_u, e_u)$ and $(d_v, e_v)$ set $D_{u,v} := \max(d_u + e_v, e_u + d_v)$; then $X(2P) = F^{(u)}(X, Y)$ and $X(-2P) = F^{(v)}(Y, X)$ give, for every $0 \le i_0, j_0 \le r$, the balanced-bidegree $(D_{u,v}, D_{u,v})$ products $X_{i_0}^{D_{u,v} - (d_u + e_v)} Y_{j_0}^{D_{u,v} - (e_u + d_v)} F_a^{(u)}(X, Y) F_b^{(v)}(Y, X)$, which pair $X$- and $Y$-factors into homogeneous degree-$D_{u,v}$ polynomials $G^{(u,v,i_0,j_0)}_{a,b}(Z)$ forming an explicit complete finite cover $\{G^{(j)}(Z)\}_{j=1}^M$ of $[2]$ on $A \subset \PP^N_K$.
+
+For any $m \ge 1$, the $m$-th Veronese embedding $v_m : \PP^N \hookrightarrow \PP^{N_m}$ ($N_m = \binom{N+m}{m} - 1$) satisfies $\max_{|\alpha|=m} |Z^\alpha|_v = (\max_i |Z_i|_v)^m$ at every place $v$, hence $h(v_m(Z)) = m h(Z)$. Search $m = 1, 2, 3, \dots$:
+\begin{enumerate}[label=\normalfont(\arabic*),leftmargin=1.8em]
+  \item Compute a Gr\"obner basis of $I_{\mathrm{sym}}(A)$ and extract the explicit finite standard-monomial basis $\mathcal{M}_{4m}$ of $W_{4m} := K[Z]_{4m} / I_{\mathrm{sym}}(A)_{4m}$. Parameterizing each $Q_a \in W_{4m}$ uniquely by its $K$-coefficients on $\mathcal{M}_{4m}$, solve the finite homogeneous $K$-linear system in $W_{4m}^{N_m + 1}$:
+  \[
+    Q_a(Z)\,(v_m(G^{(j)}(Z)))_b - Q_b(Z)\,(v_m(G^{(j)}(Z)))_a \;\equiv\; 0 \pmod{I_{\mathrm{sym}}(A)} \qquad (\forall j, a, b),
+  \]
+  by reducing each left-hand side to its Gr\"obner normal form modulo $I_{\mathrm{sym}}(A)$ and equating all normal-form coefficients to $0$.
+  \item If a nonzero solution $[Q] \in W_{4m}^{N_m + 1}$ exists, lift it to its unique standard-monomial representative $Q = (Q_0, \dots, Q_{N_m}) \in K[Z]_{4m}^{N_m+1}$ and test via Gr\"obner basis whether $I_{\mathrm{sym}}(A) + (Q_0, \dots, Q_{N_m})$ has empty projective zero locus---equivalently, compute $e \ge 4m$ and homogeneous cofactors $A_{i,k} \in K[Z]_{e-4m}$ with $Z_i^e \equiv \sum_{k=0}^{N_m} A_{i,k}(Z) Q_k(Z) \pmod{I_{\mathrm{sym}}(A)}$ for all $0 \le i \le N$.
+\end{enumerate}
+Because $I_{\mathrm{sym}}(A)_{4m}$ has been quotiented out in $W_{4m}^{N_m+1}$ and $I_{\mathrm{sym}}(A)$ is radical, every nonzero class $[\widetilde{Q}] \in W_{4m}^{N_m+1}$ restricts to a nonzero tuple on $A$. Whenever a base-point-free solution $[Q]$ exists at degree $4m$, any other nonzero solution $[\widetilde{Q}]$ defines the same morphism $v_m \circ [2]$ on $A$; for any prime divisor $D \subset A$, base-point-freeness of $Q$ supplies an index $b$ with $Q_b|_D \not\equiv 0$, so the coordinate ratio $\lambda = \widetilde{Q}_b / Q_b \in K(A)^\times$ is regular along $D$ and thus has no poles anywhere on the smooth proper variety $A$, forcing $\lambda \in H^0(A, \cO_A) = K^\times$. Thus the solution space in $W_{4m}^{N_m+1}$ is strictly $1$-dimensional (no extraneous solutions from $I_{\mathrm{sym}}(A)_{4m}$), so testing any nonzero basis vector suffices. By Serre vanishing ($H^1(\PP^N, \mathcal{I}_A(4m)) = 0$ for $m \gg 0$) and $[2]^* L_{\mathrm{sym}}^{\otimes m} \cong L_{\mathrm{sym}}^{\otimes 4m}$, pulling back hyperplane sections of $\PP^{N_m}$ along $v_m \circ [2]$ lifts to a base-point-free class $[Q] \in W_{4m}^{N_m+1}$ for $m \gg 0$, so the search terminates at a finite $m \ge 1$ with explicit $(Q, e, \{A_{i,k}\})$.
+
+Averaging placewise triangle and ultrametric bounds on $Q_k(Z)$ and $Z_i^e = \sum_k A_{i,k}(Z) Q_k(Z)$ yields, for all $P \in A(\Qbar)$,
+\begin{align*}
+  m h_{c_{\mathrm{sym}}}(2P) &\le 4m h_{c_{\mathrm{sym}}}(P) + \log\binom{N+4m}{4m} + h_{\mathrm{aff}}(Q), \\
+  4m h_{c_{\mathrm{sym}}}(P) &\le m h_{c_{\mathrm{sym}}}(2P) + \log\!\left((N_m+1)\binom{N+e-4m}{e-4m}\right) + h_{\mathrm{aff}}(A).
+\end{align*}
+Choosing any rational $C_0 \ge \frac{1}{m}\max(\text{upper error}, \text{lower error})$ and setting $C_{\mathrm{diff}} := C_0/3$ gives $|h_{c_{\mathrm{sym}}}(2P) - 4 h_{c_{\mathrm{sym}}}(P)| \le 3 C_{\mathrm{diff}}$, and telescoping $\sum_{j \ge k} C_0/4^{j+1} = C_{\mathrm{diff}}/4^k$ yields the stated error bound and arbitrary-precision computability of $\hat{h}_{c_{\mathrm{sym}}}$ and $\langle \cdot, \cdot \rangle$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relation_lattice}]
+Set $\mu := \mu(F,g)$, $H_{\mathrm{ub}} := \max_u (h_{c_{\mathrm{sym}}}(g_u) + C_{\mathrm{diff}}) + 1$, and $M := H_{\mathrm{ub}} + 1$. Process $u = 1, \dots, s$ while maintaining a torsion-independent basis $\{e_1, \dots, e_k\} \subseteq \{g_1, \dots, g_{u-1}\}$ with Gram matrix $G_k$:
+\begin{itemize}[leftmargin=1.6em]
+  \item For $k = 0$, test $g_u \in A(F)_{\tors}$ via Lemma~\ref{lem:torsion_oracle}; if non-torsion, set $k := 1$ and $e_1 := g_u$.
+  \item For $k \ge 1$, set $d := k+1$, $D_d := (\mu/d)^d$, and approximate the Gram matrix $G_d$ of $(e_1, \dots, e_k, g_u)$ within $\delta_d := \min(1, D_d/(4 \cdot d! \cdot d \cdot M^{d-1}))$ so $|\det \widetilde{G}_d - \det G_d| \le D_d/4$. By Lemma~\ref{lem:minkowski_gram}, $\det \widetilde{G}_d \ge D_d/2 \iff \det G_d > 0$ (append $e_{k+1} := g_u$). Otherwise $\det G_d = 0$, so $g_u = \sum_{i=1}^k w_i e_i$ in $\Gamma \otimes \Q$ with $w = G_k^{-1} b \in \Q^k$. If $q \ge 1$ is the minimal common denominator of $w$, then $[(\Z e_1 + \dots + \Z e_k + \Z g_u)/\tors : (\Z e_1 + \dots + \Z e_k)/\tors] = q$, so Lemma~\ref{lem:minkowski_gram} and Hadamard's inequality $\det G_k \le H_{\mathrm{ub}}^k$ yield $q \le Q_{\max} := \lfloor (k H_{\mathrm{ub}}/\mu)^{k/2} \rfloor$. Approximating $G_k, b$ within $\delta'_k \le \min(1, D_k/(2 k! k M^{k-1}), D_k^2 \eta / (4 k! k M^{k-1}(k! M^k + D_k)))$ (so $\Delta := k! k M^{k-1} \delta'_k \le \min(D_k/2, D_k^2 \eta / (4(k! M^k + D_k)))$) with $\eta := 1/(4 Q_{\max})$ guarantees by Cramer's rule that $|\tilde{w}_i - w_i| < 1/(4 Q_{\max})$; looping $m = 1, \dots, Q_{\max}$ and testing $m g_u - \sum_i \round(m \tilde{w}_i) e_i \in A(F)_{\tors}$ via Lemma~\ref{lem:torsion_oracle} recovers the exact minimal $q_u$ and exact $w^{(u)} \in \Q^k$.
+\end{itemize}
+Finally, if $r_\Gamma := k = 0$, then $\Gamma = T$ is enumerated directly via Lemma~\ref{lem:torsion_oracle} ($|T| \le T_{\max}$). For $r_\Gamma \ge 1$, set $M_{\mathrm{den}} := \lcm_u q_u$, form $W \in \Z^{s \times r_\Gamma}$ with rows $M_{\mathrm{den}} w^{(u)}$, and compute its Smith Normal Form $U W V = D$: the last $s - r_\Gamma$ rows of $U$ form a $\Z$-basis of $\Lambda_{\Gamma,\tors}$ (generating $T = \Gamma_{\tors}$, whose finite addition table is computed via Lemma~\ref{lem:torsion_oracle} and whose exact kernel $\Lambda_\Gamma = \ker(\Z^{s-r_\Gamma} \to T) \subseteq \Lambda_{\Gamma,\tors}$ is extracted by finite-abelian-group SNF), the first $r_\Gamma$ rows give $f_1, \dots, f_{r_\Gamma}$, and $U^{-1}$ yields exact coordinates of every $g_u$ in $\Z^{r_\Gamma} \oplus T$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:mult_relation_lattice}]
+\emph{Step~1 ($N = 1$: exact relation lattice for $\gamma_1, \dots, \gamma_s \in K^\times$).} Let $T \subset M_K^0$ be the finite set of finite places where any $\gamma_j$ has valuation $\neq 1$, and define $\mathrm{Log} : \cO_{K,T}^\times \to \R^M$ ($M = |M_K^\infty| + |T|$) by $x \mapsto (n_\nu \log|x|_\nu)_{\nu \in M_K^\infty} \oplus (\log|x|_v)_{v \in T}$, where the product formula yields $\|\mathrm{Log}(\alpha)\|_1 = 2 d h(\alpha)$. For any $\alpha \in K^\times$ with $h(\alpha) \le 1$, its minimal primitive integer polynomial $P(X) = \sum_{j=0}^m a_j X^j$ has degree $m \le d$ and Mahler measure $M(P) = \exp(m h(\alpha)) \le \exp(d)$, whence $|a_j| \le \binom{m}{j} M(P) \le 2^d \exp(d)$ for all $0 \le j \le m$. Explicit Northcott enumeration of $\{\alpha \in K^\times : h(\alpha) \le 1\}$ therefore computes the finite root-of-unity group $\mu(K) = \langle \zeta \rangle$ ($w_K := |\mu(K)| \le 2 d^2$, as $\varphi(n) \ge \sqrt{n/2}$) and the strict gap $\eta_K := \min(\{1\} \cup \{h(\alpha) : \alpha \in K^\times,\ 0 < h(\alpha) \le 1\}) > 0$, so every non-torsion $\alpha \in \cO_{K,T}^\times$ satisfies $\|\mathrm{Log}(\alpha)\|_2 \ge \delta_K := 2 d \eta_K / \sqrt{M} > 0$.
+
+Set $v_j := \mathrm{Log}(\gamma_j)$ and pick an explicit rational $L_0 \ge \max(\delta_K, \max_j \|v_j\|_2)$. Process $j = 1, \dots, s$ maintaining an $\R$-independent basis $B = \{v_{j_1}, \dots, v_{j_k}\}$ ($k \ge 0$, initially $0$):
+\begin{itemize}[leftmargin=1.6em]
+  \item If $k = 0$, test $\gamma_j^{w_K} = 1$; if yes, record $q^{(j)} = ()$, $a_{0,j} := 1$ (torsion), else set $k := 1, j_1 := j$.
+  \item If $k \ge 1$, Lemma~\ref{lem:minkowski_gram} on $\Lambda_{\mathrm{sat}} := \mathrm{Log}(\cO_{K,T}^\times) \cap \spn_\R(B)$ yields $\covol(\Lambda_{\mathrm{sat}}) \ge (\delta_K/\sqrt{k})^k$. Whenever $v_j = \sum_{a=1}^k q_a v_{j_a} \in \spn_\R(B)$, the index $I := [\Lambda_{\mathrm{sat}} : \Z B] = \covol(\Z B)/\covol(\Lambda_{\mathrm{sat}})$ satisfies $I \le D_k := \lceil (\sqrt{k} L_0 / \delta_K)^k \rceil$ (by Hadamard's bound $\covol(\Z B) \le L_0^k$), with $I q_a \in \Z$ and $|I q_a| \le L_0^k / \covol(\Lambda_{\mathrm{sat}}) \le D_k$ (by Cramer's rule and Hadamard, cancelling $\covol(\Z B)$). Thus $v_j \in \spn_\R(B)$ if and only if there exists $(a_0, \mathbf{a}) \in \{1, \dots, D_k\} \times [-D_k, D_k]^k$ with $(\gamma_j^{a_0} \prod_{\ell=1}^k \gamma_{j_\ell}^{a_\ell})^{w_K} = 1$. Testing this finite box decides $\R$-independence exact-algebraically: if no solution exists, append $j_{k+1} := j$ and increment $k$; otherwise record the minimal $a_{0,j} := a_0 \ge 1$ and $\mathbf{a}^{(j)} := \mathbf{a}$ (giving $q^{(j)} := -\mathbf{a}^{(j)}/a_{0,j}$).
+\end{itemize}
+Let $t := k$ be the final rank of $B$. If $t = 0$, then $\Lambda_{\mathrm{tor}} := \{\mathbf{m} \in \Z^s : \prod_j \gamma_j^{m_j} \in \mu(K)\} = \Z^s$. If $t \ge 1$, pad each $q^{(j)}$ with trailing zeros to length $t$ (setting $q^{(j_a)} := e_a, a_{0,j_a} := 1$), set $M_{\mathrm{den}} := \lcm_j a_{0,j}$, and form $W \in \Z^{s \times t}$ with rows $M_{\mathrm{den}} q^{(j)}$; since $\mathbf{m} \in \Lambda_{\mathrm{tor}} \iff \mathbf{m}^T W = \mathbf{0}$, Smith Normal Form $U W V = D$ yields an exact $\Z$-basis $\mathbf{b}_1, \dots, \mathbf{b}_{s-t}$ of $\Lambda_{\mathrm{tor}}$ from the last $s - t$ rows of $U$. Finally, compute $e_\ell \in \Z/w_K\Z$ with $\prod_j \gamma_j^{b_{\ell,j}} = \zeta^{e_\ell}$ and solve $\sum_\ell c_\ell e_\ell \equiv 0 \pmod{w_K}$ via SNF to output a $\Z$-basis of $\Lambda \subseteq \Z^s$.
+
+\emph{Step~2 (General $N \ge 1$ and $\mu$-membership).} For each coordinate $k = 1, \dots, N$, apply Step~1 to $(\gamma_{1,k}, \dots, \gamma_{s,k}, \mu_k^{-1}) \in (K^\times)^{s+1}$ to compute a $\Z$-basis of $\widetilde{\Lambda}^{(k)} := \{(\mathbf{m}, m_{s+1}) \in \Z^{s+1} : \mu_k^{-m_{s+1}} \prod_{j=1}^s \gamma_{j,k}^{m_j} = 1\}$, and compute $\widetilde{\Lambda} := \bigcap_{k=1}^N \widetilde{\Lambda}^{(k)}$ via SNF. Then $\Lambda = \{\mathbf{m} : (\mathbf{m}, 0) \in \widetilde{\Lambda}\}$ is extracted by SNF on the $(s+1)$-st coordinate, and $\exists \mathbf{m}_0$ with $\prod_j \gamma_j^{m_{0,j}} = \mu$ holds if and only if the $\gcd$ of the $(s+1)$-st coordinates of the basis of $\widetilde{\Lambda}$ equals $1$, in which case the Extended Euclidean Algorithm outputs $(\mathbf{m}_0, 1) \in \widetilde{\Lambda}$.
+\end{proof}
+
 \begin{thebibliography}{99}
 
 \bibitem{Alpoge2026}
@@ -1462,6 +1518,11 @@ December~7, 2026,
 L.~Babai, R.~Beals, J.-y.~Cai, G.~Ivanyos, and E.~M.~Luks,
 \emph{Multiplicative equations over commuting matrices},
 in: Proc.\ 7th Annual ACM--SIAM Symposium on Discrete Algorithms (SODA 1996), pp.~498--507.
+
+\bibitem{Bell2026}
+J.~P.~Bell,
+\emph{An undecidable problem in dynamics},
+preprint (October 2026), \href{https://arxiv.org/abs/2610.22123}{arXiv:2610.22123}
 
 \bibitem{BGT10}
 J.~P.~Bell, D.~Ghioca, and T.~J.~Tucker,
@@ -1485,11 +1546,6 @@ R.~L.~Benedetto, L.~DeMarco, P.~Ingram, R.~Jones, M.~Manes, J.~H.~Silverman, and
 \emph{Current trends and open problems in arithmetic dynamics},
 Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{56} (2019), no.~4, 611--685,
 \href{https://arxiv.org/abs/1806.04980}{arXiv:1806.04980}
-
-\bibitem{CG84}
-A.~L.~Chistov and D.~Yu.~Grigoriev,
-\emph{Complexity of quantifier elimination in the theory of algebraically closed fields},
-in: Mathematical Foundations of Computer Science 1984 (MFCS 1984), Lecture Notes in Comput.\ Sci., vol.~176, Springer, Berlin, 1984, pp.~17--31.
 
 \bibitem{ES96}
 D.~Eisenbud and B.~Sturmfels,
@@ -1540,6 +1596,11 @@ P.~M.~Gianni, B.~M.~Trager, and G.~Zacharias,
 \emph{Gr\"obner bases and primary decomposition of polynomial ideals},
 J.\ Symbolic Comput.\ \textbf{6} (1988), no.~2--3, 149--167.
 
+\bibitem{GC84}
+D.~Yu.~Grigor'ev and A.~L.~Chistov,
+\emph{Fast decomposition of polynomials into irreducible ones and the solution of systems of algebraic equations},
+Soviet Math.\ Dokl.\ \textbf{29} (1984), 380--383.
+
 \bibitem{Hei83}
 J.~Heintz,
 \emph{Definability and fast quantifier elimination in algebraically closed fields},
@@ -1549,6 +1610,11 @@ Theoret.\ Comput.\ Sci.\ \textbf{24} (1983), no.~3, 239--277.
 J.~P.~Jones,
 \emph{Universal Diophantine equation},
 J.\ Symbolic Logic \textbf{47} (1982), no.~3, 549--571.
+
+\bibitem{Kal85}
+E.~Kaltofen,
+\emph{Fast parallel absolute irreducibility testing},
+J.\ Symbolic Comput.\ \textbf{1} (1985), no.~1, 57--67.
 
 \bibitem{LR85}
 H.~Lange and W.~M.~Ruppert,
@@ -1571,6 +1637,11 @@ B.~Mishra,
 \emph{The dynamical Mordell--Lang conjecture for relatively \'etale systems over products of curves},
 preprint (2026), \href{https://arxiv.org/abs/2609.15121}{arXiv:2609.15121}
 
+\bibitem{Mishra2026b}
+B.~Mishra,
+\emph{Dynamical Mordell--Lang conjecture for higher-rank radially ramified skew products},
+preprint (2026), \href{https://arxiv.org/abs/2609.15956}{arXiv:2609.15956}
+
 \bibitem{Mukhamedov2026}
 F.~Mukhamedov,
 \emph{Effective Strassmann certificates for local $p$-adic dynamical Mordell--Lang interpolants},
@@ -1580,6 +1651,11 @@ preprint (2026), \href{https://arxiv.org/abs/2607.14339}{arXiv:2607.14339}
 D.~Mumford,
 \emph{Abelian Varieties},
 TIFR Studies in Math., vol.~5, Oxford Univ.\ Press, 1970.
+
+\bibitem{PV02}
+D.~Poulakis and E.~Voskos,
+\emph{Solving genus zero Diophantine equations with at most two infinite valuations},
+J.\ Symbolic Comput.\ \textbf{33} (2002), no.~4, 479--491.
 
 \bibitem{SY14}
 T.~Scanlon and Y.~Yasufuku,
