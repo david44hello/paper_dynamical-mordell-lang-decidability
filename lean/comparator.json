@@ -1,0 +1,7 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": ["EffectiveDMLRegistry.fixed_variable_unipotent_equivalence", "EffectiveDMLRegistry.ramification_criterion"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

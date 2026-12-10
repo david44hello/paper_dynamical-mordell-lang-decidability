@@ -1,0 +1,16 @@
+paper_id	lean_declaration	proof_module	summary
+Remark 4.11	EffectiveDML.fixed_variable_unipotent_equivalence	EffectiveDML/Unipotent/Equivalence.lean	combines forward commuting unipotent realizations, backward orbit polynomial interpolation with uniform denominator clearing, and terminating certificate search into total ManyOneEquiv
+Remark 4.11	EffectiveDMLRegistry.fixed_variable_unipotent_equivalence	RegistrySolution.lean	bridges standalone RegistryChallenge list encodings to EffectiveDML.fixed_variable_unipotent_equivalence
+Remark 4.11	EffectiveDML.rational_fixed_variable_equivalence	EffectiveDML/Unipotent/RationalEquivalence.lean	extends fixed-variable ManyOneEquiv to common-denominator rational unipotent matrix codes
+Remark 4.11	EffectiveDML.rational_family_representable	EffectiveDML/Unipotent/RationalPresentation.lean	represents any finite commuting unipotent rational matrix family by a normalized common-denominator code with identical hyperplane hits
+Remark 4.11	EffectiveDML.split_coordinate_elimination	EffectiveDML/Companion/SplitCoordinates.lean	combines split free and torsion coordinate polynomial presentations into a single k-variable integer polynomial
+Theorem 4.9	EffectiveDML.CyclicTransport.forward_all_families	EffectiveDML/Companion/CyclicTransport.lean	transports polynomial realizations to powers of 2 in the split torus and integer multiples of any infinite-order abelian point
+Theorem 4.9	EffectiveDML.CyclicTransport.parabola_returns	EffectiveDML/Companion/ReturnSets.lean	proves non-semilinear return set for the parabola example
+Theorem 4.9	EffectiveDML.torus_diagonal_returns	EffectiveDML/Companion/ReturnSets.lean	computes exact return set for the two torus diagonal maps at (2, 1)
+Lemma 5.5	EffectiveDML.Ramification.ramification_criterion	EffectiveDML/Ramification/Criterion.lean	proves polynomial root-multiplicity chain rule and deduces affine conjugacy to X^d from persistent ramification within a constant factor of d^n
+Lemma 5.5	EffectiveDML.Ramification.affineConjugatePower_of_iterate	EffectiveDML/Ramification/Criterion.lean	descends affine conjugacy to a power map from any positive iterate f^[a] to f
+Lemma 5.5	EffectiveDMLRegistry.ramification_criterion	RegistrySolution.lean	bridges standalone RegistryChallenge definitions to EffectiveDML.ramification_criterion and affineConjugatePower_of_iterate
+Lemma 3.4	EffectiveDML.Lattice.minkowski_gram_det	EffectiveDML/Lattice/Gram.lean	proves Minkowski hypercube Gram determinant lower bound det G >= (mu / d)^d
+Appendix C	EffectiveDML.Lattice.certified_gram_independence	EffectiveDML/Lattice/Gram.lean	proves certified rational entrywise approximation test for linear independence from Gram determinant bound
+Proposition 3.11	EffectiveDML.Skolem.elliptic_coordinate_hit	EffectiveDML/Companion/Skolem.lean	proves recurrence vanishing iff first coordinate of companion endomorphism equals identity at every time for marked non-torsion rational point
+Theorem 2.3	EffectiveDML.Skolem.elliptic_returns_given_skolem	EffectiveDML/Companion/SkolemInput.lean	transfers computable finite list of exceptions and progressions to elliptic companion return set given UNREFEREED Alpöge SkolemProblem clause
