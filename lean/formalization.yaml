@@ -162,8 +162,25 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent statement audit against the frozen v1.32 manuscript passed. Independent cold
+    verification on Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc) passed on commit
+    2fa1bd3c292922524745df226d20627cf28713a8 (tree c0eff218667ebbb936942e39d27d98d52357ed6e; all
+    Lean sources, comparator files, and build inputs carry over byte-identically): clean
+    scripts/check.sh (15 mapped declarations across 6 mapped rows, 32 unmapped, AUDIT.md match,
+    0 warnings across all 28 modules under EffectiveDML/, root EffectiveDML.lean, and
+    RegistrySolution.lean = 30 zero-sorry proof modules total, clean tree); PrintAxioms.lean
+    (2/2 Comparator targets) and full-library axiom scan (128/128 public theorems: 126 library +
+    2 RegistrySolution) strictly on [propext, Classical.choice, Quot.sound]; whole-library
+    scripts/kernel_replay.sh (28 olean modules under EffectiveDML/ plus declaration-free root
+    parent EffectiveDML.lean = 29 inventoried replayed by leanchecker; leanexport 332/332 safe
+    names, 57,940 records, SHA-256
+    d2a4c65d2b944771807cb74af3018283573a4d241b2ce0a70e7a1a8aae8a19dc) accepted by all 6 export
+    checkers (leanchecker, leanchecker-paranoid, lean4lean 57,937 decls, bundled nanoda 60,130
+    decls, con-leche --verified 57,940 decls, con-ron --verified 57,940 decls) plus standalone
+    nanoda 0.4.32 (60,130 declarations, 0 errors); and sandboxed lake comparator passed in standard,
+    external nanoda 0.4.32, and --paranoid modes (Lean paranoid, lean4lean 48,873 decls, nanoda,
+    con-leche --verified 48,876 decls, con-ron --verified 48,876 decls, Lean default) while
+    rejecting a mutated-definition control (exit code 1).
 alignment:
   namespace: EffectiveDMLRegistry
   statements:
