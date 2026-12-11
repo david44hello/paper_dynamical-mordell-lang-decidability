@@ -14,12 +14,16 @@ and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`):
    additive integer-matrix case, `rem:k2_unipotent`, lines `1079–1083`, proved via
    `EffectiveDML/Unipotent/{Defs,ForwardModel,Forward,BackwardNewton,Interpolation,Backward,ArithmeticCode,CodeMatrix,CodeEvaluation,CodeComputability,Search,Equivalence}.lean`):
    - Encodes `k`-variable integer polynomials `PolyCode k` and `k`-generator integer matrix
-     hyperplane-hitting instances `HitCode k` (with dimension `d = u.1 + 1`, `k` commuting
-     unipotent `d × d` integer matrices `(M_i - I)^d = 0`, initial vector `v`, and nonzero row
-     `r ≠ 0`) as explicit finite lists (`Signed := ℕ × ℕ`).
+     hyperplane-hitting instances `HitCode k` (with declared dimension `dim u = u.1 + 1`, `k`
+     commuting unipotent `d × d` integer matrices `(M_i - I)^d = 0`, initial vector `v`, and
+     nonzero row `r ≠ 0`) as explicit finite lists (`Signed := ℕ × ℕ`). The decoder (`matrixAt`,
+     `vectorAt`, `rowAt`) fills missing list entries with zero and ignores entries beyond the
+     declared dimension `dim u`.
    - Proves total `ManyOneEquiv (@diophantineRoot k) (@unipotentHit k)` (both forward and
-     backward reductions are Mathlib `Computable` total functions; invalid `HitCode k` inputs map
-     to a fixed zero-free polynomial `unitCode k`).
+     backward reductions are Mathlib `Computable` total functions; `validHit` checks only the
+     decoded `dim u × dim u` matrices and `dim u`-row, and the root-free fallback polynomial
+     `unitCode k` applies specifically when the decoded data fail `validHit`, not based on raw
+     list shapes).
    - Forward direction builds an explicit commuting unipotent matrix realization of every
      polynomial; backward direction shows the matrix orbit is a rational polynomial in the
      exponents, clears denominators with a single positive integer, and uses finite-grid
@@ -85,8 +89,9 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 The release was verified cold on Lean `v4.35.0` (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) at
 commit `2fa1bd3c292922524745df226d20627cf28713a8` (tree `c0eff218667ebbb936942e39d27d98d52357ed6e`;
-all 32 `.lean` files, comparator inputs, claim maps, scripts, and build manifests carry over
-byte-identically to the final commit):
+all 31 other `.lean` files including all 30 zero-sorry proof modules, `comparator.json`, claim
+maps, scripts, and build manifests carry over byte-identically to the final commit, while
+`RegistryChallenge.lean` has a `0`-byte non-comment diff with `+8` docstring lines):
 
 1. `bash scripts/check.sh` — **PASS** (`FROZEN_STATEMENTS_SHA256SUMS` 4/4 OK; source hygiene scan
    clean; `3,227` + `3,223` build jobs, `0` errors and `0` warnings across all `28` modules under

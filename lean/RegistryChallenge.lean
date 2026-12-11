@@ -35,18 +35,26 @@ def evalCode {k : ℕ} (p : PolyCode k) (n : Fin k → ℕ) : ℤ :=
 
 def dim {k : ℕ} (u : HitCode k) : ℕ := u.1 + 1
 
+/-- Decodes the `i`-th matrix into `dim u × dim u` integers, zero-padding missing rows or
+columns and ignoring entries beyond `dim u`. -/
 def matrixAt {k : ℕ} (u : HitCode k) (i : Fin k) : Matrix (Fin (dim u)) (Fin (dim u)) ℤ :=
   fun r c => signedVal (((u.2.1 i).getD r.val []).getD c.val (0,0))
 
+/-- Decodes the initial vector of length `dim u`, zero-padding missing entries and ignoring
+entries beyond `dim u`. -/
 def vectorAt {k : ℕ} (u : HitCode k) : Fin (dim u) → ℤ :=
   fun r => signedVal (u.2.2.1.getD r.val (0,0))
 
+/-- Decodes the hyperplane row of length `dim u`, zero-padding missing entries and ignoring
+entries beyond `dim u`. -/
 def rowAt {k : ℕ} (u : HitCode k) : Fin (dim u) → ℤ :=
   fun r => signedVal (u.2.2.2.getD r.val (0,0))
 
 def orbitValue {k : ℕ} (u : HitCode k) (n : Fin k → ℕ) : ℤ :=
   dotProduct (rowAt u) (((List.ofFn fun i => matrixAt u i ^ n i).prod).mulVec (vectorAt u))
 
+/-- Checks validity on the decoded `dim u × dim u` matrices and `dim u`-row (not raw list
+shapes); a backward reduction's root-free fallback applies when decoded data fail `validHit`. -/
 def validHit {k : ℕ} (u : HitCode k) : Prop :=
   rowAt u ≠ 0 ∧ (∀ i, (matrixAt u i - 1) ^ dim u = 0) ∧
   ∀ i j, Commute (matrixAt u i) (matrixAt u j)

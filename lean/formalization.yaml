@@ -10,7 +10,7 @@ project:
     modules (lean/EffectiveDML/) and lean/RegistrySolution.lean compile with zero sorry, zero
     custom Lean axioms, and zero native_decide on Lean's three standard axioms (propext,
     Classical.choice, Quot.sound). The standalone Mathlib-only Palomar challenge
-    (lean/RegistryChallenge.lean, 93 lines, pure term-mode, 2 deliberate statement-side sorry
+    (lean/RegistryChallenge.lean, 101 lines, pure term-mode, 2 deliberate statement-side sorry
     placeholders) compares two unconditional theorems:
     (1) fixed_variable_unipotent_equivalence (Remark 4.11, fixed-variable additive integer-matrix
     case): for every fixed k >= 1, proves total ManyOneEquiv (both reductions Mathlib Computable
@@ -147,10 +147,12 @@ fidelity:
     Propositions 3.8, 3.10, 3.11 Skolem-hardness, A.2, and Conjectures 6.1-6.3) are NOT formalized
     in Lean.
     (2) Remark 4.11 Comparator target (fixed_variable_unipotent_equivalence): formalizes the
-    fixed-k additive integer-matrix ManyOneEquiv on total finite list encodings (with invalid
-    inputs mapped to a root-free polynomial); the rational-matrix extension is proved in the
-    companion library, and full inverse reductions on raw torus/elliptic inputs remain in the
-    paper.
+    fixed-k additive integer-matrix ManyOneEquiv on total finite list encodings where the decoder
+    (`matrixAt`, `vectorAt`, `rowAt`) fills missing entries with zero and ignores entries beyond
+    the declared dimension `dim u = u.1 + 1`, and the root-free fallback polynomial applies
+    specifically when the decoded data fail `validHit` (not based on raw list shapes); the
+    rational-matrix extension is proved in the companion library, and full inverse reductions on
+    raw torus/elliptic inputs remain in the paper.
     (3) Companion Lemma 3.4 & Appendix C (Lattice/Gram.lean): proves the Minkowski hypercube Gram
     determinant lower bound and entrywise rational determinant independence test, supplying no
     height or torsion oracle on its own.
@@ -165,7 +167,9 @@ review:
     Independent statement audit against the frozen v1.32 manuscript passed. Independent cold
     verification on Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc) passed on commit
     2fa1bd3c292922524745df226d20627cf28713a8 (tree c0eff218667ebbb936942e39d27d98d52357ed6e; all
-    Lean sources, comparator files, and build inputs carry over byte-identically): clean
+    31 other .lean files including all 30 zero-sorry proof modules, comparator.json, and build
+    inputs carry over byte-identically, while RegistryChallenge.lean has a 0-byte non-comment diff
+    with +8 docstring lines documenting decoder zero-padding/truncation and validHit fallback): clean
     scripts/check.sh (15 mapped declarations across 6 mapped rows, 32 unmapped, AUDIT.md match,
     0 warnings across all 28 modules under EffectiveDML/, root EffectiveDML.lean, and
     RegistrySolution.lean = 30 zero-sorry proof modules total, clean tree); PrintAxioms.lean
@@ -189,7 +193,9 @@ alignment:
       of a natural-number root of a k-variable integer polynomial is many-one equivalent
       (ManyOneEquiv via Mathlib Computable total functions on explicit list encodings) to hitting
       a nonzero-row hyperplane with k commuting unipotent integer matrices and an integer initial
-      vector in arbitrary positive dimension (invalid matrix inputs map to a root-free polynomial).
+      vector in arbitrary positive dimension (the list decoder zero-pads missing entries and ignores
+      entries beyond the declared dimension `dim u`, and the root-free fallback applies when the
+      decoded data fail `validHit`).
     lean: EffectiveDMLRegistry.fixed_variable_unipotent_equivalence
     module: RegistryChallenge
     status: proved

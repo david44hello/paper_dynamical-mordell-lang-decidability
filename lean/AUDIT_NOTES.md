@@ -19,8 +19,11 @@ Hexagon `2612.00876`):
    `EffectiveDMLRegistry.fixed_variable_unipotent_equivalence` (**Remark 4.11**, fixed-variable
    additive integer-matrix case) and `EffectiveDMLRegistry.ramification_criterion` (**Lemma 5.5**
    complete over `ℂ`) are **100% unconditional** and depend strictly on Mathlib and Lean's three
-   standard axioms (`propext`, `Classical.choice`, `Quot.sound`). `RegistryChallenge.lean` is 93
-   lines, pure term-mode, with 2 deliberate statement-side `sorry` placeholders.
+   standard axioms (`propext`, `Classical.choice`, `Quot.sound`). `RegistryChallenge.lean` is 101
+   lines, pure term-mode, with 2 deliberate statement-side `sorry` placeholders. The total list
+   decoder (`matrixAt`, `vectorAt`, `rowAt`) fills missing entries with zero and ignores entries
+   beyond the declared dimension `dim u`, and the backward reduction's root-free fallback applies
+   specifically when the decoded data fail `validHit`.
 2. **Unconditional companion library (`EffectiveDML/`):**
    - `Unipotent/Rational*.lean`: Remark 4.11 common-denominator rational matrix `ManyOneEquiv`
      (`rational_fixed_variable_equivalence`) and full representability of arbitrary finite
@@ -53,5 +56,5 @@ Hexagon `2612.00876`):
    - Zero `sorry`, `admit`, `native_decide`, custom Lean postulates, or bare `import Mathlib` in
      `EffectiveDML/` or `RegistrySolution.lean`.
    - `RegistryChallenge.lean` contains strictly the 2 deliberate statement-side `sorry`
-     placeholders (93 lines, pure term-mode, `0` `:= by`).
+     placeholders (101 lines, pure term-mode, `0` `:= by`).
    - `AUDIT.md` is generated directly by `python3 scripts/audit.py --markdown > AUDIT.md`.

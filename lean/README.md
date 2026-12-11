@@ -4,8 +4,8 @@ Lean 4.35.0 (`Mathlib v4.35.0`) formalization for *"The Dynamical Mordell–Lang
 
 ## Scope
 
-- **Two standalone unconditional Palomar Comparator targets** (`RegistryChallenge.lean` / `RegistrySolution.lean` / `comparator.json`, 93-line pure term-mode Mathlib-only challenge, zero custom postulates):
-  1. `EffectiveDMLRegistry.fixed_variable_unipotent_equivalence` — **Remark 4.11** (fixed-variable additive integer-matrix `ManyOneEquiv` between `k`-variable `H10(ℕ)` and commuting unipotent integer-matrix hyperplane hitting on total finite list encodings).
+- **Two standalone unconditional Palomar Comparator targets** (`RegistryChallenge.lean` / `RegistrySolution.lean` / `comparator.json`, 101-line pure term-mode Mathlib-only challenge, zero custom postulates):
+  1. `EffectiveDMLRegistry.fixed_variable_unipotent_equivalence` — **Remark 4.11** (fixed-variable additive integer-matrix `ManyOneEquiv` between `k`-variable `H10(ℕ)` and commuting unipotent integer-matrix hyperplane hitting on total finite list encodings, where the decoder fills missing entries with zero and ignores entries beyond `dim u`, and the root-free fallback applies when the decoded data fail `validHit`).
   2. `EffectiveDMLRegistry.ramification_criterion` — **Lemma 5.5** complete over `ℂ` (persistent iterate ramification criterion for affine conjugacy to `X^d` and descent of power-map conjugacy from any positive iterate `f^{[a]}`).
 - **Companion proof library (`28` modules under `EffectiveDML/`, `29` library modules including root `EffectiveDML.lean`, `30` zero-sorry proof modules with `RegistrySolution.lean`, strictly `[propext, Classical.choice, Quot.sound]`):**
   - **Unconditional:** Remark 4.11 rational additive `ManyOneEquiv` and rational family representability (`Unipotent/Rational*.lean`), Theorem 4.9 / Remark 4.11 marked-family transport and non-semilinear return sets (`Companion/{CyclicTransport,ReturnSets,Residues,SplitCoordinates}.lean`), Lemma 3.4 & Appendix C Minkowski Gram determinant bound and certified rational independence test (`Lattice/Gram.lean`), and Proposition 3.11 point-group coordinate hitting (`Companion/Skolem.lean`).
