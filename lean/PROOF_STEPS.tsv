@@ -9,7 +9,7 @@ Theorem 4.9	EffectiveDML.CyclicTransport.parabola_returns	EffectiveDML/Companion
 Theorem 4.9	EffectiveDML.torus_diagonal_returns	EffectiveDML/Companion/ReturnSets.lean	computes exact return set for the two torus diagonal maps at (2, 1)
 Lemma 5.5	EffectiveDML.Ramification.ramification_criterion	EffectiveDML/Ramification/Criterion.lean	proves polynomial root-multiplicity chain rule and deduces affine conjugacy to X^d from persistent ramification within a constant factor of d^n
 Lemma 5.5	EffectiveDML.Ramification.affineConjugatePower_of_iterate	EffectiveDML/Ramification/Criterion.lean	descends affine conjugacy to a power map from any positive iterate f^[a] to f
-Lemma 5.5	EffectiveDMLRegistry.ramification_criterion	RegistrySolution.lean	bridges standalone RegistryChallenge definitions to EffectiveDML.ramification_criterion and affineConjugatePower_of_iterate
+Lemma 5.5	EffectiveDMLRegistry.ramification_criterion	RegistrySolution.lean	retains both polynomial ramification implications as a library result outside the selected comparison
 Lemma 3.4	EffectiveDML.Lattice.minkowski_gram_det	EffectiveDML/Lattice/Gram.lean	proves Minkowski hypercube Gram determinant lower bound det G >= (mu / d)^d
 Appendix C	EffectiveDML.Lattice.certified_gram_independence	EffectiveDML/Lattice/Gram.lean	proves certified rational entrywise approximation test for linear independence from Gram determinant bound
 Proposition 3.11	EffectiveDML.Skolem.elliptic_coordinate_hit	EffectiveDML/Companion/Skolem.lean	proves recurrence vanishing iff first coordinate of companion endomorphism equals identity at every time for marked non-torsion rational point

@@ -11,12 +11,10 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.Basic.Complex.Basic
 
-/-! # Unipotent hyperplane hitting and ramification of polynomial iterates
+/-! # Fixed-variable Diophantine solvability and unipotent hyperplane hitting
 
-The first statement is the fixed-variable additive integer-matrix instance of
-Remark 4.11. It encodes both inputs by ordinary lists and asserts total
-many-one reductions. The second statement is the polynomial criterion of
-Lemma 5.5 over the complex numbers. -/
+The comparison covers the integer-matrix case of Remark 4.11. For each fixed
+positive k, it gives total computable many-one reductions in both directions. -/
 
 @[expose] public section
 namespace EffectiveDMLRegistry
@@ -70,32 +68,4 @@ theorem fixed_variable_unipotent_equivalence (k : ℕ) (_hk : 1 ≤ k) :
     ManyOneEquiv (@diophantineRoot k) (@unipotentHit k) :=
   sorry
 
-open Polynomial
-noncomputable section
-
-/-- Compositional iteration, starting at the identity polynomial. -/
-def polyIterate (f : ℂ[X]) : ℕ → ℂ[X]
-  | 0 => X
-  | n + 1 => (polyIterate f n).comp f
-
-/-- Order of vanishing of the fiber polynomial at the chosen point. -/
-def localMultiplicity (f : ℂ[X]) (z : ℂ) : ℕ :=
-  (f - C (f.eval z)).rootMultiplicity z
-
-/-- An invertible affine change of coordinates intertwines the power map and f. -/
-def AffineConjugatePower (f : ℂ[X]) (d : ℕ) : Prop :=
-  ∃ a b : ℂ, a ≠ 0 ∧ f.comp (C a * X + C b) = (C a * X + C b).comp (X ^ d)
-
-/-- Lemma 5.5. Persistent ramification within a constant factor of the full
-iterate degree forces affine conjugacy to the power map. The same rigidity
-holds when a positive iterate is itself conjugate to a power. -/
-theorem ramification_criterion (f : ℂ[X]) (hd : 2 ≤ f.natDegree) :
-    ((∃ B : ℝ, 1 ≤ B ∧ ∀ K : ℕ, ∃ n : ℕ, K ≤ n ∧ ∃ z : ℂ,
-        (f.natDegree : ℝ) ^ n / B ≤ localMultiplicity (polyIterate f n) z) →
-      AffineConjugatePower f f.natDegree) ∧
-    (∀ a : ℕ, 0 < a → AffineConjugatePower (polyIterate f a) (f.natDegree ^ a) →
-      AffineConjugatePower f f.natDegree) :=
-  sorry
-
-end
 end EffectiveDMLRegistry

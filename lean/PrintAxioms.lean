@@ -10,7 +10,7 @@ import RegistrySolution
 # Headline theorem checks and kernel dependency printout
 
 Run `lake env lean PrintAxioms.lean` from `lean/` to inspect the exact types and kernel
-dependencies of the two compared theorems in `RegistrySolution.lean`.
+dependencies of the compared equivalence and the separate library criterion.
 -/
 
 #check @EffectiveDMLRegistry.fixed_variable_unipotent_equivalence
